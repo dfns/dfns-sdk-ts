@@ -45,10 +45,9 @@ export class DfnsWallet implements Signer {
   }
 
   async getPublicKey(): Promise<PublicKey> {
-    const publicKeyBytes = Buffer.from(this.metadata.signingKey.publicKey, 'hex')
     return new PublicKey({
       keyType: KeyType.ED25519,
-      data: hexToBuffer(this.metadata.address!),
+      data: hexToBuffer(this.metadata.signingKey.publicKey),
     })
   }
 
@@ -116,6 +115,14 @@ export class DfnsWallet implements Signer {
 
     if (!res.address) {
       throw new DfnsError(-1, 'wallet address missing', { walletId })
+    }
+
+    const { scheme, curve } = res.signingKey
+    if (scheme !== 'EdDSA') {
+      throw new DfnsError(-1, 'key scheme is not EdDSA', { walletId, scheme })
+    }
+    if (curve !== 'ed25519') {
+      throw new DfnsError(-1, 'key curve is not ed25519', { walletId, curve })
     }
 
     return new DfnsWallet(res, options)
