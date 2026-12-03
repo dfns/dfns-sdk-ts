@@ -1,12 +1,12 @@
 {
   "name": "@dfns/lib-stellar",
-  "version": "0.8.37",
+  "version": "0.8.38",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dfns/dfns-sdk-ts.git",
     "directory": "packages/lib-stellar"
   },
   "peerDependencies": {
-    "@stellar/stellar-sdk": "^11.0.0"
+    "@stellar/stellar-sdk": "^17.0.0"
   }
 }
