@@ -15,6 +15,30 @@ const stripHexPrefix = (hex: string): string => {
   return hex.replace(/^0x/, '')
 }
 
+// NEP-413 tag. The payload starts with this u32 so it cannot be read as a transaction.
+const NEP413_TAG = 2 ** 31 + 413
+
+const writeU32 = (value: number): Buffer => {
+  const buf = Buffer.alloc(4)
+  buf.writeUInt32LE(value, 0)
+  return buf
+}
+
+const writeBorshString = (value: string): Buffer => {
+  const bytes = Buffer.from(value, 'utf8')
+  return Buffer.concat([writeU32(bytes.length), bytes])
+}
+
+const serializeNep413 = (message: string, nonce: Uint8Array, recipient: string, callbackUrl?: string): Uint8Array => {
+  const parts = [writeU32(NEP413_TAG), writeBorshString(message), Buffer.from(nonce), writeBorshString(recipient)]
+  if (callbackUrl === undefined) {
+    parts.push(Buffer.from([0]))
+  } else {
+    parts.push(Buffer.from([1]), writeBorshString(callbackUrl))
+  }
+  return Buffer.concat(parts)
+}
+
 export type DfnsWalletOptions = {
   walletId: string
   dfnsClient: DfnsApiClient
@@ -45,10 +69,9 @@ export class DfnsWallet implements Signer {
   }
 
   async getPublicKey(): Promise<PublicKey> {
-    const publicKeyBytes = Buffer.from(this.metadata.signingKey.publicKey, 'hex')
     return new PublicKey({
       keyType: KeyType.ED25519,
-      data: hexToBuffer(this.metadata.address!),
+      data: hexToBuffer(this.metadata.signingKey.publicKey),
     })
   }
 
@@ -63,14 +86,33 @@ export class DfnsWallet implements Signer {
     return this.metadata.signingKey.publicKey
   }
 
-  signNep413Message(
-    _message: string,
-    _accountId: string,
-    _recipient: string,
-    _nonce: Uint8Array,
-    _callbackUrl?: string
+  async signNep413Message(
+    message: string,
+    accountId: string,
+    recipient: string,
+    nonce: Uint8Array,
+    callbackUrl?: string
   ): Promise<SignedMessage> {
-    throw new Error('Method not implemented.')
+    if (nonce.length !== 32) {
+      throw new Error('Nonce must be exactly 32 bytes long')
+    }
+
+    const hash = sha256(serializeNep413(message, nonce, recipient, callbackUrl))
+    const res = await this.dfnsClient.wallets.generateSignature({
+      walletId: this.metadata.id,
+      body: {
+        kind: 'Hash',
+        hash: '0x' + Buffer.from(hash).toString('hex'),
+      },
+    })
+
+    assertSigned(res)
+
+    return {
+      accountId,
+      publicKey: await this.getPublicKey(),
+      signature: hexToBuffer(res.signature!.encoded!),
+    }
   }
   async signTransaction(transaction: Transaction): Promise<[Uint8Array, SignedTransaction]> {
     const res = await this.dfnsClient.wallets.generateSignature({
@@ -116,6 +158,14 @@ export class DfnsWallet implements Signer {
 
     if (!res.address) {
       throw new DfnsError(-1, 'wallet address missing', { walletId })
+    }
+
+    const { scheme, curve } = res.signingKey
+    if (scheme !== 'EdDSA') {
+      throw new DfnsError(-1, 'key scheme is not EdDSA', { walletId, scheme })
+    }
+    if (curve !== 'ed25519') {
+      throw new DfnsError(-1, 'key curve is not ed25519', { walletId, curve })
     }
 
     return new DfnsWallet(res, options)
