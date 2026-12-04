@@ -21,7 +21,9 @@ export type ArchivePermissionResponse = {
     isImmutable: boolean;
     /** Whether this permission has been archived (soft-deleted). */
     isArchived: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
     dateUpdated: string;
 };
 
@@ -46,7 +48,9 @@ export type AssignPermissionResponse = {
     identityId: string;
     /** Whether this assignment is system-managed and cannot be modified. */
     isImmutable: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the assignment was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the assignment was last updated. */
     dateUpdated: string;
 };
 
@@ -80,7 +84,9 @@ export type CreatePermissionResponse = {
     isImmutable: boolean;
     /** Whether this permission has been archived (soft-deleted). */
     isArchived: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
     dateUpdated: string;
 };
 
@@ -113,7 +119,9 @@ export type GetPermissionResponse = {
     isImmutable: boolean;
     /** Whether this permission has been archived (soft-deleted). */
     isArchived: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
     dateUpdated: string;
 } & {
     pendingChangeRequest?: {
@@ -123,7 +131,6 @@ export type GetPermissionResponse = {
         requester: {
             userId: string;
             tokenId?: string | undefined;
-            appId?: string | undefined;
         };
         /** Current status of the change request. */
         status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -131,7 +138,9 @@ export type GetPermissionResponse = {
         entityId: string;
         /** User action of the change request. */
         userActionId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
         dateResolved?: string | undefined;
         approvalId?: string | undefined;
         kind: "Permission";
@@ -178,7 +187,9 @@ export type ListAssignmentsResponse = {
         identityId: string;
         /** Whether this assignment is system-managed and cannot be modified. */
         isImmutable: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the assignment was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the assignment was last updated. */
         dateUpdated: string;
     } & {
         pendingChangeRequest?: {
@@ -188,7 +199,6 @@ export type ListAssignmentsResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -196,7 +206,9 @@ export type ListAssignmentsResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Assignment";
@@ -241,7 +253,9 @@ export type ListPermissionsResponse = {
         isImmutable: boolean;
         /** Whether this permission has been archived (soft-deleted). */
         isArchived: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
         dateUpdated: string;
     } & {
         pendingChangeRequest?: {
@@ -251,7 +265,6 @@ export type ListPermissionsResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -259,7 +272,9 @@ export type ListPermissionsResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Permission";
@@ -335,7 +350,9 @@ export type UpdatePermissionResponse = {
     isImmutable: boolean;
     /** Whether this permission has been archived (soft-deleted). */
     isArchived: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
     dateUpdated: string;
 };
 

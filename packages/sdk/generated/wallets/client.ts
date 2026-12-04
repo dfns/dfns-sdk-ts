@@ -69,6 +69,21 @@ export class WalletsClient {
     return response.json()
   }
 
+  async batchGetWalletAssets(request: T.BatchGetWalletAssetsRequest): Promise<T.BatchGetWalletAssetsResponse> {
+    const path = buildPathAndQuery('/wallets/assets/batch-get', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async bulkCreateWallets(request: T.BulkCreateWalletsRequest): Promise<T.BulkCreateWalletsResponse> {
     const path = buildPathAndQuery('/wallets/bulk-create', {
       path: request ?? {},

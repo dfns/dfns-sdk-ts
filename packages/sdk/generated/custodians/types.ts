@@ -92,7 +92,9 @@ export type CreateCustodianTransferResponse = {
     };
     status: "Pending" | "InProgress" | "Completed" | "Failed" | "Rejected";
     reason?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer reached a final status. */
     dateFinalized?: string | undefined;
 };
 

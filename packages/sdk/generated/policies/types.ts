@@ -507,6 +507,18 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -549,6 +561,18 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -1036,9 +1060,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             /** The fee paid for this transfer in minimum denomination. */
             fee?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
             dateConfirmed?: string | undefined;
             /** The id of the approval request if this transfer triggered a policy. */
             approvalId?: string | undefined;
@@ -1076,6 +1104,8 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
             } | {
@@ -1130,7 +1160,7 @@ export type CreateApprovalDecisionResponse = {
                 externalId?: string | undefined;
             } | {
                 kind: "CreateSolanaNonceAccounts";
-                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                 nonceAuthority?: string | undefined;
                 /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                 count?: number | undefined;
@@ -1244,9 +1274,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -1378,6 +1412,8 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 network?: string | undefined;
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -1548,9 +1584,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
             dateSigned?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -3043,7 +3083,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -3183,6 +3222,44 @@ export type CreateApprovalDecisionResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -3262,6 +3339,12 @@ export type CreateApprovalDecisionResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -3414,6 +3497,7 @@ export type CreateApprovalDecisionResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -3455,6 +3539,18 @@ export type CreateApprovalDecisionResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -3466,6 +3562,7 @@ export type CreateApprovalDecisionResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -3669,7 +3766,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -3677,7 +3773,9 @@ export type CreateApprovalDecisionResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Permission";
@@ -3706,7 +3804,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -3714,7 +3811,9 @@ export type CreateApprovalDecisionResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Assignment";
@@ -3937,6 +4036,44 @@ export type CreatePolicyBody = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -4008,6 +4145,12 @@ export type CreatePolicyBody = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -4160,6 +4303,7 @@ export type CreatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -4197,6 +4341,18 @@ export type CreatePolicyBody = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -4208,6 +4364,7 @@ export type CreatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -4517,6 +4674,44 @@ export type CreatePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -4596,6 +4791,12 @@ export type CreatePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -4748,6 +4949,7 @@ export type CreatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -4789,6 +4991,18 @@ export type CreatePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -4800,6 +5014,7 @@ export type CreatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -5131,6 +5346,44 @@ export type DeletePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -5210,6 +5463,12 @@ export type DeletePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -5362,6 +5621,7 @@ export type DeletePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -5403,6 +5663,18 @@ export type DeletePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -5414,6 +5686,7 @@ export type DeletePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -6120,6 +6393,18 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -6162,6 +6447,18 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -6649,9 +6946,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             /** The fee paid for this transfer in minimum denomination. */
             fee?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
             dateConfirmed?: string | undefined;
             /** The id of the approval request if this transfer triggered a policy. */
             approvalId?: string | undefined;
@@ -6689,6 +6990,8 @@ export type GetApprovalResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
             } | {
@@ -6743,7 +7046,7 @@ export type GetApprovalResponse = {
                 externalId?: string | undefined;
             } | {
                 kind: "CreateSolanaNonceAccounts";
-                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                 nonceAuthority?: string | undefined;
                 /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                 count?: number | undefined;
@@ -6857,9 +7160,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -6991,6 +7298,8 @@ export type GetApprovalResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 network?: string | undefined;
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -7161,9 +7470,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
             dateSigned?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -8656,7 +8969,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -8796,6 +9108,44 @@ export type GetApprovalResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -8875,6 +9225,12 @@ export type GetApprovalResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -9027,6 +9383,7 @@ export type GetApprovalResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -9068,6 +9425,18 @@ export type GetApprovalResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -9079,6 +9448,7 @@ export type GetApprovalResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -9282,7 +9652,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -9290,7 +9659,9 @@ export type GetApprovalResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Permission";
@@ -9319,7 +9690,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -9327,7 +9697,9 @@ export type GetApprovalResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Assignment";
@@ -9570,6 +9942,44 @@ export type GetPolicyResponse = ({
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -9649,6 +10059,12 @@ export type GetPolicyResponse = ({
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -9801,6 +10217,7 @@ export type GetPolicyResponse = ({
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -9842,6 +10259,18 @@ export type GetPolicyResponse = ({
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -9853,6 +10282,7 @@ export type GetPolicyResponse = ({
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -10052,7 +10482,6 @@ export type GetPolicyResponse = ({
         requester: {
             userId: string;
             tokenId?: string | undefined;
-            appId?: string | undefined;
         };
         kind: "Policy";
         operationKind: "Update";
@@ -10192,6 +10621,44 @@ export type GetPolicyResponse = ({
                 kind: "AlwaysTrigger";
                 configuration?: {} | undefined;
             };
+            /**
+            This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+            
+            One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+            
+            The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+            
+            The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+            
+            ```json
+            {
+              "action": {
+                "kind": "RequestApproval",
+                "autoRejectTimeout": 60, // minutes
+                "approvalGroups": [
+                  {
+                    "name": "Admins",
+                    "quorum": 2, // only 2 approvers required in that group
+                    "approvers": {
+                      "userId": {
+                        "in": ["us-...1", "us-...2", "us-...3"],
+                      }
+                    }
+                  }
+                ],
+            
+              }
+            }
+            ```
+            
+            **Don't lock yourself up**
+            
+            By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+            
+            *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+            
+            *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                 */
             action: {
                 kind: "RequestApproval";
                 approvalGroups: {
@@ -10271,6 +10738,12 @@ export type GetPolicyResponse = ({
                 configuration: {
                     /** Whitelisted recipient addresses */
                     addresses: string[];
+                };
+            } | {
+                kind: "PsbtSighashWhitelist";
+                configuration: {
+                    /** Whitelisted sighash types */
+                    sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                 };
             } | {
                 kind: "TransactionAmountLimit";
@@ -10423,6 +10896,7 @@ export type GetPolicyResponse = ({
                 walletTags?: {
                     hasAny?: string[] | undefined;
                     hasAll?: string[] | undefined;
+                    hasNone?: string[] | undefined;
                 } | undefined;
                 keyId?: {
                     in: string[];
@@ -10464,6 +10938,18 @@ export type GetPolicyResponse = ({
                         skipChainalysisFailure: boolean;
                     };
                 };
+            } | {
+                kind: "EllipticTransactionScreening";
+                configuration: {
+                    /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                    riskScoreThreshold: number;
+                    triggeredRules: {
+                        /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                        ruleIds: string[];
+                        /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                        categories: string[];
+                    };
+                };
             };
             action: {
                 kind: "NoAction";
@@ -10475,6 +10961,7 @@ export type GetPolicyResponse = ({
                 walletTags?: {
                     hasAny?: string[] | undefined;
                     hasAll?: string[] | undefined;
+                    hasNone?: string[] | undefined;
                 } | undefined;
                 keyId?: {
                     in: string[];
@@ -11191,6 +11678,18 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
+                    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                    maxCustomFees?: ({
+                        kind: "Native";
+                        /** The maximum fee accepted, in tinybars. */
+                        amount: string;
+                    } | {
+                        kind: "Hts";
+                        /** The token the fee is charged in. */
+                        tokenId: string;
+                        /** The maximum fee accepted, in minimum denomination. */
+                        amount: string;
+                    })[] | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -11233,6 +11732,18 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo. */
                     memo?: (string | "") | undefined;
+                    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                    maxCustomFees?: ({
+                        kind: "Native";
+                        /** The maximum fee accepted, in tinybars. */
+                        amount: string;
+                    } | {
+                        kind: "Hts";
+                        /** The token the fee is charged in. */
+                        tokenId: string;
+                        /** The maximum fee accepted, in minimum denomination. */
+                        amount: string;
+                    })[] | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -11720,9 +12231,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 /** The fee paid for this transfer in minimum denomination. */
                 fee?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
                 dateBroadcasted?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 /** The id of the approval request if this transfer triggered a policy. */
                 approvalId?: string | undefined;
@@ -11760,6 +12275,8 @@ export type ListApprovalsResponse = {
                     kind: "Psbt";
                     /** The hex encoded PSBT. */
                     psbt: string;
+                    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                 } | {
@@ -11814,7 +12331,7 @@ export type ListApprovalsResponse = {
                     externalId?: string | undefined;
                 } | {
                     kind: "CreateSolanaNonceAccounts";
-                    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                     nonceAuthority?: string | undefined;
                     /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                     count?: number | undefined;
@@ -11928,9 +12445,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 fee?: string | undefined;
                 approvalId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
                 dateBroadcasted?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 externalId?: string | undefined;
                 /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -12062,6 +12583,8 @@ export type ListApprovalsResponse = {
                     kind: "Psbt";
                     /** The hex encoded PSBT. */
                     psbt: string;
+                    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                     network?: string | undefined;
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -12232,9 +12755,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 fee?: string | undefined;
                 approvalId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
                 dateSigned?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 externalId?: string | undefined;
                 /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -13727,7 +14254,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 kind: "Policy";
                 operationKind: "Update";
@@ -13867,6 +14393,44 @@ export type ListApprovalsResponse = {
                         kind: "AlwaysTrigger";
                         configuration?: {} | undefined;
                     };
+                    /**
+                    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                    
+                    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                    
+                    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                    
+                    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                    
+                    ```json
+                    {
+                      "action": {
+                        "kind": "RequestApproval",
+                        "autoRejectTimeout": 60, // minutes
+                        "approvalGroups": [
+                          {
+                            "name": "Admins",
+                            "quorum": 2, // only 2 approvers required in that group
+                            "approvers": {
+                              "userId": {
+                                "in": ["us-...1", "us-...2", "us-...3"],
+                              }
+                            }
+                          }
+                        ],
+                    
+                      }
+                    }
+                    ```
+                    
+                    **Don't lock yourself up**
+                    
+                    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                    
+                    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                    
+                    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                         */
                     action: {
                         kind: "RequestApproval";
                         approvalGroups: {
@@ -13946,6 +14510,12 @@ export type ListApprovalsResponse = {
                         configuration: {
                             /** Whitelisted recipient addresses */
                             addresses: string[];
+                        };
+                    } | {
+                        kind: "PsbtSighashWhitelist";
+                        configuration: {
+                            /** Whitelisted sighash types */
+                            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                         };
                     } | {
                         kind: "TransactionAmountLimit";
@@ -14098,6 +14668,7 @@ export type ListApprovalsResponse = {
                         walletTags?: {
                             hasAny?: string[] | undefined;
                             hasAll?: string[] | undefined;
+                            hasNone?: string[] | undefined;
                         } | undefined;
                         keyId?: {
                             in: string[];
@@ -14139,6 +14710,18 @@ export type ListApprovalsResponse = {
                                 skipChainalysisFailure: boolean;
                             };
                         };
+                    } | {
+                        kind: "EllipticTransactionScreening";
+                        configuration: {
+                            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                            riskScoreThreshold: number;
+                            triggeredRules: {
+                                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                                ruleIds: string[];
+                                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                                categories: string[];
+                            };
+                        };
                     };
                     action: {
                         kind: "NoAction";
@@ -14150,6 +14733,7 @@ export type ListApprovalsResponse = {
                         walletTags?: {
                             hasAny?: string[] | undefined;
                             hasAll?: string[] | undefined;
+                            hasNone?: string[] | undefined;
                         } | undefined;
                         keyId?: {
                             in: string[];
@@ -14353,7 +14937,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 /** Current status of the change request. */
                 status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -14361,7 +14944,9 @@ export type ListApprovalsResponse = {
                 entityId: string;
                 /** User action of the change request. */
                 userActionId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
                 dateCreated: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
                 dateResolved?: string | undefined;
                 approvalId?: string | undefined;
                 kind: "Permission";
@@ -14390,7 +14975,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 /** Current status of the change request. */
                 status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -14398,7 +14982,9 @@ export type ListApprovalsResponse = {
                 entityId: string;
                 /** User action of the change request. */
                 userActionId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
                 dateCreated: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
                 dateResolved?: string | undefined;
                 approvalId?: string | undefined;
                 kind: "Assignment";
@@ -14647,6 +15233,44 @@ export type ListPoliciesResponse = {
             kind: "AlwaysTrigger";
             configuration?: {} | undefined;
         };
+        /**
+        This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+        
+        One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+        
+        The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+        
+        The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+        
+        ```json
+        {
+          "action": {
+            "kind": "RequestApproval",
+            "autoRejectTimeout": 60, // minutes
+            "approvalGroups": [
+              {
+                "name": "Admins",
+                "quorum": 2, // only 2 approvers required in that group
+                "approvers": {
+                  "userId": {
+                    "in": ["us-...1", "us-...2", "us-...3"],
+                  }
+                }
+              }
+            ],
+        
+          }
+        }
+        ```
+        
+        **Don't lock yourself up**
+        
+        By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+        
+        *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+        
+        *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+             */
         action: {
             kind: "RequestApproval";
             approvalGroups: {
@@ -14726,6 +15350,12 @@ export type ListPoliciesResponse = {
             configuration: {
                 /** Whitelisted recipient addresses */
                 addresses: string[];
+            };
+        } | {
+            kind: "PsbtSighashWhitelist";
+            configuration: {
+                /** Whitelisted sighash types */
+                sighashTypes: (0 | 1 | 3 | 129 | 131)[];
             };
         } | {
             kind: "TransactionAmountLimit";
@@ -14878,6 +15508,7 @@ export type ListPoliciesResponse = {
             walletTags?: {
                 hasAny?: string[] | undefined;
                 hasAll?: string[] | undefined;
+                hasNone?: string[] | undefined;
             } | undefined;
             keyId?: {
                 in: string[];
@@ -14919,6 +15550,18 @@ export type ListPoliciesResponse = {
                     skipChainalysisFailure: boolean;
                 };
             };
+        } | {
+            kind: "EllipticTransactionScreening";
+            configuration: {
+                /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                riskScoreThreshold: number;
+                triggeredRules: {
+                    /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                    ruleIds: string[];
+                    /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                    categories: string[];
+                };
+            };
         };
         action: {
             kind: "NoAction";
@@ -14930,6 +15573,7 @@ export type ListPoliciesResponse = {
             walletTags?: {
                 hasAny?: string[] | undefined;
                 hasAll?: string[] | undefined;
+                hasNone?: string[] | undefined;
             } | undefined;
             keyId?: {
                 in: string[];
@@ -15129,7 +15773,6 @@ export type ListPoliciesResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -15269,6 +15912,44 @@ export type ListPoliciesResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -15348,6 +16029,12 @@ export type ListPoliciesResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -15500,6 +16187,7 @@ export type ListPoliciesResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -15541,6 +16229,18 @@ export type ListPoliciesResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -15552,6 +16252,7 @@ export type ListPoliciesResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -15896,6 +16597,44 @@ export type UpdatePolicyBody = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -15967,6 +16706,12 @@ export type UpdatePolicyBody = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -16119,6 +16864,7 @@ export type UpdatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -16156,6 +16902,18 @@ export type UpdatePolicyBody = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -16167,6 +16925,7 @@ export type UpdatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -16480,6 +17239,44 @@ export type UpdatePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -16559,6 +17356,12 @@ export type UpdatePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -16711,6 +17514,7 @@ export type UpdatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -16752,6 +17556,18 @@ export type UpdatePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -16763,6 +17579,7 @@ export type UpdatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];

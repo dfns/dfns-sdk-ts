@@ -46,12 +46,15 @@ export type CreateKeyResponse = {
     status: "Active" | "Archived";
     /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
     custodial: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
     dateCreated: string;
     /** Whether this key was imported. */
     imported?: boolean | undefined;
     /** Whether this key has been exported. */
     exported?: boolean | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
     dateExported?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
     dateDeleted?: string | undefined;
 };
 
@@ -105,12 +108,15 @@ export type DeleteKeyResponse = {
     status: "Active" | "Archived";
     /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
     custodial: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
     dateCreated: string;
     /** Whether this key was imported. */
     imported?: boolean | undefined;
     /** Whether this key has been exported. */
     exported?: boolean | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
     dateExported?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
     dateDeleted?: string | undefined;
 };
 
@@ -282,6 +288,8 @@ export type GenerateSignatureBody = {
     kind: "Psbt";
     /** The hex encoded PSBT. */
     psbt: string;
+    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
     network?: string | undefined;
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -553,6 +561,8 @@ export type GenerateSignatureResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         network?: string | undefined;
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -723,9 +733,13 @@ export type GenerateSignatureResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
     dateSigned?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -765,12 +779,15 @@ export type GetKeyResponse = {
     status: "Active" | "Archived";
     /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
     custodial: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
     dateCreated: string;
     /** Whether this key was imported. */
     imported?: boolean | undefined;
     /** Whether this key has been exported. */
     exported?: boolean | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
     dateExported?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
     dateDeleted?: string | undefined;
     /** Wallets associated with this key. */
     wallets: {
@@ -925,6 +942,8 @@ export type GetSignatureResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         network?: string | undefined;
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -1095,9 +1114,13 @@ export type GetSignatureResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
     dateSigned?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -1152,12 +1175,15 @@ export type ImportKeyResponse = {
     status: "Active" | "Archived";
     /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
     custodial: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
     dateCreated: string;
     /** Whether this key was imported. */
     imported?: boolean | undefined;
     /** Whether this key has been exported. */
     exported?: boolean | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
     dateExported?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
     dateDeleted?: string | undefined;
 };
 
@@ -1198,12 +1224,15 @@ export type ListKeysResponse = {
         status: "Active" | "Archived";
         /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
         custodial: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
         dateCreated: string;
         /** Whether this key was imported. */
         imported?: boolean | undefined;
         /** Whether this key has been exported. */
         exported?: boolean | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
         dateExported?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
         dateDeleted?: string | undefined;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -1348,6 +1377,8 @@ export type ListSignaturesResponse = {
             kind: "Psbt";
             /** The hex encoded PSBT. */
             psbt: string;
+            /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+            sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
             network?: string | undefined;
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -1518,9 +1549,13 @@ export type ListSignaturesResponse = {
         txHash?: string | undefined;
         fee?: string | undefined;
         approvalId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
         dateRequested: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
         datePolicyResolved?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
         dateSigned?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
         dateConfirmed?: string | undefined;
         externalId?: string | undefined;
         /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -1570,12 +1605,15 @@ export type UpdateKeyResponse = {
     status: "Active" | "Archived";
     /** Whether the key is custodial (owned by organization) or non-custodial (delegated to end user). */
     custodial: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was created. */
     dateCreated: string;
     /** Whether this key was imported. */
     imported?: boolean | undefined;
     /** Whether this key has been exported. */
     exported?: boolean | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was exported. */
     dateExported?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the key was deleted. */
     dateDeleted?: string | undefined;
 };
 

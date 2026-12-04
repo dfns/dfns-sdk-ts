@@ -90,6 +90,7 @@ export type CreateCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;
@@ -112,6 +113,7 @@ export type DeleteCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;
@@ -210,6 +212,7 @@ export type GetCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;
@@ -240,6 +243,7 @@ export type ListCantonValidatorsResponse = {
         name?: string | undefined;
         /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
         kind: "Shared" | "Custom";
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
         dateCreated: string;
         /** Party hint used to derive the Canton party id for wallets created under this validator. */
         partyHint: string;
@@ -320,6 +324,7 @@ export type UpdateCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;

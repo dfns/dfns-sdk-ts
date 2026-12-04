@@ -584,20 +584,6 @@ export class AuthClient {
     return response.json()
   }
 
-  async getApplication(request: T.GetApplicationRequest): Promise<T.GetApplicationResponse> {
-    const path = buildPathAndQuery('/auth/apps/:appId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
   async getAuditLog(request: T.GetAuditLogRequest): Promise<T.GetAuditLogResponse> {
     const path = buildPathAndQuery('/auth/action/logs/:id', {
       path: request ?? {},
@@ -677,20 +663,6 @@ export class AuthClient {
     const response = await userActionFetch(path, {
       method: 'POST',
       body: request.body,
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async listApplications(): Promise<T.ListApplicationsResponse> {
-    const path = buildPathAndQuery('/auth/apps', {
-      path: {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
