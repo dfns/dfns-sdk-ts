@@ -172,6 +172,7 @@ export type CreateAllocationResponse = {
             tid?: string | undefined;
         };
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation was created. */
     dateCreated: string;
 } & {
     actions: {
@@ -321,6 +322,7 @@ export type CreateAllocationResponse = {
         feeSponsorId?: string | undefined;
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation action was created. */
         dateCreated: string;
     }[];
 };
@@ -423,6 +425,7 @@ export type CreateAllocationActionResponse = {
             tid?: string | undefined;
         };
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation was created. */
     dateCreated: string;
 } & {
     actions: {
@@ -572,6 +575,7 @@ export type CreateAllocationActionResponse = {
         feeSponsorId?: string | undefined;
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation action was created. */
         dateCreated: string;
     }[];
 };
@@ -655,6 +659,7 @@ export type CreateAllocationQuoteResponse = {
     };
     /** Estimated fill time in seconds. */
     estFillTime: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the quote was created. */
     dateCreated: string;
 };
 
@@ -726,6 +731,7 @@ export type GetAllocationResponse = {
             tid?: string | undefined;
         };
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation was created. */
     dateCreated: string;
 } & {
     actions: {
@@ -875,6 +881,7 @@ export type GetAllocationResponse = {
         feeSponsorId?: string | undefined;
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation action was created. */
         dateCreated: string;
     }[];
 };
@@ -1048,6 +1055,7 @@ export type ListAllocationActionsResponse = {
         feeSponsorId?: string | undefined;
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation action was created. */
         dateCreated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -1126,6 +1134,7 @@ export type ListAllocationsResponse = {
                 tid?: string | undefined;
             };
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date. When the allocation was created. */
         dateCreated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */

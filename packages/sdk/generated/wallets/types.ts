@@ -28,6 +28,8 @@ export type AbortTransactionResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -82,7 +84,7 @@ export type AbortTransactionResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -196,9 +198,13 @@ export type AbortTransactionResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -713,6 +719,18 @@ export type AbortTransferResponse = {
         to: string;
         /** The memo or destination tag. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -755,6 +773,18 @@ export type AbortTransferResponse = {
         amount: string;
         /** The memo. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -1242,9 +1272,13 @@ export type AbortTransferResponse = {
     txHash?: string | undefined;
     /** The fee paid for this transfer in minimum denomination. */
     fee?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
     dateConfirmed?: string | undefined;
     /** The id of the approval request if this transfer triggered a policy. */
     approvalId?: string | undefined;
@@ -1296,11 +1330,14 @@ export type AcceptOfferResponse = {
     from: string;
     to: string;
     value: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was created. */
     timestamp: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer expires. */
     expiresAt?: string | undefined;
     memo?: string | undefined;
     /** Transaction id. */
     settlementTransactionId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was settled. */
     dateSettled?: string | undefined;
 };
 
@@ -1346,6 +1383,8 @@ export type ActivateWalletResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -1400,7 +1439,7 @@ export type ActivateWalletResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -1514,9 +1553,13 @@ export type ActivateWalletResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -1528,6 +1571,171 @@ export type ActivateWalletResponse = {
 };
 
 export type ActivateWalletRequest = ActivateWalletParams & { body: ActivateWalletBody }
+
+export type BatchGetWalletAssetsBody = {
+    /** The wallets to read, up to 1,000, returned in this order across pages. Without walletIds, the call reads every active wallet of your organization, oldest first, page by page. */
+    walletIds?: string[] | undefined;
+    /** Which assets each wallet returns: 'verified', the default, returns the native asset and the verified tokens with a nonzero balance; 'native' returns the native asset only; 'all' returns the native asset and every token with a nonzero balance, verified or not. Cannot be combined with tokens. */
+    assets?: ("native" | "verified" | "all") | undefined;
+    /** Returns only these tokens, up to 100, verified or not, zero balances included. A token the wallet never held is absent. With walletIds, the number of walletIds times the number of tokens is at most 25,000, such as 1,000 wallets and 25 tokens, or 250 wallets and 100 tokens; without, each page holds as many wallets as keep that product within 25,000. Write each tid as Dfns returns it: a Solana mint of the Token-2022 program is spl2022:<mint>, the kind Get Wallet Assets returns as Spl2022. Cannot be combined with assets. */
+    tokens?: {
+        network: string;
+        /** Canonical token identifier including its kind prefix, e.g. erc20:<contract>, spl:<mint>, hts:<token-id>, or native:eth. */
+        tid: string;
+    }[] | undefined;
+    /** Adds totals: the assets of the page summed per network and token. */
+    includeTotals?: boolean | undefined;
+    /** The nextPageToken of the previous page. Send it with the rest of the request unchanged to get the next wallets. */
+    paginationToken?: string | undefined;
+};
+
+export type BatchGetWalletAssetsResponse = {
+    /** One item per wallet found on this page, in the order of walletIds, or oldest wallet first without it. Match items by walletId: ids not found are left out. */
+    items: {
+        walletId: string;
+        /** Network of the wallet. */
+        network: string | ("KeyECDSA" | "KeyEdDSA" | "KeyECDSAStark");
+        assets: (({
+            kind: "Native";
+        } | {
+            kind: "Aip21";
+            metadata: string;
+        } | {
+            kind: "Asa";
+            assetId: string;
+        } | {
+            kind: "Cis2";
+            tokenAddress: string;
+        } | {
+            kind: "Erc20" | "Snip2" | "Trc20";
+            contract: string;
+        } | {
+            kind: "Erc7984";
+            contract: string;
+        } | {
+            kind: "Hts";
+            tokenId: string;
+        } | {
+            kind: "Iou";
+            currency: string;
+            issuer: string;
+        } | {
+            kind: "Cip56";
+            instrumentId: string;
+            instrumentAdmin: string;
+        } | {
+            kind: "Coin" | "LockedCoin";
+            coin: string;
+        } | {
+            kind: "Xls33";
+            issuanceId: string;
+        } | {
+            kind: "Asset";
+            assetId: string;
+        } | {
+            kind: "Cis7";
+            tokenId: string;
+        } | {
+            kind: "Sep41";
+            issuer: string;
+            assetCode: string;
+        } | {
+            kind: "Trc10";
+            tokenId: string;
+        } | {
+            kind: "Spl" | "Spl2022";
+            mint: string;
+        } | {
+            kind: "Tep74";
+            master: string;
+        }) & {
+            /** Ticker symbol of the asset, such as ETH or USDC, when it has one. */
+            symbol?: string | undefined;
+            /** Number of decimals of the asset: balance divided by 10^decimals is the amount in whole units. */
+            decimals: number;
+            /** Whether the token is verified, by DFNS or by your organization. Unverified tokens can be spam. See [Token verification](https://docs.dfns.co/guides/verify-tokens). */
+            verified?: boolean | undefined;
+            /** Balance in the asset's smallest unit, as a string. */
+            balance: string;
+            /** Canonical token identifier including its kind prefix, such as erc20:<contract>. */
+            tid: string;
+            /** Block of the last change Dfns recorded to this balance, not of the last time Dfns checked it. */
+            blockNumber: number;
+        })[];
+    }[];
+    /** Present when includeTotals is set: one entry per network and token, over the assets of this page. An asset whose balance is not a whole number of base units, such as a confidential token, is left out. */
+    totals?: (({
+        kind: "Native";
+    } | {
+        kind: "Aip21";
+        metadata: string;
+    } | {
+        kind: "Asa";
+        assetId: string;
+    } | {
+        kind: "Cis2";
+        tokenAddress: string;
+    } | {
+        kind: "Erc20" | "Snip2" | "Trc20";
+        contract: string;
+    } | {
+        kind: "Erc7984";
+        contract: string;
+    } | {
+        kind: "Hts";
+        tokenId: string;
+    } | {
+        kind: "Iou";
+        currency: string;
+        issuer: string;
+    } | {
+        kind: "Cip56";
+        instrumentId: string;
+        instrumentAdmin: string;
+    } | {
+        kind: "Coin" | "LockedCoin";
+        coin: string;
+    } | {
+        kind: "Xls33";
+        issuanceId: string;
+    } | {
+        kind: "Asset";
+        assetId: string;
+    } | {
+        kind: "Cis7";
+        tokenId: string;
+    } | {
+        kind: "Sep41";
+        issuer: string;
+        assetCode: string;
+    } | {
+        kind: "Trc10";
+        tokenId: string;
+    } | {
+        kind: "Spl" | "Spl2022";
+        mint: string;
+    } | {
+        kind: "Tep74";
+        master: string;
+    }) & {
+        /** Ticker symbol of the asset, such as ETH or USDC, when it has one. */
+        symbol?: string | undefined;
+        /** Number of decimals of the asset: balance divided by 10^decimals is the amount in whole units. */
+        decimals: number;
+        /** Whether the token is verified, by DFNS or by your organization. Unverified tokens can be spam. See [Token verification](https://docs.dfns.co/guides/verify-tokens). */
+        verified?: boolean | undefined;
+        /** Sum of the returned balances of this token, in the asset's smallest unit. */
+        balance: string;
+        /** Network of the token. */
+        network: string;
+        /** Canonical token identifier including its kind prefix, such as erc20:<contract>. */
+        tid: string;
+    })[] | undefined;
+    /** Present when more wallets remain. Send it as paginationToken, with the rest of the request unchanged, to get them. */
+    nextPageToken?: string | undefined;
+};
+
+export type BatchGetWalletAssetsRequest = { body: BatchGetWalletAssetsBody }
 
 export type BulkCreateWalletsBody = {
     /** Networks the wallets will be created on, all sharing an address format (e.g. EVM networks). Each address in the batch gets one wallet per network. */
@@ -1581,6 +1789,8 @@ export type CancelTransactionResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -1635,7 +1845,7 @@ export type CancelTransactionResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -1749,9 +1959,13 @@ export type CancelTransactionResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -1794,6 +2008,8 @@ export type CancelTransferResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -1848,7 +2064,7 @@ export type CancelTransferResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -1962,9 +2178,13 @@ export type CancelTransferResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -2240,6 +2460,8 @@ export type GenerateSignatureBody = {
     kind: "Psbt";
     /** The hex encoded PSBT. */
     psbt: string;
+    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
     network?: string | undefined;
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -2451,6 +2673,8 @@ export type GenerateSignatureResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         network?: string | undefined;
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -2622,9 +2846,13 @@ export type GenerateSignatureResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
     dateSigned?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -2713,11 +2941,14 @@ export type GetOfferResponse = {
     from: string;
     to: string;
     value: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was created. */
     timestamp: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer expires. */
     expiresAt?: string | undefined;
     memo?: string | undefined;
     /** Transaction id. */
     settlementTransactionId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was settled. */
     dateSettled?: string | undefined;
 };
 
@@ -2852,6 +3083,8 @@ export type GetSignatureResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         network?: string | undefined;
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -3022,9 +3255,13 @@ export type GetSignatureResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
     dateSigned?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -3065,6 +3302,8 @@ export type GetTransactionResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -3119,7 +3358,7 @@ export type GetTransactionResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -3233,9 +3472,13 @@ export type GetTransactionResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -3750,6 +3993,18 @@ export type GetTransferResponse = {
         to: string;
         /** The memo or destination tag. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -3792,6 +4047,18 @@ export type GetTransferResponse = {
         amount: string;
         /** The memo. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -4279,9 +4546,13 @@ export type GetTransferResponse = {
     txHash?: string | undefined;
     /** The fee paid for this transfer in minimum denomination. */
     fee?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
     dateConfirmed?: string | undefined;
     /** The id of the approval request if this transfer triggered a policy. */
     approvalId?: string | undefined;
@@ -5859,11 +6130,14 @@ export type ListOffersResponse = {
         from: string;
         to: string;
         value: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was created. */
         timestamp: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer expires. */
         expiresAt?: string | undefined;
         memo?: string | undefined;
         /** Transaction id. */
         settlementTransactionId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was settled. */
         dateSettled?: string | undefined;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -5877,7 +6151,9 @@ export type ListOrgWalletHistoryQuery = {
     limit?: number | undefined;
     /** Opaque token used to retrieve the next page. Returned as `nextPageToken` from the previous request. */
     paginationToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Start of the time range to query. */
     startTime: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). End of the time range to query. */
     endTime: string;
 };
 
@@ -6043,6 +6319,8 @@ export type ListSignaturesResponse = {
             kind: "Psbt";
             /** The hex encoded PSBT. */
             psbt: string;
+            /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+            sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
             network?: string | undefined;
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
@@ -6213,9 +6491,13 @@ export type ListSignaturesResponse = {
         txHash?: string | undefined;
         fee?: string | undefined;
         approvalId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
         dateRequested: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
         datePolicyResolved?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
         dateSigned?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
         dateConfirmed?: string | undefined;
         externalId?: string | undefined;
         /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -6268,6 +6550,8 @@ export type ListTransactionsResponse = {
             kind: "Psbt";
             /** The hex encoded PSBT. */
             psbt: string;
+            /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+            sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
         } | {
@@ -6322,7 +6606,7 @@ export type ListTransactionsResponse = {
             externalId?: string | undefined;
         } | {
             kind: "CreateSolanaNonceAccounts";
-            /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+            /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
             nonceAuthority?: string | undefined;
             /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
             count?: number | undefined;
@@ -6436,9 +6720,13 @@ export type ListTransactionsResponse = {
         txHash?: string | undefined;
         fee?: string | undefined;
         approvalId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
         dateRequested: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
         datePolicyResolved?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
         dateBroadcasted?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
         dateConfirmed?: string | undefined;
         externalId?: string | undefined;
         /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -6965,6 +7253,18 @@ export type ListTransfersResponse = {
             to: string;
             /** The memo or destination tag. */
             memo?: (string | "") | undefined;
+            /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+            maxCustomFees?: ({
+                kind: "Native";
+                /** The maximum fee accepted, in tinybars. */
+                amount: string;
+            } | {
+                kind: "Hts";
+                /** The token the fee is charged in. */
+                tokenId: string;
+                /** The maximum fee accepted, in minimum denomination. */
+                amount: string;
+            })[] | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
             externalId?: string | undefined;
             /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -7007,6 +7307,18 @@ export type ListTransfersResponse = {
             amount: string;
             /** The memo. */
             memo?: (string | "") | undefined;
+            /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+            maxCustomFees?: ({
+                kind: "Native";
+                /** The maximum fee accepted, in tinybars. */
+                amount: string;
+            } | {
+                kind: "Hts";
+                /** The token the fee is charged in. */
+                tokenId: string;
+                /** The maximum fee accepted, in minimum denomination. */
+                amount: string;
+            })[] | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
             externalId?: string | undefined;
             /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -7494,9 +7806,13 @@ export type ListTransfersResponse = {
         txHash?: string | undefined;
         /** The fee paid for this transfer in minimum denomination. */
         fee?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
         dateRequested: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
         datePolicyResolved?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
         dateBroadcasted?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
         dateConfirmed?: string | undefined;
         /** The id of the approval request if this transfer triggered a policy. */
         approvalId?: string | undefined;
@@ -7622,11 +7938,14 @@ export type RejectOfferResponse = {
     from: string;
     to: string;
     value: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was created. */
     timestamp: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer expires. */
     expiresAt?: string | undefined;
     memo?: string | undefined;
     /** Transaction id. */
     settlementTransactionId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the offer was settled. */
     dateSettled?: string | undefined;
 };
 
@@ -7808,7 +8127,7 @@ export type SearchWalletsResponse = {
             balance: string;
         }) | undefined;
         /** Inline assets for the wallet, populated by setting 'includeAssets' to 'native' or 'verified'. The native asset is always included (even at a zero balance); among tokens, only verified ones with a positive balance appear — unverified tokens are never listed. Please contact us to get your token verified if you want it to appear in this list. */
-        assets?: (({
+        assets?: ((({
             kind: "Native";
         } | {
             kind: "Aip21";
@@ -7870,6 +8189,9 @@ export type SearchWalletsResponse = {
             verified?: boolean | undefined;
             /** Balance in the asset's smallest unit, as a string. */
             balance: string;
+        }) & {
+            /** Block of the last change Dfns recorded to this balance, not of the last time Dfns checked it. */
+            blockNumber: number;
         })[] | undefined;
     }[];
     /** Present when more results exist. Send it as paginationToken, with the rest of the request unchanged, to get the next page. */
@@ -7890,6 +8212,8 @@ export type SignAndBroadcastTransactionBody = {
     kind: "Psbt";
     /** The hex encoded PSBT. */
     psbt: string;
+    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
 } | {
@@ -7944,7 +8268,7 @@ export type SignAndBroadcastTransactionBody = {
     externalId?: string | undefined;
 } | {
     kind: "CreateSolanaNonceAccounts";
-    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
     nonceAuthority?: string | undefined;
     /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
     count?: number | undefined;
@@ -8000,6 +8324,8 @@ export type SignAndBroadcastTransactionResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -8054,7 +8380,7 @@ export type SignAndBroadcastTransactionResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -8168,9 +8494,13 @@ export type SignAndBroadcastTransactionResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -8221,6 +8551,8 @@ export type SpeedUpTransactionResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -8275,7 +8607,7 @@ export type SpeedUpTransactionResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -8389,9 +8721,13 @@ export type SpeedUpTransactionResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -8434,6 +8770,8 @@ export type SpeedUpTransferResponse = {
         kind: "Psbt";
         /** The hex encoded PSBT. */
         psbt: string;
+        /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+        sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
     } | {
@@ -8488,7 +8826,7 @@ export type SpeedUpTransferResponse = {
         externalId?: string | undefined;
     } | {
         kind: "CreateSolanaNonceAccounts";
-        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+        /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
         nonceAuthority?: string | undefined;
         /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
         count?: number | undefined;
@@ -8602,9 +8940,13 @@ export type SpeedUpTransferResponse = {
     txHash?: string | undefined;
     fee?: string | undefined;
     approvalId?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
     dateConfirmed?: string | undefined;
     externalId?: string | undefined;
     /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -9104,6 +9446,18 @@ export type TransferAssetBody = {
     to: string;
     /** The memo or destination tag. */
     memo?: (string | "") | undefined;
+    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+    maxCustomFees?: ({
+        kind: "Native";
+        /** The maximum fee accepted, in tinybars. */
+        amount: string;
+    } | {
+        kind: "Hts";
+        /** The token the fee is charged in. */
+        tokenId: string;
+        /** The maximum fee accepted, in minimum denomination. */
+        amount: string;
+    })[] | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
     externalId?: string | undefined;
     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -9146,6 +9500,18 @@ export type TransferAssetBody = {
     amount: string;
     /** The memo. */
     memo?: (string | "") | undefined;
+    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+    maxCustomFees?: ({
+        kind: "Native";
+        /** The maximum fee accepted, in tinybars. */
+        amount: string;
+    } | {
+        kind: "Hts";
+        /** The token the fee is charged in. */
+        tokenId: string;
+        /** The maximum fee accepted, in minimum denomination. */
+        amount: string;
+    })[] | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
     externalId?: string | undefined;
     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -10098,6 +10464,18 @@ export type TransferAssetResponse = {
         to: string;
         /** The memo or destination tag. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -10140,6 +10518,18 @@ export type TransferAssetResponse = {
         amount: string;
         /** The memo. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -10627,9 +11017,13 @@ export type TransferAssetResponse = {
     txHash?: string | undefined;
     /** The fee paid for this transfer in minimum denomination. */
     fee?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
     dateConfirmed?: string | undefined;
     /** The id of the approval request if this transfer triggered a policy. */
     approvalId?: string | undefined;

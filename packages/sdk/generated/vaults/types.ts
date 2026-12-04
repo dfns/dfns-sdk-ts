@@ -601,6 +601,18 @@ export type CreateVaultTransferResponse = {
         to: string;
         /** The memo or destination tag. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -643,6 +655,18 @@ export type CreateVaultTransferResponse = {
         amount: string;
         /** The memo. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -1130,9 +1154,13 @@ export type CreateVaultTransferResponse = {
     txHash?: string | undefined;
     /** The fee paid for this transfer in minimum denomination. */
     fee?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
     dateConfirmed?: string | undefined;
     /** The id of the approval request if this transfer triggered a policy. */
     approvalId?: string | undefined;
@@ -1370,6 +1398,7 @@ export type ListVaultHistoryResponse = {
         vaultId: string;
         /** The vault wallet the item is on. */
         walletId: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the item was opened: the deposit, the transfer request or the lock event. */
         timestamp: string;
         network: string;
         /** The token identifier of the asset moved (e.g. `native:eth`, `erc20:0x...`). */
@@ -1451,6 +1480,7 @@ export type ListVaultHistoryResponse = {
         vaultId: string;
         /** The vault wallet the item is on. */
         walletId: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the item was opened: the deposit, the transfer request or the lock event. */
         timestamp: string;
         network: string;
         /** The token identifier of the asset moved (e.g. `native:eth`, `erc20:0x...`). */
@@ -1955,6 +1985,18 @@ export type ListVaultHistoryResponse = {
                 to: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -1997,6 +2039,18 @@ export type ListVaultHistoryResponse = {
                 amount: string;
                 /** The memo. */
                 memo?: (string | "") | undefined;
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -2484,9 +2538,13 @@ export type ListVaultHistoryResponse = {
             txHash?: string | undefined;
             /** The fee paid for this transfer in minimum denomination. */
             fee?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
             dateConfirmed?: string | undefined;
             /** The id of the approval request if this transfer triggered a policy. */
             approvalId?: string | undefined;
@@ -2534,6 +2592,7 @@ export type ListVaultHistoryResponse = {
         vaultId: string;
         /** The vault wallet the item is on. */
         walletId: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the item was opened: the deposit, the transfer request or the lock event. */
         timestamp: string;
         network: string;
         /** The token identifier of the asset moved (e.g. `native:eth`, `erc20:0x...`). */
@@ -3388,6 +3447,18 @@ export type TransferVaultLockResponse = {
         to: string;
         /** The memo or destination tag. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -3430,6 +3501,18 @@ export type TransferVaultLockResponse = {
         amount: string;
         /** The memo. */
         memo?: (string | "") | undefined;
+        /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+        maxCustomFees?: ({
+            kind: "Native";
+            /** The maximum fee accepted, in tinybars. */
+            amount: string;
+        } | {
+            kind: "Hts";
+            /** The token the fee is charged in. */
+            tokenId: string;
+            /** The maximum fee accepted, in minimum denomination. */
+            amount: string;
+        })[] | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
         externalId?: string | undefined;
         /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
@@ -3917,9 +4000,13 @@ export type TransferVaultLockResponse = {
     txHash?: string | undefined;
     /** The fee paid for this transfer in minimum denomination. */
     fee?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
     datePolicyResolved?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
     dateBroadcasted?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
     dateConfirmed?: string | undefined;
     /** The id of the approval request if this transfer triggered a policy. */
     approvalId?: string | undefined;

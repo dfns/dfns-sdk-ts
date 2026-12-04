@@ -54,7 +54,9 @@ export type CreatePayinResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
     dateFinalized?: string | undefined;
     provider: "CircleMint";
     /** Circle Mint provider-specific payin data. */
@@ -69,6 +71,7 @@ export type CreatePayinResponse = {
         circleTransferId?: string | undefined;
         /** The blockchain transaction hash of the delivery transfer. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the transfer confirmed on-chain. */
         dateTransferConfirmed?: string | undefined;
     };
 } | {
@@ -91,7 +94,9 @@ export type CreatePayinResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
     dateFinalized?: string | undefined;
     provider: "Borderless";
     /** Borderless provider-specific payin data. */
@@ -135,6 +140,7 @@ export type CreatePayinResponse = {
         } | undefined;
         /** The blockchain transaction hash of the stablecoin delivery. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain delivery was confirmed. */
         dateDeliveryConfirmed?: string | undefined;
     };
 };
@@ -182,6 +188,7 @@ export type CreatePayinQuoteResponse = {
     quotes: {
         /** Executable quote id — pass it to Create Payin to lock this rate until it expires. */
         quoteId?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the executable quote expires. */
         dateExpires?: string | undefined;
         /** The offer from the provider. */
         offer: {
@@ -243,7 +250,9 @@ export type GetPayinResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
     dateFinalized?: string | undefined;
     provider: "CircleMint";
     /** Circle Mint provider-specific payin data. */
@@ -258,6 +267,7 @@ export type GetPayinResponse = {
         circleTransferId?: string | undefined;
         /** The blockchain transaction hash of the delivery transfer. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the transfer confirmed on-chain. */
         dateTransferConfirmed?: string | undefined;
     };
 } | {
@@ -280,7 +290,9 @@ export type GetPayinResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
     dateFinalized?: string | undefined;
     provider: "Borderless";
     /** Borderless provider-specific payin data. */
@@ -324,6 +336,7 @@ export type GetPayinResponse = {
         } | undefined;
         /** The blockchain transaction hash of the stablecoin delivery. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain delivery was confirmed. */
         dateDeliveryConfirmed?: string | undefined;
     };
 };
@@ -455,7 +468,9 @@ export type ListPayinsResponse = {
             /** Token id. */
             tokenId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
         dateFinalized?: string | undefined;
         provider: "CircleMint";
         /** Circle Mint provider-specific payin data. */
@@ -470,6 +485,7 @@ export type ListPayinsResponse = {
             circleTransferId?: string | undefined;
             /** The blockchain transaction hash of the delivery transfer. */
             transactionHash?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the transfer confirmed on-chain. */
             dateTransferConfirmed?: string | undefined;
         };
     } | {
@@ -492,7 +508,9 @@ export type ListPayinsResponse = {
             /** Token id. */
             tokenId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payin was finalized. */
         dateFinalized?: string | undefined;
         provider: "Borderless";
         /** Borderless provider-specific payin data. */
@@ -536,6 +554,7 @@ export type ListPayinsResponse = {
             } | undefined;
             /** The blockchain transaction hash of the stablecoin delivery. */
             transactionHash?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain delivery was confirmed. */
             dateDeliveryConfirmed?: string | undefined;
         };
     })[];
