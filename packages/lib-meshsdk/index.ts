@@ -71,7 +71,11 @@ export class DfnsWallet implements ISigner {
     return res.signedData
   }
 
-  async signTxs(): Promise<string[]> {
-    throw new DfnsError(-1, 'Method not implemented.')
+  async signTxs(unsignedTxs: string[], _partialSign?: boolean): Promise<string[]> {
+    const signed: string[] = []
+    for (const unsignedTx of unsignedTxs) {
+      signed.push(await this.signTx(unsignedTx))
+    }
+    return signed
   }
 }
