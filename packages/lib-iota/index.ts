@@ -42,9 +42,25 @@ export type SignedTransaction = {
 } 
 
 export class DfnsWallet extends Signer {
-  // no-lint
-  sign(bytes: Uint8Array): Promise<Uint8Array> {
-    throw new Error('Method not implemented.')
+  async sign(bytes: Uint8Array): Promise<Uint8Array> {
+    if (bytes.length !== 32) {
+      throw new DfnsError(-1, 'Iota sign digest must be 32 bytes', { length: bytes.length })
+    }
+
+    const res = await this.dfnsClient.wallets.generateSignature({
+      walletId: this.metadata.id,
+      body: {
+        kind: 'Hash',
+        hash: '0x' + Buffer.from(bytes).toString('hex'),
+      },
+    })
+
+    assertSigned(res)
+    if (!res.signature?.encoded) {
+      throw new DfnsError(-1, 'signature missing', res)
+    }
+
+    return Uint8Array.from(hexToBuffer(res.signature.encoded))
   }
 
   private readonly dfnsClient: DfnsApiClient
