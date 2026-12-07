@@ -3127,7 +3127,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -3165,6 +3171,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -3206,6 +3217,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -3283,6 +3299,11 @@ export type CreateApprovalDecisionResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -3323,7 +3344,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -3505,6 +3532,11 @@ export type CreateApprovalDecisionResponse = {
                     keyStoreId?: {
                         in: string[];
                     } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                 } | undefined;
             } | {
                 id: string;
@@ -3620,6 +3652,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3664,6 +3701,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3708,6 +3750,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3754,7 +3801,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         };
     } | {
@@ -3953,7 +4006,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Permissions:Assign";
@@ -3987,6 +4046,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4024,6 +4088,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4097,6 +4166,11 @@ export type CreatePolicyBody = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -4133,7 +4207,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Wallets:Sign";
@@ -4311,6 +4391,11 @@ export type CreatePolicyBody = {
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     name: string;
@@ -4418,6 +4503,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4458,6 +4548,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4498,6 +4593,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4540,7 +4640,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type CreatePolicyResponse = {
@@ -4579,7 +4685,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -4617,6 +4729,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4658,6 +4775,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4735,6 +4857,11 @@ export type CreatePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -4775,7 +4902,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -4957,6 +5090,11 @@ export type CreatePolicyResponse = {
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     id: string;
@@ -5072,6 +5210,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5116,6 +5259,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5160,6 +5308,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5206,7 +5359,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type CreatePolicyRequest = { body: CreatePolicyBody }
@@ -5251,7 +5410,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -5289,6 +5454,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -5330,6 +5500,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -5407,6 +5582,11 @@ export type DeletePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -5447,7 +5627,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -5629,6 +5815,11 @@ export type DeletePolicyResponse = {
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     id: string;
@@ -5744,6 +5935,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5788,6 +5984,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5832,6 +6033,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5878,7 +6084,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type DeletePolicyRequest = DeletePolicyParams
@@ -9013,7 +9225,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -9051,6 +9269,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -9092,6 +9315,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -9169,6 +9397,11 @@ export type GetApprovalResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -9209,7 +9442,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -9391,6 +9630,11 @@ export type GetApprovalResponse = {
                     keyStoreId?: {
                         in: string[];
                     } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                 } | undefined;
             } | {
                 id: string;
@@ -9506,6 +9750,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9550,6 +9799,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9594,6 +9848,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9640,7 +9899,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         };
     } | {
@@ -9847,7 +10112,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -9885,6 +10156,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -9926,6 +10202,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -10003,6 +10284,11 @@ export type GetPolicyResponse = ({
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -10043,7 +10329,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -10225,6 +10517,11 @@ export type GetPolicyResponse = ({
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     id: string;
@@ -10340,6 +10637,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -10384,6 +10686,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -10428,6 +10735,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -10474,7 +10786,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 }) & {
     pendingChangeRequest?: {
         id: string;
@@ -10526,7 +10844,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         } | {
             id: string;
             name: string;
@@ -10564,6 +10888,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 permissionId: {
                     in: string[];
                 };
@@ -10605,6 +10934,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 permissionId: {
                     in: string[];
                 };
@@ -10682,6 +11016,11 @@ export type GetPolicyResponse = ({
                 autoRejectTimeout?: (number | undefined) | null;
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 policyId: {
                     in: string[];
                 };
@@ -10722,7 +11061,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         } | {
             id: string;
             name: string;
@@ -10904,6 +11249,11 @@ export type GetPolicyResponse = ({
                 keyStoreId?: {
                     in: string[];
                 } | undefined;
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
             } | undefined;
         } | {
             id: string;
@@ -11019,6 +11369,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -11063,6 +11418,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -11107,6 +11467,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -11153,7 +11518,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         };
     } | undefined;
 };
@@ -14298,7 +14669,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 } | {
                     id: string;
                     name: string;
@@ -14336,6 +14713,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         permissionId: {
                             in: string[];
                         };
@@ -14377,6 +14759,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         permissionId: {
                             in: string[];
                         };
@@ -14454,6 +14841,11 @@ export type ListApprovalsResponse = {
                         autoRejectTimeout?: (number | undefined) | null;
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         policyId: {
                             in: string[];
                         };
@@ -14494,7 +14886,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 } | {
                     id: string;
                     name: string;
@@ -14676,6 +15074,11 @@ export type ListApprovalsResponse = {
                         keyStoreId?: {
                             in: string[];
                         } | undefined;
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                     } | undefined;
                 } | {
                     id: string;
@@ -14791,6 +15194,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14835,6 +15243,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14879,6 +15292,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14925,7 +15343,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 };
             };
         } | {
@@ -15138,7 +15562,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     } | {
         id: string;
         name: string;
@@ -15176,6 +15606,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             permissionId: {
                 in: string[];
             };
@@ -15217,6 +15652,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             permissionId: {
                 in: string[];
             };
@@ -15294,6 +15734,11 @@ export type ListPoliciesResponse = {
             autoRejectTimeout?: (number | undefined) | null;
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             policyId: {
                 in: string[];
             };
@@ -15334,7 +15779,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     } | {
         id: string;
         name: string;
@@ -15516,6 +15967,11 @@ export type ListPoliciesResponse = {
             keyStoreId?: {
                 in: string[];
             } | undefined;
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
         } | undefined;
     } | {
         id: string;
@@ -15631,6 +16087,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15675,6 +16136,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15719,6 +16185,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15765,7 +16236,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     }) & {
         pendingChangeRequest?: {
             id: string;
@@ -15817,7 +16294,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -15855,6 +16338,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -15896,6 +16384,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -15973,6 +16466,11 @@ export type ListPoliciesResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -16013,7 +16511,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -16195,6 +16699,11 @@ export type ListPoliciesResponse = {
                     keyStoreId?: {
                         in: string[];
                     } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                 } | undefined;
             } | {
                 id: string;
@@ -16310,6 +16819,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -16354,6 +16868,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -16398,6 +16917,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -16444,7 +16968,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         } | undefined;
     })[];
@@ -16514,7 +17044,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Permissions:Assign";
@@ -16548,6 +17084,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -16585,6 +17126,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -16658,6 +17204,11 @@ export type UpdatePolicyBody = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -16694,7 +17245,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Wallets:Sign";
@@ -16872,6 +17429,11 @@ export type UpdatePolicyBody = {
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     name: string;
@@ -16979,6 +17541,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17019,6 +17586,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17059,6 +17631,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17101,7 +17678,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type UpdatePolicyParams = {
@@ -17144,7 +17727,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -17182,6 +17771,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -17223,6 +17817,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -17300,6 +17899,11 @@ export type UpdatePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -17340,7 +17944,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -17522,6 +18132,11 @@ export type UpdatePolicyResponse = {
         keyStoreId?: {
             in: string[];
         } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
     } | undefined;
 } | {
     id: string;
@@ -17637,6 +18252,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17681,6 +18301,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17725,6 +18350,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -17771,7 +18401,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type UpdatePolicyRequest = UpdatePolicyParams & { body: UpdatePolicyBody }

@@ -230,8 +230,14 @@ export type CreateCredentialBody = {
         /** Base64url-encoded public key. */
         attestationData: string;
     };
-    /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
     encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
     /** Human-readable name of the credential. */
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
@@ -670,8 +676,14 @@ export type CreateCredentialWithCodeBody = {
         /** Base64url-encoded public key. */
         attestationData: string;
     };
-    /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
     encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
     /** Human-readable name of the credential. */
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
@@ -910,14 +922,25 @@ export type CreateLoginChallengeResponse = {
             id: string;
         }[];
         /** List of password protected keys that the user can use to sign the login challenge. */
-        passwordProtectedKey?: {
+        passwordProtectedKey?: ({
             /** Is always `public-key`. */
             type: "public-key";
             /** ID that identifies the credential. */
             id: string;
+            /** Version of the credential. Absent for version 1 credentials. */
+            version?: 1 | undefined;
             /** Encrypted Private Key. Only the user knows the password to decrypt it and have access to the private key. */
             encryptedPrivateKey: string;
-        }[] | undefined;
+        } | {
+            /** Is always `public-key`. */
+            type: "public-key";
+            /** ID that identifies the credential. */
+            id: string;
+            /** Version of the credential. */
+            version: 2;
+            /** Base64url-encoded salt used to derive the password verifier and the key encryption key. The encrypted private key is released through Release Password-protected Key. */
+            salt: string;
+        })[] | undefined;
         /** List of WebAuthn credentials that the user can use to sign the user action. */
         webauthn: {
             /** Is always `public-key`. */
@@ -1122,6 +1145,17 @@ export type CreateRegistrationChallengeResponse = {
 };
 
 export type CreateRegistrationChallengeRequest = { body: CreateRegistrationChallengeBody }
+
+export type CreateSecretsImportSessionResponse = {
+    /** Public key used for encryption: P-256, base64url of the SPKI DER. */
+    publicKey: string;
+    /** JWE protected header to seal the secrets with, used as-is. */
+    protectedHeader: {
+        typ: string;
+    } & {
+        [x: string]: any;
+    };
+};
 
 export type CreateServiceAccountBody = {
     /** Human-readable name of the Service Account. */
@@ -1413,14 +1447,25 @@ export type CreateUserActionChallengeResponse = {
             id: string;
         }[];
         /** List of password protected keys that the user can use to sign the login challenge. */
-        passwordProtectedKey?: {
+        passwordProtectedKey?: ({
             /** Is always `public-key`. */
             type: "public-key";
             /** ID that identifies the credential. */
             id: string;
+            /** Version of the credential. Absent for version 1 credentials. */
+            version?: 1 | undefined;
             /** Encrypted Private Key. Only the user knows the password to decrypt it and have access to the private key. */
             encryptedPrivateKey: string;
-        }[] | undefined;
+        } | {
+            /** Is always `public-key`. */
+            type: "public-key";
+            /** ID that identifies the credential. */
+            id: string;
+            /** Version of the credential. */
+            version: 2;
+            /** Base64url-encoded salt used to derive the password verifier and the key encryption key. The encrypted private key is released through Release Password-protected Key. */
+            salt: string;
+        })[] | undefined;
         /** List of WebAuthn credentials that the user can use to sign the user action. */
         webauthn: {
             /** Is always `public-key`. */
@@ -2780,8 +2825,14 @@ export type OidcLoginCredentialsBody = {
         /** Base64url-encoded public key. */
         attestationData: string;
     };
-    /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
     encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
     /** Human-readable name of the credential. */
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
@@ -2907,8 +2958,14 @@ export type RecoverBody = {
                 /** Base64url-encoded public key. */
                 attestationData: string;
             };
-            /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+            /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
             encryptedPrivateKey: string;
+            /** Credential version. Set to `2` to register a credential released only against a password proof. */
+            version?: 2 | undefined;
+            /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+            passwordVerifier?: string | undefined;
+            /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+            salt?: string | undefined;
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         };
@@ -2946,8 +3003,14 @@ export type RecoverBody = {
                 /** Base64url-encoded public key. */
                 attestationData: string;
             };
-            /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+            /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
             encryptedPrivateKey: string;
+            /** Credential version. Set to `2` to register a credential released only against a password proof. */
+            version?: 2 | undefined;
+            /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+            passwordVerifier?: string | undefined;
+            /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+            salt?: string | undefined;
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         }) | undefined;
@@ -3034,8 +3097,14 @@ export type RegisterBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     };
@@ -3073,8 +3142,14 @@ export type RegisterBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     }) | undefined;
@@ -3160,8 +3235,14 @@ export type RegisterEndUserBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     };
@@ -3199,8 +3280,14 @@ export type RegisterEndUserBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     }) | undefined;
@@ -3310,6 +3397,27 @@ export type RegisterEndUserResponse = {
 };
 
 export type RegisterEndUserRequest = { body: RegisterEndUserBody }
+
+export type ReleasePasswordProtectedKeyBody = {
+    /** Challenge identifier of the challenge the released key will sign. */
+    challengeIdentifier: string;
+    /** One proof per password-protected key listed in the challenge. A user has at most 5 active version 2 password-protected keys. */
+    proofs: {
+        /** ID of the password-protected key the proof is for. */
+        credId: string;
+        /** Base64url-encoded `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
+        proof: string;
+    }[];
+};
+
+export type ReleasePasswordProtectedKeyResponse = {
+    /** ID of the password-protected key the password matched. */
+    credId: string;
+    /** Encrypted private key of that credential. */
+    encryptedPrivateKey: string;
+};
+
+export type ReleasePasswordProtectedKeyRequest = { body: ReleasePasswordProtectedKeyBody }
 
 export type RemoveUserGroupMembersBody = {
     /** Users to remove. Users not in the group are left unchanged. */

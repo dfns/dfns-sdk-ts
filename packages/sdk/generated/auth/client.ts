@@ -269,6 +269,20 @@ export class AuthClient {
     return response.json()
   }
 
+  async createSecretsImportSession(): Promise<T.CreateSecretsImportSessionResponse> {
+    const path = buildPathAndQuery('/auth/secrets/import-sessions', {
+      path: {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async createServiceAccount(request: T.CreateServiceAccountRequest): Promise<T.CreateServiceAccountResponse> {
     const path = buildPathAndQuery('/auth/service-accounts', {
       path: request ?? {},
@@ -889,6 +903,21 @@ export class AuthClient {
 
   async registerEndUser(request: T.RegisterEndUserRequest): Promise<T.RegisterEndUserResponse> {
     const path = buildPathAndQuery('/auth/registration/enduser', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async releasePasswordProtectedKey(request: T.ReleasePasswordProtectedKeyRequest): Promise<T.ReleasePasswordProtectedKeyResponse> {
+    const path = buildPathAndQuery('/auth/credentials/ppk/release', {
       path: request ?? {},
       query: {},
     })
