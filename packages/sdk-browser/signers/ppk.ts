@@ -1,8 +1,9 @@
 import { Buffer } from 'buffer'
 
-import { CredentialSigner, KeyAssertion } from '@dfns/sdk'
+import { CredentialSigner, DfnsApiClient, KeyAssertion } from '@dfns/sdk'
 import { CreateCredentialBody } from '@dfns/sdk/types/auth'
-import { fromBase64Url, toBase64Url } from '@dfns/sdk/utils'
+import { DfnsBaseApiOptions } from '@dfns/sdk/types/generic'
+import { fromBase64Url, sealSecret, toBase64Url } from '@dfns/sdk/utils'
 
 import { IsolatedKeyHandle } from '../worker/handle'
 import { namedError } from '../worker/protocol'
@@ -12,6 +13,23 @@ const DEFAULT_TTL_MS = 60_000
 const deriveSaltFromUsername = async (username: string): Promise<Uint8Array<ArrayBuffer>> => {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(username.toLowerCase().trim()))
   return new Uint8Array(digest)
+}
+
+const derivePasswordVerifier = async (password: string, salt: Uint8Array<ArrayBuffer>): Promise<string> => {
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, [
+    'deriveBits',
+  ])
+  const verifier = await crypto.subtle.deriveBits(
+    {
+      hash: 'SHA-256',
+      iterations: 600_000,
+      name: 'PBKDF2',
+      salt: new Uint8Array([...new TextEncoder().encode('verifier:v2:'), ...salt]),
+    },
+    material,
+    256
+  )
+  return toBase64Url(Buffer.from(verifier))
 }
 
 const spawnWorker = (): IsolatedKeyHandle => {
@@ -38,14 +56,18 @@ export class PasswordProtectedKeySigner {
   ) {}
 
   static async create(
-    username: string,
     options: { challenge: string },
-    password: string
+    password: string,
+    apiOptions: Pick<DfnsBaseApiOptions, 'baseUrl'>
   ): Promise<PasswordProtectedKeyAttestation> {
+    const salt = crypto.getRandomValues(new Uint8Array(16))
     const handle = spawnWorker()
     try {
-      const salt = await deriveSaltFromUsername(username)
-      const { publicKey, credId, wrappedKey } = await handle.create({ password, salt })
+      const [{ publicKey, credId, wrappedKey }, passwordVerifier, session] = await Promise.all([
+        handle.create({ password, salt, version: 2 }),
+        derivePasswordVerifier(password, salt),
+        new DfnsApiClient({ baseUrl: apiOptions.baseUrl }).auth.createSecretsImportSession(),
+      ])
       if (!wrappedKey) {
         throw namedError(
           'InvalidArgument',
@@ -76,7 +98,10 @@ export class PasswordProtectedKeySigner {
           clientData: toBase64Url(Buffer.from(clientData)),
           credId,
         },
-        encryptedPrivateKey: wrappedKey,
+        version: 2,
+        encryptedPrivateKey: await sealSecret(session, wrappedKey),
+        passwordVerifier: await sealSecret(session, passwordVerifier),
+        salt: toBase64Url(Buffer.from(salt)),
       }
     } finally {
       await handle.close()
