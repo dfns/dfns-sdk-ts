@@ -22,12 +22,13 @@ export const createDispatcher = (onClose: () => void) => {
         } = await IsolatedKey.create({
           password: req.password,
           salt: req.salt,
+          version: req.version,
         })
         isolated = made
         return { kind: 'created', publicKey, credId, wrappedKey }
       }
       case 'unlock': {
-        isolated = await IsolatedKey.fromWrapped(req.credId, req.wrappedKey, req.password, req.salt)
+        isolated = await IsolatedKey.fromWrapped(req.credId, req.wrappedKey, req.password, req.salt, req.version)
         return { kind: 'unlocked' }
       }
       case 'sign': {

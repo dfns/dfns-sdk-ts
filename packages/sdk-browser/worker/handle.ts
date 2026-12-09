@@ -1,4 +1,4 @@
-import { IsolatedKeyRequest, IsolatedKeyResponse, MessageEnvelope, namedError } from './protocol'
+import { IsolatedKeyRequest, IsolatedKeyResponse, MessageEnvelope, WrappingVersion, namedError } from './protocol'
 
 type WorkerLike = Worker | SharedWorker
 
@@ -24,11 +24,17 @@ export class IsolatedKeyHandle {
     }
   }
 
-  create(args: { password?: string; salt?: Uint8Array<ArrayBuffer> } = {}) {
+  create(args: { password?: string; salt?: Uint8Array<ArrayBuffer>; version?: WrappingVersion } = {}) {
     return this.postMessage<Extract<IsolatedKeyResponse, { kind: 'created' }>>({ kind: 'create', ...args })
   }
 
-  unlock(args: { credId: string; wrappedKey: string; password: string; salt: Uint8Array<ArrayBuffer> }) {
+  unlock(args: {
+    credId: string
+    wrappedKey: string
+    password: string
+    salt: Uint8Array<ArrayBuffer>
+    version?: WrappingVersion
+  }) {
     return this.postMessage<Extract<IsolatedKeyResponse, { kind: 'unlocked' }>>({ kind: 'unlock', ...args })
   }
 

@@ -12,8 +12,16 @@ export type AllowCredential = {
 }
 
 export type AllowCredentialWithEncryptedKey = AllowCredential & {
+  version?: 1
   encryptedPrivateKey: string
 }
+
+export type AllowCredentialWithSalt = AllowCredential & {
+  version: 2
+  salt: string
+}
+
+export type PasswordProtectedKeyAllowCredential = AllowCredentialWithEncryptedKey | AllowCredentialWithSalt
 
 export type SupportedCredential = {
   kind: CredentialKind
@@ -30,7 +38,7 @@ export type UserActionChallenge = {
   allowCredentials?: {
     key: AllowCredential[]
     webauthn: AllowCredential[]
-    passwordProtectedKey?: AllowCredentialWithEncryptedKey[]
+    passwordProtectedKey?: PasswordProtectedKeyAllowCredential[]
   }
   userVerification: UserVerificationRequirement
 }
@@ -89,7 +97,7 @@ export interface CredentialSigner<T extends CredentialAssertion = FirstFactorAss
     allowCredentials?: {
       key?: AllowCredential[]
       webauthn?: AllowCredential[]
-      passwordProtectedKey?: AllowCredentialWithEncryptedKey[]
+      passwordProtectedKey?: PasswordProtectedKeyAllowCredential[]
     }
     userVerification?: UserVerificationRequirement
   }): Promise<T>

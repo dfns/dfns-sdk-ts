@@ -2,19 +2,31 @@ import { Buffer } from 'buffer'
 
 import { fromBase64, rawSignatureToAns1, toBase64, toBase64Url } from '@dfns/sdk/utils'
 
-import { namedError } from './protocol'
+import { WrappingVersion, namedError } from './protocol'
 
 type WrappedEnvelope = {
   iv: string
   key: string
 }
 
-const deriveWrappingKey = async (password: string, salt: Uint8Array<ArrayBuffer>): Promise<CryptoKey> => {
+const wrappingKeyDerivation = (
+  salt: Uint8Array<ArrayBuffer>,
+  version: WrappingVersion
+): { iterations: number; salt: Uint8Array<ArrayBuffer> } =>
+  version === 2
+    ? { iterations: 600_000, salt: new Uint8Array([...new TextEncoder().encode('kek:v2:'), ...salt]) }
+    : { iterations: 100_000, salt }
+
+const deriveWrappingKey = async (
+  password: string,
+  salt: Uint8Array<ArrayBuffer>,
+  version: WrappingVersion
+): Promise<CryptoKey> => {
   const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), { name: 'PBKDF2' }, false, [
     'deriveKey',
   ])
   return crypto.subtle.deriveKey(
-    { hash: 'SHA-256', iterations: 100000, name: 'PBKDF2', salt },
+    { hash: 'SHA-256', name: 'PBKDF2', ...wrappingKeyDerivation(salt, version) },
     material,
     { length: 256, name: 'AES-GCM' },
     false,
@@ -42,7 +54,7 @@ export class IsolatedKey {
     readonly credId: string
   ) {}
 
-  static async create(opts: { password?: string; salt?: Uint8Array<ArrayBuffer> }): Promise<{
+  static async create(opts: { password?: string; salt?: Uint8Array<ArrayBuffer>; version?: WrappingVersion }): Promise<{
     isolated: IsolatedKey
     publicKey: string
     credId: string
@@ -66,7 +78,7 @@ export class IsolatedKey {
     const publicKey = await exportPublicKeyAsPem(extractablePair.publicKey)
     const credId = await computeCredId(extractablePair.publicKey)
     const iv = crypto.getRandomValues(new Uint8Array(16))
-    const wrappingKey = await deriveWrappingKey(opts.password, opts.salt)
+    const wrappingKey = await deriveWrappingKey(opts.password, opts.salt, opts.version ?? 1)
     const wrappedBuf = await crypto.subtle.wrapKey('pkcs8', extractablePair.privateKey, wrappingKey, {
       iv,
       name: 'AES-GCM',
@@ -94,7 +106,8 @@ export class IsolatedKey {
     credId: string,
     wrappedKey: string,
     password: string,
-    salt: Uint8Array<ArrayBuffer>
+    salt: Uint8Array<ArrayBuffer>,
+    version: WrappingVersion = 1
   ): Promise<IsolatedKey> {
     let envelope: WrappedEnvelope
     try {
@@ -118,7 +131,7 @@ export class IsolatedKey {
     } catch {
       throw namedError('InvalidArgument', 'stored key envelope has invalid base64 fields')
     }
-    const wrappingKey = await deriveWrappingKey(password, salt)
+    const wrappingKey = await deriveWrappingKey(password, salt, version)
     try {
       const privateKey = await crypto.subtle.unwrapKey(
         'pkcs8',
