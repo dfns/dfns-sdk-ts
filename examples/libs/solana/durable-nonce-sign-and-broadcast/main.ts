@@ -1,3 +1,27 @@
+// IMPORTANT: use the DFNS API to create durable nonce accounts.
+//
+// This example does NOT use the DFNS API to create its nonce account: it builds the account by hand
+// with @solana/web3.js, to show how a fully self-managed nonce works. In most cases, let DFNS do it:
+//
+//   1. Create the wallet's nonce accounts once, with the CreateSolanaNonceAccounts transaction kind:
+//
+//        await dfnsClient.wallets.broadcastTransaction({
+//          walletId,
+//          body: { kind: 'CreateSolanaNonceAccounts', count: 4 },
+//        })
+//
+//   2. Set `useDurableNonce: true` on SOL and SPL transfers. DFNS picks a nonce account and advances it:
+//
+//        await dfnsClient.wallets.transferAsset({
+//          walletId,
+//          body: { kind: 'Native', to: recipient, amount: '1', useDurableNonce: true },
+//        })
+//
+//   Guide: https://docs.dfns.co/guides/solana-durable-nonces
+//
+// Only manage a nonce account yourself, as below, when you need a durable nonce on a transaction that
+// Transfer Asset cannot build (for example a program call) and you send it with Sign & Broadcast.
+
 import { DfnsApiClient } from '@dfns/sdk'
 import { AsymmetricKeySigner } from '@dfns/sdk-keysigner'
 import {
@@ -68,9 +92,12 @@ const main = async () => {
   console.log(`Solana wallet:  ${wallet.address}`)
   console.log(`Nonce account:  ${noncePubkey.toBase58()}`)
 
-  // 1. Create the nonce account (once). createAccountWithSeed derives the account address from the
-  //    wallet, so the wallet is the only required signer — there is no extra keypair for DFNS to sign
-  //    for. This bootstrap transaction is ordinary, so it uses a recent blockhash.
+  // 1. Create the nonce account (once), by hand. This is the self-managed path only: to create nonce
+  //    accounts that DFNS manages for you, call the DFNS API with the CreateSolanaNonceAccounts
+  //    transaction kind instead (see the note at the top of this file).
+  //    createAccountWithSeed derives the account address from the wallet, so the wallet is the only
+  //    required signer — there is no extra keypair for DFNS to sign for. This bootstrap transaction is
+  //    ordinary, so it uses a recent blockhash.
   if (!(await connection.getAccountInfo(noncePubkey))) {
     const rentExemption = await connection.getMinimumBalanceForRentExemption(NONCE_ACCOUNT_LENGTH)
     const { blockhash } = await connection.getLatestBlockhash()
@@ -122,6 +149,8 @@ const main = async () => {
 
   // 3. Destroy the nonce account by withdrawing its full balance, which closes it. This reclaims the
   //    rent-exempt deposit. The withdrawal is an ordinary transaction, so it uses a recent blockhash.
+  //    Only close a nonce account you created yourself. Never close one created with
+  //    CreateSolanaNonceAccounts: DFNS keeps track of those accounts.
   const balance = await connection.getBalance(noncePubkey)
   const { blockhash } = await connection.getLatestBlockhash()
   const closeTx = new VersionedTransaction(
