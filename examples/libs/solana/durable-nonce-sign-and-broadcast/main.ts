@@ -87,6 +87,7 @@ const signBroadcastAndWait = async (tx: VersionedTransaction, label: string): Pr
 
 const main = async () => {
   const wallet = await dfnsClient.wallets.getWallet({ walletId })
+  if (!wallet.address) throw new Error(`wallet ${walletId} has no address`)
   const walletPubkey = new PublicKey(wallet.address)
   const noncePubkey = await PublicKey.createWithSeed(walletPubkey, NONCE_SEED, SystemProgram.programId)
   console.log(`Solana wallet:  ${wallet.address}`)
