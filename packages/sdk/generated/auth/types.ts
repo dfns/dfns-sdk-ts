@@ -18,17 +18,16 @@ export type ActivatePersonalAccessTokenParams = {
 export type ActivatePersonalAccessTokenResponse = {
     /** The access token. Only returned at creation time. */
     accessToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
     isActive: boolean;
     /** Access token kind. */
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
     /** User id. */
     linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
     /** Human-readable name of the access token. */
     name: string;
     /** Organization id. */
@@ -69,6 +68,8 @@ export type ActivateServiceAccountResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -96,17 +97,16 @@ export type ActivateServiceAccountResponse = {
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -147,6 +147,8 @@ export type ActivateUserResponse = {
     kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
     /** UUID of the user's primary credential. */
     credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
     /** Organization id. */
     orgId?: string | undefined;
     /** Tenant id. */
@@ -176,184 +178,19 @@ export type ActivateUserResponse = {
 
 export type ActivateUserRequest = ActivateUserParams
 
-export type ArchiveCredentialParams = {
-    credentialUuid: string;
+export type AddUserGroupMembersBody = {
+    /** Users to add. Users already in the group are left unchanged. */
+    userIds: string[];
 };
 
-export type ArchiveCredentialResponse = {};
-
-export type ArchiveCredentialRequest = ArchiveCredentialParams
-
-export type ArchivePersonalAccessTokenParams = {
-    /** Token id. */
-    tokenId: string;
+export type AddUserGroupMembersParams = {
+    /** User group id. */
+    userGroupId: string;
 };
 
-export type ArchivePersonalAccessTokenResponse = {
-    /** The access token. Only returned at creation time. */
-    accessToken?: string | undefined;
-    dateCreated: string;
-    /** ID of the credential associated with the access token. */
-    credId: string;
-    /** Whether the access token is active. */
-    isActive: boolean;
-    /** Access token kind. */
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
-    /** User id. */
-    linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
-    /** Human-readable name of the access token. */
-    name: string;
-    /** Organization id. */
-    orgId: string;
-    /** Permissions (roles) assigned to the access token. */
-    permissionAssignments: {
-        /** Human-readable name of the permission (role). */
-        permissionName: string;
-        /** ID of the permission (also referred to as "role" in the dashboard). */
-        permissionId: string;
-        /** ID of the permission assignment. */
-        assignmentId: string;
-        /** List of API operations granted by this permission. */
-        operations?: string[] | undefined;
-    }[];
-    /** Public key associated with the access token. */
-    publicKey: string;
-    /** Token id. */
-    tokenId: string;
-};
+export type AddUserGroupMembersResponse = {};
 
-export type ArchivePersonalAccessTokenRequest = ArchivePersonalAccessTokenParams
-
-export type ArchiveServiceAccountParams = {
-    /** ID of the service account. */
-    serviceAccountId: string;
-};
-
-export type ArchiveServiceAccountQuery = {
-    /** If true, bypasses the policy approver check and deletes immediately. */
-    force?: boolean;
-};
-
-export type ArchiveServiceAccountResponse = {
-    userInfo: {
-        /** Username/identifier of the user (any unique string accepted, e.g. your internal user ID or email). */
-        username: string;
-        /** Display name of the user. */
-        name: string;
-        /** User id. */
-        userId: string;
-        /** User kind. */
-        kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
-        /** UUID of the user's primary credential. */
-        credentialUuid: string;
-        /** Organization id. */
-        orgId?: string | undefined;
-        /** Tenant id. */
-        tenantId?: string | undefined;
-        /** @deprecated - Flat list of API operations the user has access to. */
-        permissions?: string[] | undefined;
-        /** Whether the user is active. */
-        isActive: boolean;
-        /** Whether the user is a service account. */
-        isServiceAccount: boolean;
-        /** Whether the user has completed registration. */
-        isRegistered: boolean;
-        /** Permissions (roles) assigned to the user. */
-        permissionAssignments: {
-            /** Human-readable name of the permission (role). */
-            permissionName: string;
-            /** ID of the permission (also referred to as "role" in the dashboard). */
-            permissionId: string;
-            /** ID of the permission assignment. */
-            assignmentId: string;
-            /** List of API operations granted by this permission. */
-            operations?: string[] | undefined;
-        }[];
-    };
-    accessTokens: {
-        /** The access token. Only returned at creation time. */
-        accessToken?: string | undefined;
-        dateCreated: string;
-        /** ID of the credential associated with the access token. */
-        credId: string;
-        /** Whether the access token is active. */
-        isActive: boolean;
-        /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
-        /** User id. */
-        linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
-        /** Human-readable name of the access token. */
-        name: string;
-        /** Organization id. */
-        orgId: string;
-        /** Permissions (roles) assigned to the access token. */
-        permissionAssignments: {
-            /** Human-readable name of the permission (role). */
-            permissionName: string;
-            /** ID of the permission (also referred to as "role" in the dashboard). */
-            permissionId: string;
-            /** ID of the permission assignment. */
-            assignmentId: string;
-            /** List of API operations granted by this permission. */
-            operations?: string[] | undefined;
-        }[];
-        /** Public key associated with the access token. */
-        publicKey: string;
-        /** Token id. */
-        tokenId: string;
-    }[];
-};
-
-export type ArchiveServiceAccountRequest = ArchiveServiceAccountParams & { query?: ArchiveServiceAccountQuery }
-
-export type ArchiveUserParams = {
-    /** User id. */
-    userId: string;
-};
-
-export type ArchiveUserResponse = {
-    /** Username/identifier of the user (any unique string accepted, e.g. your internal user ID or email). */
-    username: string;
-    /** Display name of the user. */
-    name: string;
-    /** User id. */
-    userId: string;
-    /** User kind. */
-    kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
-    /** UUID of the user's primary credential. */
-    credentialUuid: string;
-    /** Organization id. */
-    orgId?: string | undefined;
-    /** Tenant id. */
-    tenantId?: string | undefined;
-    /** @deprecated - Flat list of API operations the user has access to. */
-    permissions?: string[] | undefined;
-    /** Whether the user is active. */
-    isActive: boolean;
-    /** Whether the user is a service account. */
-    isServiceAccount: boolean;
-    /** Whether the user has completed registration. */
-    isRegistered: boolean;
-    /** Whether the user must authenticate via SSO. */
-    isSSORequired: boolean;
-    /** Permissions (roles) assigned to the user. */
-    permissionAssignments: {
-        /** Human-readable name of the permission (role). */
-        permissionName: string;
-        /** ID of the permission (also referred to as "role" in the dashboard). */
-        permissionId: string;
-        /** ID of the permission assignment. */
-        assignmentId: string;
-        /** List of API operations granted by this permission. */
-        operations?: string[] | undefined;
-    }[];
-};
-
-export type ArchiveUserRequest = ArchiveUserParams
+export type AddUserGroupMembersRequest = AddUserGroupMembersParams & { body: AddUserGroupMembersBody }
 
 export type CreateCredentialBody = {
     credentialKind: "Fido2";
@@ -393,8 +230,14 @@ export type CreateCredentialBody = {
         /** Base64url-encoded public key. */
         attestationData: string;
     };
-    /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
     encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
     /** Human-readable name of the credential. */
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
@@ -415,34 +258,15 @@ export type CreateCredentialBody = {
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
     challengeIdentifier: string;
-} | {
-    credentialKind: "Password";
-    credentialInfo: {
-        /** User password. */
-        password: string;
-    };
-    /** Human-readable name of the credential. */
-    credentialName: string;
-    /** Challenge identifier returned by the create credential challenge endpoint. */
-    challengeIdentifier: string;
-} | {
-    credentialKind: "Totp";
-    credentialInfo: {
-        /** TOTP one-time code. */
-        otpCode: string;
-    };
-    /** Human-readable name of the credential. */
-    credentialName: string;
-    /** Challenge identifier returned by the create credential challenge endpoint. */
-    challengeIdentifier: string;
 };
 
 export type CreateCredentialResponse = {
-    kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+    kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
     /** Credential ID from the WebAuthn authenticator (base64url). */
     credentialId: string;
     /** Dfns-internal UUID of the credential. */
     credentialUuid: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the credential was created. */
     dateCreated: string;
     /** Whether the credential is active. */
     isActive: boolean;
@@ -465,7 +289,7 @@ export type CreateUserCredentialResponse = CreateCredentialResponse
 export type CreateUserCredentialRequest = CreateCredentialRequest
 
 export type CreateCredentialChallengeBody = {
-    kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+    kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey";
 };
 
 export type CreateCredentialChallengeResponse = {
@@ -482,12 +306,6 @@ export type CreateCredentialChallengeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
         residentKey: "required" | "preferred" | "discouraged";
@@ -532,12 +350,6 @@ export type CreateCredentialChallengeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
     * none: indicates no attestation data is required
     * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
@@ -565,12 +377,6 @@ export type CreateCredentialChallengeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
     * none: indicates no attestation data is required
     * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
@@ -586,6 +392,33 @@ export type CreateCredentialChallengeResponse = {
     temporaryAuthenticationToken: string;
 } | {
     kind: "RecoveryKey";
+    user: {
+        /** Base64url-encoded user handle (WebAuthn user.id). */
+        id: string;
+        /** Display name of the user. */
+        displayName: string;
+        /** Username of the user. */
+        name: string;
+    };
+    /** Challenge identifier to be used in the subsequent create credential request. */
+    challengeIdentifier: string;
+    /** Challenge value to be signed by the credential. */
+    challenge: string;
+    /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
+    * none: indicates no attestation data is required
+    * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
+    * direct: indicates the attestation data must be given and should be generated by the authenticator
+    * enterprise: indicates the attestation data should include information to uniquely identify the user's device
+     */
+    attestation: "none" | "indirect" | "direct" | "enterprise";
+    pubKeyCredParams: {
+        type: "public-key";
+        alg: number;
+    }[];
+    /** @deprecated use challengeIdentifier instead */
+    temporaryAuthenticationToken: string;
+} | {
+    kind: "SessionKey";
     user: {
         /** Base64url-encoded user handle (WebAuthn user.id). */
         id: string;
@@ -615,50 +448,6 @@ export type CreateCredentialChallengeResponse = {
         type: "public-key";
         alg: number;
     }[];
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
-} | {
-    kind: "Password";
-    user: {
-        /** Base64url-encoded user handle (WebAuthn user.id). */
-        id: string;
-        /** Display name of the user. */
-        displayName: string;
-        /** Username of the user. */
-        name: string;
-    };
-    /** Challenge identifier to be used in the subsequent create credential request. */
-    challengeIdentifier: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
-} | {
-    kind: "Totp";
-    user: {
-        /** Base64url-encoded user handle (WebAuthn user.id). */
-        id: string;
-        /** Display name of the user. */
-        displayName: string;
-        /** Username of the user. */
-        name: string;
-    };
-    /** Challenge identifier to be used in the subsequent create credential request. */
-    challengeIdentifier: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
-    /** Provisioning URL for the TOTP authenticator. */
-    otpUrl: string;
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
 };
 
 export type CreateCredentialChallengeRequest = { body: CreateCredentialChallengeBody }
@@ -670,7 +459,7 @@ export type CreateUserCredentialChallengeResponse = CreateCredentialChallengeRes
 export type CreateUserCredentialChallengeRequest = CreateCredentialChallengeRequest
 
 export type CreateCredentialChallengeWithCodeBody = {
-    credentialKind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+    credentialKind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey";
     /** One-time code obtained from the create credential code endpoint. */
     code: string;
 };
@@ -689,12 +478,6 @@ export type CreateCredentialChallengeWithCodeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
         residentKey: "required" | "preferred" | "discouraged";
@@ -739,12 +522,6 @@ export type CreateCredentialChallengeWithCodeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
     * none: indicates no attestation data is required
     * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
@@ -772,12 +549,6 @@ export type CreateCredentialChallengeWithCodeResponse = {
     challengeIdentifier: string;
     /** Challenge value to be signed by the credential. */
     challenge: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
     * none: indicates no attestation data is required
     * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
@@ -793,6 +564,33 @@ export type CreateCredentialChallengeWithCodeResponse = {
     temporaryAuthenticationToken: string;
 } | {
     kind: "RecoveryKey";
+    user: {
+        /** Base64url-encoded user handle (WebAuthn user.id). */
+        id: string;
+        /** Display name of the user. */
+        displayName: string;
+        /** Username of the user. */
+        name: string;
+    };
+    /** Challenge identifier to be used in the subsequent create credential request. */
+    challengeIdentifier: string;
+    /** Challenge value to be signed by the credential. */
+    challenge: string;
+    /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
+    * none: indicates no attestation data is required
+    * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
+    * direct: indicates the attestation data must be given and should be generated by the authenticator
+    * enterprise: indicates the attestation data should include information to uniquely identify the user's device
+     */
+    attestation: "none" | "indirect" | "direct" | "enterprise";
+    pubKeyCredParams: {
+        type: "public-key";
+        alg: number;
+    }[];
+    /** @deprecated use challengeIdentifier instead */
+    temporaryAuthenticationToken: string;
+} | {
+    kind: "SessionKey";
     user: {
         /** Base64url-encoded user handle (WebAuthn user.id). */
         id: string;
@@ -822,56 +620,12 @@ export type CreateCredentialChallengeWithCodeResponse = {
         type: "public-key";
         alg: number;
     }[];
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
-} | {
-    kind: "Password";
-    user: {
-        /** Base64url-encoded user handle (WebAuthn user.id). */
-        id: string;
-        /** Display name of the user. */
-        displayName: string;
-        /** Username of the user. */
-        name: string;
-    };
-    /** Challenge identifier to be used in the subsequent create credential request. */
-    challengeIdentifier: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
-} | {
-    kind: "Totp";
-    user: {
-        /** Base64url-encoded user handle (WebAuthn user.id). */
-        id: string;
-        /** Display name of the user. */
-        displayName: string;
-        /** Username of the user. */
-        name: string;
-    };
-    /** Challenge identifier to be used in the subsequent create credential request. */
-    challengeIdentifier: string;
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
-    /** Provisioning URL for the TOTP authenticator. */
-    otpUrl: string;
-    /** @deprecated use challengeIdentifier instead */
-    temporaryAuthenticationToken: string;
 };
 
 export type CreateCredentialChallengeWithCodeRequest = { body: CreateCredentialChallengeWithCodeBody }
 
 export type CreateCredentialCodeBody = {
-    /** Code expiration, as an ISO-8601 datetime string or a unix timestamp */
+    /** Code expiration, as an ISO-8601 datetime string, or a unix timestamp */
     expiration: string | number;
 };
 
@@ -922,8 +676,14 @@ export type CreateCredentialWithCodeBody = {
         /** Base64url-encoded public key. */
         attestationData: string;
     };
-    /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
     encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
     /** Human-readable name of the credential. */
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
@@ -944,34 +704,15 @@ export type CreateCredentialWithCodeBody = {
     credentialName: string;
     /** Challenge identifier returned by the create credential challenge endpoint. */
     challengeIdentifier: string;
-} | {
-    credentialKind: "Password";
-    credentialInfo: {
-        /** User password. */
-        password: string;
-    };
-    /** Human-readable name of the credential. */
-    credentialName: string;
-    /** Challenge identifier returned by the create credential challenge endpoint. */
-    challengeIdentifier: string;
-} | {
-    credentialKind: "Totp";
-    credentialInfo: {
-        /** TOTP one-time code. */
-        otpCode: string;
-    };
-    /** Human-readable name of the credential. */
-    credentialName: string;
-    /** Challenge identifier returned by the create credential challenge endpoint. */
-    challengeIdentifier: string;
 };
 
 export type CreateCredentialWithCodeResponse = {
-    kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+    kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
     /** Credential ID from the WebAuthn authenticator (base64url). */
     credentialId: string;
     /** Dfns-internal UUID of the credential. */
     credentialUuid: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the credential was created. */
     dateCreated: string;
     /** Whether the credential is active. */
     isActive: boolean;
@@ -1007,19 +748,12 @@ export type CreateDelegatedRecoveryChallengeResponse = {
     temporaryAuthenticationToken: string;
     /** Challenge to be signed by the credential being registered. */
     challenge: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Credential kinds that can be used to register the user. */
     supportedCredentialKinds: {
         /** Credential kinds accepted as first factor. */
-        firstFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
         /** Credential kinds accepted as second factor. */
-        secondFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
     };
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
@@ -1051,7 +785,7 @@ export type CreateDelegatedRecoveryChallengeResponse = {
         /** ID that identifies the credential. */
         id: string;
     }[];
-    /** URL to provision a TOTP credential, when applicable. */
+    /** @deprecated Always empty. TOTP credentials are no longer supported. */
     otpUrl: string;
     allowedRecoveryCredentials: {
         /** Identifier of the recovery credential. */
@@ -1072,8 +806,8 @@ export type CreateDelegatedUserRecoveryRequest = CreateDelegatedRecoveryChalleng
 export type CreateDelegatedRegistrationChallengeBody = {
     /** Username/identifier (any unique string accepted, e.g. your internal user ID or email). */
     email: string;
-    /** Must be `EndUser`. */
-    kind: "EndUser";
+    /** Can be `CustomerEmployee` or `EndUser`. */
+    kind: "CustomerEmployee" | "EndUser";
     /** Optional external identifier for the user, used for cross-referencing with your own systems. */
     externalId?: string | undefined;
 };
@@ -1091,19 +825,12 @@ export type CreateDelegatedRegistrationChallengeResponse = {
     temporaryAuthenticationToken: string;
     /** Challenge to be signed by the credential being registered. */
     challenge: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Credential kinds that can be used to register the user. */
     supportedCredentialKinds: {
         /** Credential kinds accepted as first factor. */
-        firstFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
         /** Credential kinds accepted as second factor. */
-        secondFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
     };
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
@@ -1135,7 +862,7 @@ export type CreateDelegatedRegistrationChallengeResponse = {
         /** ID that identifies the credential. */
         id: string;
     }[];
-    /** URL to provision a TOTP credential, when applicable. */
+    /** @deprecated Always empty. TOTP credentials are no longer supported. */
     otpUrl: string;
 };
 
@@ -1163,20 +890,13 @@ export type CreateLoginChallengeResponse = {
     challenge: string;
     /** A JWT that identifies the signing session. */
     challengeIdentifier: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the kind of credentials that can be used to sign the user action. */
     supportedCredentialKinds: {
         /** The kind of credential. */
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Indicates if the credential can be used as a first factor, second factor, or either; can be `first`, `second`, or `either`. */
         factor: "first" | "second" | "either";
-        /** When true indicates a second factor credential is required if the credential is used as a first factor. */
+        /** @deprecated Always false. No credential kind requires a second factor anymore. */
         requiresSecondFactor: boolean;
     }[];
     /** Value indicating if the user should be prompted for a second factor. Can be one of the following values:
@@ -1202,14 +922,25 @@ export type CreateLoginChallengeResponse = {
             id: string;
         }[];
         /** List of password protected keys that the user can use to sign the login challenge. */
-        passwordProtectedKey?: {
+        passwordProtectedKey?: ({
             /** Is always `public-key`. */
             type: "public-key";
             /** ID that identifies the credential. */
             id: string;
+            /** Version of the credential. Absent for version 1 credentials. */
+            version?: 1 | undefined;
             /** Encrypted Private Key. Only the user knows the password to decrypt it and have access to the private key. */
             encryptedPrivateKey: string;
-        }[] | undefined;
+        } | {
+            /** Is always `public-key`. */
+            type: "public-key";
+            /** ID that identifies the credential. */
+            id: string;
+            /** Version of the credential. */
+            version: 2;
+            /** Base64url-encoded salt used to derive the password verifier and the key encryption key. The encrypted private key is released through Release Password-protected Key. */
+            salt: string;
+        })[] | undefined;
         /** List of WebAuthn credentials that the user can use to sign the user action. */
         webauthn: {
             /** Is always `public-key`. */
@@ -1241,16 +972,15 @@ export type CreatePersonalAccessTokenBody = {
 export type CreatePersonalAccessTokenResponse = {
     /** The access token. Only returned at creation time. */
     accessToken: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
     isActive: boolean;
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
     /** User id. */
     linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
     /** Human-readable name of the access token. */
     name: string;
     /** Organization id. */
@@ -1300,19 +1030,12 @@ export type CreateRecoveryChallengeResponse = {
     temporaryAuthenticationToken: string;
     /** Challenge to be signed by the credential being registered. */
     challenge: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Credential kinds that can be used to register the user. */
     supportedCredentialKinds: {
         /** Credential kinds accepted as first factor. */
-        firstFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
         /** Credential kinds accepted as second factor. */
-        secondFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
     };
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
@@ -1344,7 +1067,7 @@ export type CreateRecoveryChallengeResponse = {
         /** ID that identifies the credential. */
         id: string;
     }[];
-    /** URL to provision a TOTP credential, when applicable. */
+    /** @deprecated Always empty. TOTP credentials are no longer supported. */
     otpUrl: string;
     allowedRecoveryCredentials: {
         /** Identifier of the recovery credential. */
@@ -1357,9 +1080,9 @@ export type CreateRecoveryChallengeResponse = {
 export type CreateRecoveryChallengeRequest = { body: CreateRecoveryChallengeBody }
 
 export type CreateRegistrationChallengeBody = {
-    /** Organization id. */
+    /** Organization id. Provide exactly one of `orgId` or `tenantId`, never both. */
     orgId?: string | undefined;
-    /** Tenant id. */
+    /** Tenant id. Provide exactly one of `orgId` or `tenantId`, never both. */
     tenantId?: string | undefined;
     /** Username/identifier of the user being registered (any unique string accepted, e.g. email). */
     username: string;
@@ -1380,19 +1103,12 @@ export type CreateRegistrationChallengeResponse = {
     temporaryAuthenticationToken: string;
     /** Challenge to be signed by the credential being registered. */
     challenge: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Credential kinds that can be used to register the user. */
     supportedCredentialKinds: {
         /** Credential kinds accepted as first factor. */
-        firstFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
         /** Credential kinds accepted as second factor. */
-        secondFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
     };
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
@@ -1424,22 +1140,40 @@ export type CreateRegistrationChallengeResponse = {
         /** ID that identifies the credential. */
         id: string;
     }[];
-    /** URL to provision a TOTP credential, when applicable. */
+    /** @deprecated Always empty. TOTP credentials are no longer supported. */
     otpUrl: string;
 };
 
 export type CreateRegistrationChallengeRequest = { body: CreateRegistrationChallengeBody }
 
+export type CreateSecretsImportSessionResponse = {
+    /** Public key used for encryption: P-256, base64url of the SPKI DER. */
+    publicKey: string;
+    /** JWE protected header to seal the secrets with, used as-is. */
+    protectedHeader: {
+        typ: string;
+    } & {
+        [x: string]: any;
+    };
+};
+
 export type CreateServiceAccountBody = {
     /** Human-readable name of the Service Account. */
     name: string;
     publicKey: string;
-    /** ID of the permission (also referred to as "role" in the dashboard). */
+    /** @deprecated Ignored. Assign permissions after creation via POST /permissions/{permissionId}/assignments. */
     permissionId?: string | undefined;
     /** Value that can be used to correlate the entity with an external system. */
     externalId?: string | undefined;
     /** Number of days the service account will be valid for. */
     daysValid?: number | undefined;
+    /** When set, the service account authenticates every request with an IdP access token instead of a Dfns-minted one. Mutually exclusive with daysValid. */
+    federatedIdentity?: {
+        /** OIDC issuer trusted for this account. */
+        issuer: string;
+        /** Identity value extracted from the IdP access token per the org OIDC config. Must be unique within the org. */
+        identity: string;
+    } | undefined;
 };
 
 export type CreateServiceAccountResponse = {
@@ -1454,6 +1188,8 @@ export type CreateServiceAccountResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -1481,17 +1217,16 @@ export type CreateServiceAccountResponse = {
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -1516,6 +1251,34 @@ export type CreateServiceAccountResponse = {
 
 export type CreateServiceAccountRequest = { body: CreateServiceAccountBody }
 
+export type CreateServiceAccountCredentialBody = {
+    publicKey: string;
+    /** Human-readable name of the credential. */
+    name?: string | undefined;
+};
+
+export type CreateServiceAccountCredentialResponse = {
+    kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
+    /** Credential ID from the WebAuthn authenticator (base64url). */
+    credentialId: string;
+    /** Dfns-internal UUID of the credential. */
+    credentialUuid: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the credential was created. */
+    dateCreated: string;
+    /** Whether the credential is active. */
+    isActive: boolean;
+    /** Human-readable name of the credential. */
+    name: string;
+    /** Public key of the credential. */
+    publicKey: string;
+    /** Relying party identifier associated with the credential. */
+    relyingPartyId: string;
+    /** Origin where the credential was created. */
+    origin: string;
+};
+
+export type CreateServiceAccountCredentialRequest = { body: CreateServiceAccountCredentialBody }
+
 export type CreateSocialRegistrationChallengeBody = {
     /** Organization id. */
     orgId?: string | undefined;
@@ -1538,19 +1301,12 @@ export type CreateSocialRegistrationChallengeResponse = {
     temporaryAuthenticationToken: string;
     /** Challenge to be signed by the credential being registered. */
     challenge: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Credential kinds that can be used to register the user. */
     supportedCredentialKinds: {
         /** Credential kinds accepted as first factor. */
-        firstFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
         /** Credential kinds accepted as second factor. */
-        secondFactor: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey")[];
+        secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
     };
     authenticatorSelection: {
         authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
@@ -1582,24 +1338,23 @@ export type CreateSocialRegistrationChallengeResponse = {
         /** ID that identifies the credential. */
         id: string;
     }[];
-    /** URL to provision a TOTP credential, when applicable. */
+    /** @deprecated Always empty. TOTP credentials are no longer supported. */
     otpUrl: string;
 };
 
 export type CreateSocialRegistrationChallengeRequest = { body: CreateSocialRegistrationChallengeBody }
 
 export type CreateUserBody = {
-    /** The email address of the new user. */
+    /** For `CustomerEmployee` kind, it needs to be the email address of the new user. For `EndUser` kind, it can be a username/identifier (any unique string accepted, e.g. your internal user ID or email). */
     email: string;
-    /** The kind of user being created.
-          In this endpoint it can only be "`CustomerEmployee`" (creating an "`EndUser`" is done through the [Delegated Registration](https://docs.dfns.co/api-reference/auth/registration-flows#delegated-users-registration-flow) endpoint) */
-    kind: "CustomerEmployee" | "DfnsStaff";
-    /** Optional public key in PEM format associated with the user. */
-    publicKey?: string | undefined;
+    /** The kind of user being created. It can be "`CustomerEmployee`" or "`EndUser`". */
+    kind: "DfnsStaff" | "CustomerEmployee" | "EndUser";
     /** Value that can be used to correlate the entity with an external system. */
     externalId?: string | undefined;
-    /** If set to true, the user will have to authenticate via SSO */
+    /** Defaults to `false`. If set to `true`, the user will have to authenticate via SSO. Can only be set to `true` for kind: `CustomerEmployee`. */
     isSSORequired?: boolean | undefined;
+    /** Controls the kind of registration flow this user will go through. Can be "Direct" or "Delegated". More details in endpoint description. */
+    registration?: ("Direct" | "Delegated") | undefined;
 };
 
 export type CreateUserResponse = {
@@ -1613,6 +1368,8 @@ export type CreateUserResponse = {
     kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
     /** UUID of the user's primary credential. */
     credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
     /** Organization id. */
     orgId?: string | undefined;
     /** Tenant id. */
@@ -1658,20 +1415,13 @@ export type CreateUserActionChallengeResponse = {
     challenge: string;
     /** A JWT that identifies the signing session. */
     challengeIdentifier: string;
-    /** Deprecated. Should not be used. */
-    rp?: {
-        /** ID of the WebAuthn relying party (typically a domain name). */
-        id: string;
-        /** Human-readable name of the relying party. */
-        name: string;
-    } | undefined;
     /** Identifies the kind of credentials that can be used to sign the user action. */
     supportedCredentialKinds: {
         /** The kind of credential. */
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Indicates if the credential can be used as a first factor, second factor, or either; can be `first`, `second`, or `either`. */
         factor: "first" | "second" | "either";
-        /** When true indicates a second factor credential is required if the credential is used as a first factor. */
+        /** @deprecated Always false. No credential kind requires a second factor anymore. */
         requiresSecondFactor: boolean;
     }[];
     /** Value indicating if the user should be prompted for a second factor. Can be one of the following values:
@@ -1697,14 +1447,25 @@ export type CreateUserActionChallengeResponse = {
             id: string;
         }[];
         /** List of password protected keys that the user can use to sign the login challenge. */
-        passwordProtectedKey?: {
+        passwordProtectedKey?: ({
             /** Is always `public-key`. */
             type: "public-key";
             /** ID that identifies the credential. */
             id: string;
+            /** Version of the credential. Absent for version 1 credentials. */
+            version?: 1 | undefined;
             /** Encrypted Private Key. Only the user knows the password to decrypt it and have access to the private key. */
             encryptedPrivateKey: string;
-        }[] | undefined;
+        } | {
+            /** Is always `public-key`. */
+            type: "public-key";
+            /** ID that identifies the credential. */
+            id: string;
+            /** Version of the credential. */
+            version: 2;
+            /** Base64url-encoded salt used to derive the password verifier and the key encryption key. The encrypted private key is released through Release Password-protected Key. */
+            salt: string;
+        })[] | undefined;
         /** List of WebAuthn credentials that the user can use to sign the user action. */
         webauthn: {
             /** Is always `public-key`. */
@@ -1769,10 +1530,6 @@ export type CreateUserActionSignatureBody = {
             /** The algorithm/digest that the credential will use to sign data. If the algoritm is not specified then the algorithm will be determined by the key. */
             algorithm?: string | undefined;
         };
-    } | {
-        kind: "Password";
-        /** User password. */
-        password: string;
     };
     /** Second factor credential used to authenticate a user. */
     secondFactor?: ({
@@ -1815,10 +1572,6 @@ export type CreateUserActionSignatureBody = {
             /** The algorithm/digest that the credential will use to sign data. If the algoritm is not specified then the algorithm will be determined by the key. */
             algorithm?: string | undefined;
         };
-    } | {
-        kind: "Totp";
-        /** TOTP one-time code. */
-        otpCode: string;
     }) | undefined;
 };
 
@@ -1828,6 +1581,34 @@ export type CreateUserActionSignatureResponse = {
 };
 
 export type CreateUserActionSignatureRequest = { body: CreateUserActionSignatureBody }
+
+export type CreateUserGroupBody = {
+    /** Name of the group. Unique within the org or tenant, ignoring case. A deleted group frees its name for reuse. */
+    name: string;
+    /** Description of the group. */
+    description?: string | undefined;
+};
+
+export type CreateUserGroupResponse = {
+    /** User group id. */
+    id: string;
+    /** Organization id. */
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
+    /** Name of the group. */
+    name: string;
+    /** Description of the group. */
+    description?: string | undefined;
+    /** Number of members. */
+    memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
+    dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
+    dateUpdated: string;
+};
+
+export type CreateUserGroupRequest = { body: CreateUserGroupBody }
 
 export type DeactivateCredentialBody = {
     /** UUID of the credential to deactivate. */
@@ -1849,17 +1630,16 @@ export type DeactivatePersonalAccessTokenParams = {
 export type DeactivatePersonalAccessTokenResponse = {
     /** The access token. Only returned at creation time. */
     accessToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
     isActive: boolean;
     /** Access token kind. */
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
     /** User id. */
     linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
     /** Human-readable name of the access token. */
     name: string;
     /** Organization id. */
@@ -1905,6 +1685,8 @@ export type DeactivateServiceAccountResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -1932,17 +1714,16 @@ export type DeactivateServiceAccountResponse = {
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -1967,6 +1748,11 @@ export type DeactivateServiceAccountResponse = {
 
 export type DeactivateServiceAccountRequest = DeactivateServiceAccountParams & { body: DeactivateServiceAccountBody }
 
+export type DeactivateUserBody = {
+    /** If true, deactivates the user even when they are the last admin, a policy names them as an approver, or a policy needs them to reach a quorum, so a compromised last admin can be cut off. The org can be left with no active admin, and with policies that can no longer reach their quorum. */
+    force?: boolean;
+};
+
 export type DeactivateUserParams = {
     /** User id. */
     userId: string;
@@ -1983,6 +1769,8 @@ export type DeactivateUserResponse = {
     kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
     /** UUID of the user's primary credential. */
     credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
     /** Organization id. */
     orgId?: string | undefined;
     /** Tenant id. */
@@ -2010,7 +1798,7 @@ export type DeactivateUserResponse = {
     }[];
 };
 
-export type DeactivateUserRequest = DeactivateUserParams
+export type DeactivateUserRequest = DeactivateUserParams & { body: DeactivateUserBody }
 
 export type DelegatedLoginBody = {
     /** Username/identifier of the user to log in. */
@@ -2020,6 +1808,15 @@ export type DelegatedLoginBody = {
 export type DelegatedLoginResponse = {
     /** Authentication token issued to the user. */
     token: string;
+    /** Token expiration time in epoch milliseconds. */
+    expiry?: number | undefined;
+    /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+    identity?: {
+        orgId?: string | undefined;
+        tenantId?: string | undefined;
+        userId: string;
+        username: string;
+    } | undefined;
 };
 
 export type DelegatedLoginRequest = { body: DelegatedLoginBody }
@@ -2030,37 +1827,43 @@ export type CreateDelegatedUserLoginResponse = DelegatedLoginResponse
 
 export type CreateDelegatedUserLoginRequest = DelegatedLoginRequest
 
-export type ExchangeAccessTokenBody = {
-    /** ID of the Organisation or Tenant for which you wish to obtain an access token. */
-    target: string;
+export type DeleteCredentialParams = {
+    credentialUuid: string;
 };
 
-export type ExchangeAccessTokenResponse = {
-    token: string;
+export type DeleteCredentialResponse = {};
+
+export type DeleteCredentialRequest = DeleteCredentialParams
+
+export type ArchiveCredentialParams = DeleteCredentialParams
+
+export type ArchiveCredentialResponse = DeleteCredentialResponse
+
+export type ArchiveCredentialRequest = DeleteCredentialRequest
+
+export type DeletePersonalAccessTokenParams = {
+    /** Token id. */
+    tokenId: string;
 };
 
-export type ExchangeAccessTokenRequest = { body: ExchangeAccessTokenBody }
-
-export type GetApplicationParams = {
-    /** ID of the application (deprecated). */
-    appId: string;
-};
-
-export type GetApplicationResponse = {
-    /** ID of the application (deprecated). */
-    appId: string;
-    kind: "ServerSideApplication" | "ClientSideApplication";
+export type DeletePersonalAccessTokenResponse = {
+    /** The access token. Only returned at creation time. */
+    accessToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
+    dateCreated: string;
+    /** ID of the credential associated with the access token. */
+    credId: string;
+    /** Whether the access token is active. */
+    isActive: boolean;
+    /** Access token kind. */
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
+    /** User id. */
+    linkedUserId: string;
+    /** Human-readable name of the access token. */
+    name: string;
     /** Organization id. */
     orgId: string;
-    /** Expected relying party ID for webauthn (deprecated). */
-    expectedRpId?: string | undefined;
-    /** Human-readable name of the application. */
-    name: string;
-    /** Whether the application is active. */
-    isActive: boolean;
-    /** Expected origin for webauthn (deprecated). */
-    expectedOrigin?: string | undefined;
-    /** Permissions (roles) assigned to the application. */
+    /** Permissions (roles) assigned to the access token. */
     permissionAssignments: {
         /** Human-readable name of the permission (role). */
         permissionName: string;
@@ -2071,21 +1874,81 @@ export type GetApplicationResponse = {
         /** List of API operations granted by this permission. */
         operations?: string[] | undefined;
     }[];
-    /** Access tokens associated with the application. */
+    /** Public key associated with the access token. */
+    publicKey: string;
+    /** Token id. */
+    tokenId: string;
+};
+
+export type DeletePersonalAccessTokenRequest = DeletePersonalAccessTokenParams
+
+export type ArchivePersonalAccessTokenParams = DeletePersonalAccessTokenParams
+
+export type ArchivePersonalAccessTokenResponse = DeletePersonalAccessTokenResponse
+
+export type ArchivePersonalAccessTokenRequest = DeletePersonalAccessTokenRequest
+
+export type DeleteServiceAccountParams = {
+    /** ID of the service account. */
+    serviceAccountId: string;
+};
+
+export type DeleteServiceAccountQuery = {
+    /** If true, bypasses the policy approver check and deletes immediately. */
+    force?: boolean;
+};
+
+export type DeleteServiceAccountResponse = {
+    userInfo: {
+        /** Username/identifier of the user (any unique string accepted, e.g. your internal user ID or email). */
+        username: string;
+        /** Display name of the user. */
+        name: string;
+        /** User id. */
+        userId: string;
+        /** User kind. */
+        kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
+        /** UUID of the user's primary credential. */
+        credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
+        /** Organization id. */
+        orgId?: string | undefined;
+        /** Tenant id. */
+        tenantId?: string | undefined;
+        /** @deprecated - Flat list of API operations the user has access to. */
+        permissions?: string[] | undefined;
+        /** Whether the user is active. */
+        isActive: boolean;
+        /** Whether the user is a service account. */
+        isServiceAccount: boolean;
+        /** Whether the user has completed registration. */
+        isRegistered: boolean;
+        /** Permissions (roles) assigned to the user. */
+        permissionAssignments: {
+            /** Human-readable name of the permission (role). */
+            permissionName: string;
+            /** ID of the permission (also referred to as "role" in the dashboard). */
+            permissionId: string;
+            /** ID of the permission assignment. */
+            assignmentId: string;
+            /** List of API operations granted by this permission. */
+            operations?: string[] | undefined;
+        }[];
+    };
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -2108,7 +1971,96 @@ export type GetApplicationResponse = {
     }[];
 };
 
-export type GetApplicationRequest = GetApplicationParams
+export type DeleteServiceAccountRequest = DeleteServiceAccountParams & { query?: DeleteServiceAccountQuery }
+
+export type ArchiveServiceAccountParams = DeleteServiceAccountParams
+
+export type ArchiveServiceAccountQuery = DeleteServiceAccountQuery
+
+export type ArchiveServiceAccountResponse = DeleteServiceAccountResponse
+
+export type ArchiveServiceAccountRequest = DeleteServiceAccountRequest
+
+export type DeleteServiceAccountCredentialParams = {
+    credentialUuid: string;
+};
+
+export type DeleteServiceAccountCredentialResponse = {};
+
+export type DeleteServiceAccountCredentialRequest = DeleteServiceAccountCredentialParams
+
+export type DeleteUserParams = {
+    /** User id. */
+    userId: string;
+};
+
+export type DeleteUserResponse = {
+    /** Username/identifier of the user (any unique string accepted, e.g. your internal user ID or email). */
+    username: string;
+    /** Display name of the user. */
+    name: string;
+    /** User id. */
+    userId: string;
+    /** User kind. */
+    kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
+    /** UUID of the user's primary credential. */
+    credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
+    /** Organization id. */
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
+    /** @deprecated - Flat list of API operations the user has access to. */
+    permissions?: string[] | undefined;
+    /** Whether the user is active. */
+    isActive: boolean;
+    /** Whether the user is a service account. */
+    isServiceAccount: boolean;
+    /** Whether the user has completed registration. */
+    isRegistered: boolean;
+    /** Whether the user must authenticate via SSO. */
+    isSSORequired: boolean;
+    /** Permissions (roles) assigned to the user. */
+    permissionAssignments: {
+        /** Human-readable name of the permission (role). */
+        permissionName: string;
+        /** ID of the permission (also referred to as "role" in the dashboard). */
+        permissionId: string;
+        /** ID of the permission assignment. */
+        assignmentId: string;
+        /** List of API operations granted by this permission. */
+        operations?: string[] | undefined;
+    }[];
+};
+
+export type DeleteUserRequest = DeleteUserParams
+
+export type ArchiveUserParams = DeleteUserParams
+
+export type ArchiveUserResponse = DeleteUserResponse
+
+export type ArchiveUserRequest = DeleteUserRequest
+
+export type DeleteUserGroupParams = {
+    /** User group id. */
+    userGroupId: string;
+};
+
+export type DeleteUserGroupResponse = {};
+
+export type DeleteUserGroupRequest = DeleteUserGroupParams
+
+export type ExchangeAccessTokenBody = {
+    /** ID of the Organisation or Tenant for which you wish to obtain an access token. */
+    target: string;
+};
+
+export type ExchangeAccessTokenResponse = {
+    token: string;
+};
+
+export type ExchangeAccessTokenRequest = { body: ExchangeAccessTokenBody }
 
 export type GetAuditLogParams = {
     /** Log id you need information about. */
@@ -2126,13 +2078,22 @@ export type GetAuditLogResponse = {
     userId: string | null;
     /** Username who performed the action. */
     username: string | null;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When this action was performed (consumed by its handler). */
     datePerformed: string | null;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date when the user action token was signed. */
+    dateSigned: string | null;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When this action reached its final outcome (handler finished and the HTTP status was recorded). Null for legacy rows recorded before outcome tracking. */
+    dateResolved: string | null;
+    /** Final HTTP status code returned for this action (e.g. "200", "403"). Null for legacy rows recorded before outcome tracking. */
+    responseStatus: string | null;
+    /** Failure reason for the action, when it failed. Null on success or when no failure reason was recorded. */
+    responseError: string | null;
     /** Cryptographic Signature details. Use these parameters if you want to validate the signature. */
     firstFactorCredential: {
         /** Id of the credential used to sign this action. */
         id: string;
         /** Kind of credential used to sign this action. */
-        kind: ("Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey") | null;
+        kind: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey") | null;
         /** Public Key which can be used to verify signature. */
         publicKey: string;
         /** Cryptographic signature evidence. Null when the action was recorded without a WebAuthn assertion (e.g. system-initiated actions or staff-flow org-owner creations). */
@@ -2157,17 +2118,16 @@ export type GetPersonalAccessTokenParams = {
 export type GetPersonalAccessTokenResponse = {
     /** The access token. Only returned at creation time. */
     accessToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
     isActive: boolean;
     /** Access token kind. */
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
     /** User id. */
     linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
     /** Human-readable name of the access token. */
     name: string;
     /** Organization id. */
@@ -2208,6 +2168,8 @@ export type GetServiceAccountResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -2235,17 +2197,16 @@ export type GetServiceAccountResponse = {
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -2286,6 +2247,8 @@ export type GetUserResponse = {
     kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
     /** UUID of the user's primary credential. */
     credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
     /** Organization id. */
     orgId?: string | undefined;
     /** Tenant id. */
@@ -2315,6 +2278,32 @@ export type GetUserResponse = {
 
 export type GetUserRequest = GetUserParams
 
+export type GetUserGroupParams = {
+    /** User group id. */
+    userGroupId: string;
+};
+
+export type GetUserGroupResponse = {
+    /** User group id. */
+    id: string;
+    /** Organization id. */
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
+    /** Name of the group. */
+    name: string;
+    /** Description of the group. */
+    description?: string | undefined;
+    /** Number of members. */
+    memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
+    dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
+    dateUpdated: string;
+};
+
+export type GetUserGroupRequest = GetUserGroupParams
+
 export type InviteTenantUserBody = {
     /** Email address of the existing Tenant User. */
     email: string;
@@ -2326,73 +2315,10 @@ export type InviteTenantUserResponse = {};
 
 export type InviteTenantUserRequest = { body: InviteTenantUserBody }
 
-export type ListApplicationsResponse = {
-    /** Current page items. */
-    items: {
-        /** ID of the application (deprecated). */
-        appId: string;
-        kind: "ServerSideApplication" | "ClientSideApplication";
-        /** Organization id. */
-        orgId: string;
-        /** Expected relying party ID for webauthn (deprecated). */
-        expectedRpId?: string | undefined;
-        /** Human-readable name of the application. */
-        name: string;
-        /** Whether the application is active. */
-        isActive: boolean;
-        /** Expected origin for webauthn (deprecated). */
-        expectedOrigin?: string | undefined;
-        /** Permissions (roles) assigned to the application. */
-        permissionAssignments: {
-            /** Human-readable name of the permission (role). */
-            permissionName: string;
-            /** ID of the permission (also referred to as "role" in the dashboard). */
-            permissionId: string;
-            /** ID of the permission assignment. */
-            assignmentId: string;
-            /** List of API operations granted by this permission. */
-            operations?: string[] | undefined;
-        }[];
-        /** Access tokens associated with the application. */
-        accessTokens: {
-            /** The access token. Only returned at creation time. */
-            accessToken?: string | undefined;
-            dateCreated: string;
-            /** ID of the credential associated with the access token. */
-            credId: string;
-            /** Whether the access token is active. */
-            isActive: boolean;
-            /** Access token kind. */
-            kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
-            /** User id. */
-            linkedUserId: string;
-            /** ID of the application the access token is linked to. */
-            linkedAppId: string;
-            /** Human-readable name of the access token. */
-            name: string;
-            /** Organization id. */
-            orgId: string;
-            /** Permissions (roles) assigned to the access token. */
-            permissionAssignments: {
-                /** Human-readable name of the permission (role). */
-                permissionName: string;
-                /** ID of the permission (also referred to as "role" in the dashboard). */
-                permissionId: string;
-                /** ID of the permission assignment. */
-                assignmentId: string;
-                /** List of API operations granted by this permission. */
-                operations?: string[] | undefined;
-            }[];
-            /** Public key associated with the access token. */
-            publicKey: string;
-            /** Token id. */
-            tokenId: string;
-        }[];
-    }[];
-};
-
 export type ListAuditLogsQuery = {
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Start of the range. */
     startTime: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). End of the range. The export is capped at 100,000 rows. */
     endTime: string;
     /** Provide a user id to list events from that particular user only. */
     userId?: string | undefined;
@@ -2405,11 +2331,12 @@ export type ListAuditLogsRequest = { query?: ListAuditLogsQuery }
 export type ListCredentialsResponse = {
     /** Current page items. */
     items: {
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Credential ID from the WebAuthn authenticator (base64url). */
         credentialId: string;
         /** Dfns-internal UUID of the credential. */
         credentialUuid: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the credential was created. */
         dateCreated: string;
         /** Whether the credential is active. */
         isActive: boolean;
@@ -2431,17 +2358,16 @@ export type ListPersonalAccessTokensResponse = {
     items: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -2478,6 +2404,8 @@ export type ListServiceAccountsResponse = {
             kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
             /** UUID of the user's primary credential. */
             credentialUuid: string;
+            /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+            credentialId?: string | undefined;
             /** Organization id. */
             orgId?: string | undefined;
             /** Tenant id. */
@@ -2505,17 +2433,16 @@ export type ListServiceAccountsResponse = {
         accessTokens: {
             /** The access token. Only returned at creation time. */
             accessToken?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
             dateCreated: string;
             /** ID of the credential associated with the access token. */
             credId: string;
             /** Whether the access token is active. */
             isActive: boolean;
             /** Access token kind. */
-            kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+            kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
             /** User id. */
             linkedUserId: string;
-            /** ID of the application the access token is linked to. */
-            linkedAppId: string;
             /** Human-readable name of the access token. */
             name: string;
             /** Organization id. */
@@ -2539,13 +2466,82 @@ export type ListServiceAccountsResponse = {
     }[];
 };
 
+export type ListUserGroupMembersParams = {
+    /** User group id. */
+    userGroupId: string;
+};
+
+export type ListUserGroupMembersQuery = {
+    /** Maximum number of items to return. */
+    limit?: number | undefined;
+    /** Opaque token used to retrieve the next page. Returned as `nextPageToken` from the previous request. */
+    paginationToken?: string | undefined;
+};
+
+export type ListUserGroupMembersResponse = {
+    /** Current page items. */
+    items: {
+        /** User id. */
+        userId: string;
+        /** Username/identifier of the member. */
+        username: string;
+        /** User kind. */
+        kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
+        /** Whether the member is an active user. */
+        isActive: boolean;
+        /** Whether the member has been archived. Archived members hold no permissions. */
+        isArchived: boolean;
+        /** Whether the member is a service account. */
+        isServiceAccount: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the user was added to the group. */
+        dateAdded: string;
+    }[];
+    /** token to use as `paginationToken` to request the next page. */
+    nextPageToken?: string | undefined;
+};
+
+export type ListUserGroupMembersRequest = ListUserGroupMembersParams & { query?: ListUserGroupMembersQuery }
+
+export type ListUserGroupsQuery = {
+    /** Maximum number of items to return. */
+    limit?: number | undefined;
+    /** Opaque token used to retrieve the next page. Returned as `nextPageToken` from the previous request. */
+    paginationToken?: string | undefined;
+};
+
+export type ListUserGroupsResponse = {
+    /** Current page items. */
+    items: {
+        /** User group id. */
+        id: string;
+        /** Organization id. */
+        orgId?: string | undefined;
+        /** Tenant id. */
+        tenantId?: string | undefined;
+        /** Name of the group. */
+        name: string;
+        /** Description of the group. */
+        description?: string | undefined;
+        /** Number of members. */
+        memberCount: number;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
+        dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
+        dateUpdated: string;
+    }[];
+    /** token to use as `paginationToken` to request the next page. */
+    nextPageToken?: string | undefined;
+};
+
+export type ListUserGroupsRequest = { query?: ListUserGroupsQuery }
+
 export type ListUsersQuery = {
     /** Maximum number of items to return. */
     limit?: number | undefined;
     /** Opaque token used to retrieve the next page. Returned as `nextPageToken` from the previous request. */
     paginationToken?: string | undefined;
-    /** Filter users by kind. */
-    kind?: ("CustomerEmployee" | "EndUser") | undefined;
+    /** Filter users by kind. One or several can be added. */
+    kind?: (("TenantUser" | "CustomerEmployee" | "EndUser") | ("TenantUser" | "CustomerEmployee" | "EndUser")[]) | undefined;
 };
 
 export type ListUsersResponse = {
@@ -2561,6 +2557,8 @@ export type ListUsersResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -2637,10 +2635,6 @@ export type LoginBody = {
             /** The algorithm/digest that the credential will use to sign data. If the algoritm is not specified then the algorithm will be determined by the key. */
             algorithm?: string | undefined;
         };
-    } | {
-        kind: "Password";
-        /** User password. */
-        password: string;
     };
     /** Second factor credential used to authenticate a user. */
     secondFactor?: ({
@@ -2683,16 +2677,21 @@ export type LoginBody = {
             /** The algorithm/digest that the credential will use to sign data. If the algoritm is not specified then the algorithm will be determined by the key. */
             algorithm?: string | undefined;
         };
-    } | {
-        kind: "Totp";
-        /** TOTP one-time code. */
-        otpCode: string;
     }) | undefined;
 };
 
 export type LoginResponse = {
     /** Authentication token issued to the user. */
     token: string;
+    /** Token expiration time in epoch milliseconds. */
+    expiry?: number | undefined;
+    /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+    identity?: {
+        orgId?: string | undefined;
+        tenantId?: string | undefined;
+        userId: string;
+        username: string;
+    } | undefined;
 } | {
     /** Identifier of the SSO client to use to complete the login flow. */
     ssoClientId: string;
@@ -2709,7 +2708,206 @@ export type LogoutResponse = {
     message: string;
 };
 
-export type LogoutRequest = { body: LogoutBody }
+export type LogoutRequest = { body?: LogoutBody }
+
+export type OidcLoginBody = {
+    /** Authorization code obtained from the IdP */
+    code: string;
+    /** State forwarded by the IdP */
+    state: string;
+};
+
+export type OidcLoginResponse = {
+    /** Authentication token issued to the user. */
+    token: string;
+    /** Token expiration time in epoch milliseconds. */
+    expiry?: number | undefined;
+    /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+    identity?: {
+        orgId?: string | undefined;
+        tenantId?: string | undefined;
+        userId: string;
+        username: string;
+    } | undefined;
+    /** Credential challenge offering all supported first-factor credential kinds. Included when the user has no active first-factor credential; absent once one is registered. */
+    credentialChallenge?: {
+        user: {
+            /** Base64url-encoded user handle (WebAuthn user.id). */
+            id: string;
+            /** Display name of the user. */
+            displayName: string;
+            /** Username of the user. */
+            name: string;
+        };
+        /** Challenge to be signed by the credential being registered. */
+        challenge: string;
+        /** Credential kinds that can be used to register the user. */
+        supportedCredentialKinds: {
+            /** Credential kinds accepted as first factor. */
+            firstFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
+            /** Credential kinds accepted as second factor. */
+            secondFactor: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey")[];
+        };
+        authenticatorSelection: {
+            authenticatorAttachment?: ("platform" | "cross-platform") | undefined;
+            residentKey: "required" | "preferred" | "discouraged";
+            requireResidentKey: boolean;
+            /** Value indicating if the user should be prompted for a second factor. Can be one of the following values:
+            * required to indicate the user must be prompted for their pin, biometrics, or another second factor option
+            * preferred to indicate the user should be prompted for a second factor if it is supported
+            * discouraged to indicate the user should not be prompted for their second factor unless the device requires it
+             */
+            userVerification: "required" | "preferred" | "discouraged";
+        };
+        /** Identifies the information needed to verify the user's signing certificate; can be one of the following:
+        * none: indicates no attestation data is required
+        * indirect: indicates the attestation data should be given, but that it can be generated using an Anonymization CA
+        * direct: indicates the attestation data must be given and should be generated by the authenticator
+        * enterprise: indicates the attestation data should include information to uniquely identify the user's device
+         */
+        attestation: "none" | "indirect" | "direct" | "enterprise";
+        /** Public key credential parameters supported for the registration. */
+        pubKeyCredParams: {
+            type: "public-key";
+            alg: number;
+        }[];
+        /** Credentials to exclude from the registration (already registered for the user). */
+        excludeCredentials: {
+            /** Is always `public-key`. */
+            type: "public-key";
+            /** ID that identifies the credential. */
+            id: string;
+        }[];
+        /** @deprecated Always empty. TOTP credentials are no longer supported. */
+        otpUrl: string;
+        /** Short-lived JWT that identifies the challenge; echo it back on credential completion. */
+        challengeIdentifier: string;
+    } | undefined;
+};
+
+export type OidcLoginRequest = { body: OidcLoginBody }
+
+export type OidcLoginCredentialsBody = {
+    credentialKind: "Fido2";
+    credentialInfo: {
+        /** Base64url-encoded id of the credential returned by the user's WebAuthn client. */
+        credId: string;
+        /** Base64url-encoded, stringified JSON [client data](https://docs.dfns.co/api-reference/auth/credentials-data#client-data) object returned by the user's WebAuthn client. */
+        clientData: string;
+        /** Base64url-encoded attestation data returned by the user's WebAuthn client. */
+        attestationData: string;
+    };
+    /** Human-readable name of the credential. */
+    credentialName: string;
+    /** Challenge identifier returned by the create credential challenge endpoint. */
+    challengeIdentifier: string;
+} | {
+    credentialKind: "Key";
+    credentialInfo: {
+        /** Base64url-encoded id of the credential. */
+        credId: string;
+        /** Base64url-encoded, stringified JSON [client data](https://docs.dfns.co/api-reference/auth/credentials-data#client-data) object. */
+        clientData: string;
+        /** Base64url-encoded public key. */
+        attestationData: string;
+    };
+    /** Human-readable name of the credential. */
+    credentialName: string;
+    /** Challenge identifier returned by the create credential challenge endpoint. */
+    challengeIdentifier: string;
+} | {
+    credentialKind: "PasswordProtectedKey";
+    credentialInfo: {
+        /** Base64url-encoded id of the credential. */
+        credId: string;
+        /** Base64url-encoded, stringified JSON [client data](https://docs.dfns.co/api-reference/auth/credentials-data#client-data) object. */
+        clientData: string;
+        /** Base64url-encoded public key. */
+        attestationData: string;
+    };
+    /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
+    encryptedPrivateKey: string;
+    /** Credential version. Set to `2` to register a credential released only against a password proof. */
+    version?: 2 | undefined;
+    /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+    passwordVerifier?: string | undefined;
+    /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+    salt?: string | undefined;
+    /** Human-readable name of the credential. */
+    credentialName: string;
+    /** Challenge identifier returned by the create credential challenge endpoint. */
+    challengeIdentifier: string;
+} | {
+    credentialKind: "RecoveryKey";
+    credentialInfo: {
+        /** Base64url-encoded id of the recovery credential. */
+        credId: string;
+        /** Base64url-encoded, stringified JSON [client data](https://docs.dfns.co/api-reference/auth/credentials-data#client-data) object. */
+        clientData: string;
+        /** Base64url-encoded public key. */
+        attestationData: string;
+    };
+    /** User-encrypted private key for the recovery credential. */
+    encryptedPrivateKey?: string | undefined;
+    /** Human-readable name of the credential. */
+    credentialName: string;
+    /** Challenge identifier returned by the create credential challenge endpoint. */
+    challengeIdentifier: string;
+} | {
+    credentialKind: "SessionKey";
+    credentialInfo: {
+        /** Credential id of the session key. Must equal the nonce supplied at Initiate OIDC Login so the server can verify the key was bound to the OIDC id_token. */
+        credId: string;
+        /** Base64url-encoded, stringified JSON [client data](https://docs.dfns.co/api-reference/auth/credentials-data#client-data) object. */
+        clientData: string;
+        /** Base64url-encoded public key. */
+        attestationData: string;
+    };
+    /** Human-readable name of the credential. */
+    credentialName: string;
+    /** Challenge identifier returned by the create credential challenge endpoint. */
+    challengeIdentifier: string;
+};
+
+export type OidcLoginCredentialsResponse = {
+    kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
+    /** Credential ID from the WebAuthn authenticator (base64url). */
+    credentialId: string;
+    /** Dfns-internal UUID of the credential. */
+    credentialUuid: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the credential was created. */
+    dateCreated: string;
+    /** Whether the credential is active. */
+    isActive: boolean;
+    /** Human-readable name of the credential. */
+    name: string;
+    /** Public key of the credential. */
+    publicKey: string;
+    /** Relying party identifier associated with the credential. */
+    relyingPartyId: string;
+    /** Origin where the credential was created. */
+    origin: string;
+};
+
+export type OidcLoginCredentialsRequest = { body: OidcLoginCredentialsBody }
+
+export type OidcLoginInitBody = {
+    /** Organization id. */
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
+    /** Redirect URI used for the authentication flow */
+    redirectUri: string;
+    /** Session-key mode only: client-generated nonce (the credential id of the session key the client will register) that binds the OIDC id_token to that credential. Required when auth.oidc.sessionKeys.enabled is on; rejected otherwise. */
+    nonce?: string | undefined;
+};
+
+export type OidcLoginInitResponse = {
+    /** The URL to redirect the user to authenticate with the IdP */
+    redirectUrl: string;
+};
+
+export type OidcLoginInitRequest = { body: OidcLoginInitBody }
 
 export type RecoverBody = {
     recovery: {
@@ -2751,14 +2949,6 @@ export type RecoverBody = {
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         } | {
-            credentialKind: "Password";
-            credentialInfo: {
-                /** User password. */
-                password: string;
-            };
-            /** Human-readable name to assign to the credential. */
-            credentialName?: string | undefined;
-        } | {
             credentialKind: "PasswordProtectedKey";
             credentialInfo: {
                 /** Base64url-encoded id of the credential. */
@@ -2768,8 +2958,14 @@ export type RecoverBody = {
                 /** Base64url-encoded public key. */
                 attestationData: string;
             };
-            /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+            /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
             encryptedPrivateKey: string;
+            /** Credential version. Set to `2` to register a credential released only against a password proof. */
+            version?: 2 | undefined;
+            /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+            passwordVerifier?: string | undefined;
+            /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+            salt?: string | undefined;
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         };
@@ -2798,14 +2994,6 @@ export type RecoverBody = {
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         } | {
-            credentialKind: "Totp";
-            credentialInfo: {
-                /** TOTP one-time code. */
-                otpCode: string;
-            };
-            /** Human-readable name to assign to the credential. */
-            credentialName?: string | undefined;
-        } | {
             credentialKind: "PasswordProtectedKey";
             credentialInfo: {
                 /** Base64url-encoded id of the credential. */
@@ -2815,8 +3003,14 @@ export type RecoverBody = {
                 /** Base64url-encoded public key. */
                 attestationData: string;
             };
-            /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+            /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
             encryptedPrivateKey: string;
+            /** Credential version. Set to `2` to register a credential released only against a password proof. */
+            version?: 2 | undefined;
+            /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+            passwordVerifier?: string | undefined;
+            /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+            salt?: string | undefined;
             /** Human-readable name to assign to the credential. */
             credentialName?: string | undefined;
         }) | undefined;
@@ -2844,7 +3038,7 @@ export type RecoverResponse = {
         /** UUID of the credential that was registered. */
         uuid: string;
         /** Kind of credential that was registered. */
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Human-readable name of the credential. */
         name: string;
     };
@@ -2894,14 +3088,6 @@ export type RegisterBody = {
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     } | {
-        credentialKind: "Password";
-        credentialInfo: {
-            /** User password. */
-            password: string;
-        };
-        /** Human-readable name to assign to the credential. */
-        credentialName?: string | undefined;
-    } | {
         credentialKind: "PasswordProtectedKey";
         credentialInfo: {
             /** Base64url-encoded id of the credential. */
@@ -2911,8 +3097,14 @@ export type RegisterBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     };
@@ -2941,14 +3133,6 @@ export type RegisterBody = {
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     } | {
-        credentialKind: "Totp";
-        credentialInfo: {
-            /** TOTP one-time code. */
-            otpCode: string;
-        };
-        /** Human-readable name to assign to the credential. */
-        credentialName?: string | undefined;
-    } | {
         credentialKind: "PasswordProtectedKey";
         credentialInfo: {
             /** Base64url-encoded id of the credential. */
@@ -2958,8 +3142,14 @@ export type RegisterBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     }) | undefined;
@@ -2986,7 +3176,7 @@ export type RegisterResponse = {
         /** UUID of the credential that was registered. */
         uuid: string;
         /** Kind of credential that was registered. */
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Human-readable name of the credential. */
         name: string;
     };
@@ -3036,14 +3226,6 @@ export type RegisterEndUserBody = {
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     } | {
-        credentialKind: "Password";
-        credentialInfo: {
-            /** User password. */
-            password: string;
-        };
-        /** Human-readable name to assign to the credential. */
-        credentialName?: string | undefined;
-    } | {
         credentialKind: "PasswordProtectedKey";
         credentialInfo: {
             /** Base64url-encoded id of the credential. */
@@ -3053,8 +3235,14 @@ export type RegisterEndUserBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     };
@@ -3083,14 +3271,6 @@ export type RegisterEndUserBody = {
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     } | {
-        credentialKind: "Totp";
-        credentialInfo: {
-            /** TOTP one-time code. */
-            otpCode: string;
-        };
-        /** Human-readable name to assign to the credential. */
-        credentialName?: string | undefined;
-    } | {
         credentialKind: "PasswordProtectedKey";
         credentialInfo: {
             /** Base64url-encoded id of the credential. */
@@ -3100,8 +3280,14 @@ export type RegisterEndUserBody = {
             /** Base64url-encoded public key. */
             attestationData: string;
         };
-        /** User-encrypted private key. Dfns does not have the password to decrypt it. */
+        /** User-encrypted private key. Dfns does not have the password to decrypt it. With `version: 2`, at most 4096 bytes (UTF-8) once unsealed, and sealed (cf secrets import sessions). */
         encryptedPrivateKey: string;
+        /** Credential version. Set to `2` to register a credential released only against a password proof. */
+        version?: 2 | undefined;
+        /** Base64url-encoded 32-byte password verifier, sealed (cf secrets import sessions). Required with `version: 2`. */
+        passwordVerifier?: string | undefined;
+        /** Base64url-encoded 16-byte salt. Required with `version: 2`. */
+        salt?: string | undefined;
         /** Human-readable name to assign to the credential. */
         credentialName?: string | undefined;
     }) | undefined;
@@ -3122,7 +3308,7 @@ export type RegisterEndUserBody = {
         credentialName?: string | undefined;
     } | undefined;
     wallets: {
-        network: ("Algorand" | "AlgorandTestnet" | "Aptos" | "AptosTestnet" | "ArbitrumOne" | "ArbitrumGoerli" | "ArbitrumSepolia" | "ArcTestnet" | "Areum" | "AvalancheC" | "AvalancheCFuji" | "Adi" | "AdiTestnet" | "AdiTestnetAb" | "BabylonGenesis" | "BabylonTestnet5" | "Base" | "BaseGoerli" | "BaseSepolia" | "Berachain" | "BerachainBArtio" | "BerachainBepolia" | "BesuTestnet" | "BesuTestnet2" | "Bitcoin" | "BitcoinSignet" | "BitcoinTestnet3" | "BitcoinTestnet4" | "BitcoinCash" | "BitcoinCashTestnet" | "Bob" | "BobSepolia" | "Bsc" | "BscTestnet" | "Canton" | "CantonDevnet" | "CantonTestnet" | "Cardano" | "CardanoPreprod" | "Concordium" | "ConcordiumTestnet" | "Celo" | "CeloAlfajores" | "Codex" | "CodexSepolia" | "CosmosHub4" | "CosmosIcsTestnet" | "Dogecoin" | "DogecoinTestnet" | "Ethereum" | "EthereumClassic" | "EthereumClassicMordor" | "EthereumGoerli" | "EthereumSepolia" | "EthereumHolesky" | "EthereumHoodi" | "FantomOpera" | "FantomTestnet" | "FlareC" | "FlareCCoston2" | "FlowEvm" | "FlowEvmTestnet" | "IconTestnet" | "Hedera" | "HederaTestnet" | "Ink" | "InkSepolia" | "InternetComputer" | "Ion" | "IonTestnet" | "Iota" | "IotaTestnet" | "IotaZodianet" | "Kaspa" | "KaspaTestnet11" | "Kusama" | "KusamaAssetHub" | "Litecoin" | "LitecoinTestnet" | "Movement" | "MovementTestnet" | "Near" | "NearTestnet" | "Optimism" | "OptimismGoerli" | "OptimismSepolia" | "Origyn" | "Plasma" | "PlasmaTestnet" | "Plume" | "PlumeSepolia" | "Paseo" | "PaseoAssetHub" | "Polkadot" | "PolkadotAssetHub" | "Polygon" | "PolygonAmoy" | "PolygonMumbai" | "Polymesh" | "PolymeshTestnet" | "Race" | "RaceSepolia" | "Rayls" | "RaylsTestnet" | "Robinhood" | "RobinhoodSepolia" | "SeiAtlantic2" | "SeiPacific1" | "Solana" | "SolanaDevnet" | "Sonic" | "SonicTestnet" | "Starknet" | "StarknetSepolia" | "Stellar" | "StellarTestnet" | "Sui" | "SuiTestnet" | "Tezos" | "TezosGhostnet" | "TezosShadownet" | "Tempo" | "TempoAndantino" | "TempoModerato" | "Tsc" | "TscTestnet1" | "Ton" | "TonTestnet" | "Tron" | "TronNile" | "Westend" | "WestendAssetHub" | "Xdc" | "XdcApothem" | "XLayer" | "XLayerSepolia" | "XrpLedger" | "XrpLedgerTestnet") | ("KeyECDSA" | "KeyEdDSA" | "KeyECDSAStark");
+        network: string | ("KeyECDSA" | "KeyEdDSA" | "KeyECDSAStark");
         /** Wallet nickname. */
         name?: string | undefined;
     }[];
@@ -3133,7 +3319,7 @@ export type RegisterEndUserResponse = {
         /** UUID of the credential that was registered. */
         uuid: string;
         /** Kind of credential that was registered. */
-        kind: "Fido2" | "Key" | "Password" | "Totp" | "RecoveryKey" | "PasswordProtectedKey";
+        kind: "Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey";
         /** Human-readable name of the credential. */
         name: string;
     };
@@ -3150,12 +3336,21 @@ export type RegisterEndUserResponse = {
     authentication: {
         /** Authentication token issued to the user. */
         token: string;
+        /** Token expiration time in epoch milliseconds. */
+        expiry?: number | undefined;
+        /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+        identity?: {
+            orgId?: string | undefined;
+            tenantId?: string | undefined;
+            userId: string;
+            username: string;
+        } | undefined;
     };
     wallets: {
         /** ID of the wallet. */
         id: string;
         /** Network this wallet is bound to. */
-        network: ("Algorand" | "AlgorandTestnet" | "Aptos" | "AptosTestnet" | "ArbitrumOne" | "ArbitrumGoerli" | "ArbitrumSepolia" | "ArcTestnet" | "Areum" | "AvalancheC" | "AvalancheCFuji" | "Adi" | "AdiTestnet" | "AdiTestnetAb" | "BabylonGenesis" | "BabylonTestnet5" | "Base" | "BaseGoerli" | "BaseSepolia" | "Berachain" | "BerachainBArtio" | "BerachainBepolia" | "BesuTestnet" | "BesuTestnet2" | "Bitcoin" | "BitcoinSignet" | "BitcoinTestnet3" | "BitcoinTestnet4" | "BitcoinCash" | "BitcoinCashTestnet" | "Bob" | "BobSepolia" | "Bsc" | "BscTestnet" | "Canton" | "CantonDevnet" | "CantonTestnet" | "Cardano" | "CardanoPreprod" | "Concordium" | "ConcordiumTestnet" | "Celo" | "CeloAlfajores" | "Codex" | "CodexSepolia" | "CosmosHub4" | "CosmosIcsTestnet" | "Dogecoin" | "DogecoinTestnet" | "Ethereum" | "EthereumClassic" | "EthereumClassicMordor" | "EthereumGoerli" | "EthereumSepolia" | "EthereumHolesky" | "EthereumHoodi" | "FantomOpera" | "FantomTestnet" | "FlareC" | "FlareCCoston2" | "FlowEvm" | "FlowEvmTestnet" | "IconTestnet" | "Hedera" | "HederaTestnet" | "Ink" | "InkSepolia" | "InternetComputer" | "Ion" | "IonTestnet" | "Iota" | "IotaTestnet" | "IotaZodianet" | "Kaspa" | "KaspaTestnet11" | "Kusama" | "KusamaAssetHub" | "Litecoin" | "LitecoinTestnet" | "Movement" | "MovementTestnet" | "Near" | "NearTestnet" | "Optimism" | "OptimismGoerli" | "OptimismSepolia" | "Origyn" | "Plasma" | "PlasmaTestnet" | "Plume" | "PlumeSepolia" | "Paseo" | "PaseoAssetHub" | "Polkadot" | "PolkadotAssetHub" | "Polygon" | "PolygonAmoy" | "PolygonMumbai" | "Polymesh" | "PolymeshTestnet" | "Race" | "RaceSepolia" | "Rayls" | "RaylsTestnet" | "Robinhood" | "RobinhoodSepolia" | "SeiAtlantic2" | "SeiPacific1" | "Solana" | "SolanaDevnet" | "Sonic" | "SonicTestnet" | "Starknet" | "StarknetSepolia" | "Stellar" | "StellarTestnet" | "Sui" | "SuiTestnet" | "Tezos" | "TezosGhostnet" | "TezosShadownet" | "Tempo" | "TempoAndantino" | "TempoModerato" | "Tsc" | "TscTestnet1" | "Ton" | "TonTestnet" | "Tron" | "TronNile" | "Westend" | "WestendAssetHub" | "Xdc" | "XdcApothem" | "XLayer" | "XLayerSepolia" | "XrpLedger" | "XrpLedgerTestnet") | ("KeyECDSA" | "KeyEdDSA" | "KeyECDSAStark");
+        network: string | ("KeyECDSA" | "KeyEdDSA" | "KeyECDSAStark");
         /** Wallet address on its corresponding network. */
         address?: string | undefined;
         /** Details about the key underlying the wallet. */
@@ -3170,6 +3365,8 @@ export type RegisterEndUserResponse = {
             publicKey: string;
             /** The end user ID the key (and wallet) is delegated to. */
             delegatedTo?: string | undefined;
+            /** ID of the key store the signing key lives in (see [List Key Stores](https://docs.dfns.co/api-reference/key-stores/list-key-stores)). Use it to tell wallets apart by custody setup, for instance to scope a policy to one store with the `keyStoreId` policy filter. */
+            storeId?: string | undefined;
         };
         /** Wallet status. */
         status: "Active" | "Inactive" | "Archived";
@@ -3185,12 +3382,56 @@ export type RegisterEndUserResponse = {
         externalId?: string | undefined;
         /** List of tags. */
         tags: string[];
-        /** Id of the validator on which the wallet is created for Canton networks */
+        /** @deprecated use `networkInfo.validatorId` instead. */
         validatorId?: string | undefined;
+        /** Additional chain-dependent information about the wallet. Only returned by Get Wallet. */
+        networkInfo?: {
+            /** Confirmed Solana durable-nonce accounts owned by this wallet. */
+            nonceAccounts?: string[] | undefined;
+            /** Id of the validator on which the wallet is created for Canton networks. */
+            validatorId?: string | undefined;
+        } | undefined;
+        /** The vault controlling this wallet, absent for ordinary wallets. A vault wallet is read-only, its funds move through the vault endpoints, and it carries its vault name and tags as its own. */
+        vaultId?: string | undefined;
     }[];
 };
 
 export type RegisterEndUserRequest = { body: RegisterEndUserBody }
+
+export type ReleasePasswordProtectedKeyBody = {
+    /** Challenge identifier of the challenge the released key will sign. */
+    challengeIdentifier: string;
+    /** One proof per password-protected key listed in the challenge. A user has at most 5 active version 2 password-protected keys. */
+    proofs: {
+        /** ID of the password-protected key the proof is for. */
+        credId: string;
+        /** Base64url-encoded `HMAC-SHA256(passwordVerifier, challengeIdentifier)`, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
+        proof: string;
+    }[];
+};
+
+export type ReleasePasswordProtectedKeyResponse = {
+    /** ID of the password-protected key the password matched. */
+    credId: string;
+    /** Encrypted private key of that credential. */
+    encryptedPrivateKey: string;
+};
+
+export type ReleasePasswordProtectedKeyRequest = { body: ReleasePasswordProtectedKeyBody }
+
+export type RemoveUserGroupMembersBody = {
+    /** Users to remove. Users not in the group are left unchanged. */
+    userIds: string[];
+};
+
+export type RemoveUserGroupMembersParams = {
+    /** User group id. */
+    userGroupId: string;
+};
+
+export type RemoveUserGroupMembersResponse = {};
+
+export type RemoveUserGroupMembersRequest = RemoveUserGroupMembersParams & { body: RemoveUserGroupMembersBody }
 
 export type ResendRegistrationCodeBody = {
     /** Username/identifier of the user (any unique string accepted, e.g. your internal user ID or email). */
@@ -3252,6 +3493,15 @@ export type SocialLoginBody = {
 export type SocialLoginResponse = {
     /** Authentication token issued to the user. */
     token: string;
+    /** Token expiration time in epoch milliseconds. */
+    expiry?: number | undefined;
+    /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+    identity?: {
+        orgId?: string | undefined;
+        tenantId?: string | undefined;
+        userId: string;
+        username: string;
+    } | undefined;
 };
 
 export type SocialLoginRequest = { body: SocialLoginBody }
@@ -3266,13 +3516,24 @@ export type SsoLoginBody = {
 export type SsoLoginResponse = {
     /** Authentication token issued to the user. */
     token: string;
+    /** Token expiration time in epoch milliseconds. */
+    expiry?: number | undefined;
+    /** Decoded identity for the issued token. Populated for flows whose token is not a Dfns-minted JWT (e.g. OIDC passthrough) so clients can skip JWT decoding; absent on flows where the token's claims carry the same fields. */
+    identity?: {
+        orgId?: string | undefined;
+        tenantId?: string | undefined;
+        userId: string;
+        username: string;
+    } | undefined;
 };
 
 export type SsoLoginRequest = { body: SsoLoginBody }
 
 export type SsoLoginInitBody = {
     /** Organization id. */
-    orgId: string;
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
     /** Client Id obtained from the IdP */
     clientId: string;
     /** Redirect URI used for the authentication flow */
@@ -3301,17 +3562,16 @@ export type UpdatePersonalAccessTokenParams = {
 export type UpdatePersonalAccessTokenResponse = {
     /** The access token. Only returned at creation time. */
     accessToken?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
     isActive: boolean;
     /** Access token kind. */
-    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+    kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
     /** User id. */
     linkedUserId: string;
-    /** ID of the application the access token is linked to. */
-    linkedAppId: string;
     /** Human-readable name of the access token. */
     name: string;
     /** Organization id. */
@@ -3359,6 +3619,8 @@ export type UpdateServiceAccountResponse = {
         kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
         /** UUID of the user's primary credential. */
         credentialUuid: string;
+        /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+        credentialId?: string | undefined;
         /** Organization id. */
         orgId?: string | undefined;
         /** Tenant id. */
@@ -3386,17 +3648,16 @@ export type UpdateServiceAccountResponse = {
     accessTokens: {
         /** The access token. Only returned at creation time. */
         accessToken?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
         isActive: boolean;
         /** Access token kind. */
-        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp" | "Application";
+        kind: "Pat" | "ServiceAccount" | "Token" | "Code" | "Recovery" | "Temp";
         /** User id. */
         linkedUserId: string;
-        /** ID of the application the access token is linked to. */
-        linkedAppId: string;
         /** Human-readable name of the access token. */
         name: string;
         /** Organization id. */
@@ -3441,6 +3702,8 @@ export type UpdateUserResponse = {
     kind: "DfnsStaff" | "TenantUser" | "CustomerEmployee" | "EndUser";
     /** UUID of the user's primary credential. */
     credentialUuid: string;
+    /** The credential id used for user-action signing, derived as base64url(sha256(publicKey)). */
+    credentialId?: string | undefined;
     /** Organization id. */
     orgId?: string | undefined;
     /** Tenant id. */
@@ -3469,4 +3732,37 @@ export type UpdateUserResponse = {
 };
 
 export type UpdateUserRequest = UpdateUserParams & { body: UpdateUserBody }
+
+export type UpdateUserGroupBody = {
+    /** Name of the group. Unique within the org or tenant, ignoring case. A deleted group frees its name for reuse. */
+    name?: string | undefined;
+    /** Description of the group. Null removes it. */
+    description?: (string | null) | undefined;
+};
+
+export type UpdateUserGroupParams = {
+    /** User group id. */
+    userGroupId: string;
+};
+
+export type UpdateUserGroupResponse = {
+    /** User group id. */
+    id: string;
+    /** Organization id. */
+    orgId?: string | undefined;
+    /** Tenant id. */
+    tenantId?: string | undefined;
+    /** Name of the group. */
+    name: string;
+    /** Description of the group. */
+    description?: string | undefined;
+    /** Number of members. */
+    memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
+    dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
+    dateUpdated: string;
+};
+
+export type UpdateUserGroupRequest = UpdateUserGroupParams & { body: UpdateUserGroupBody }
 

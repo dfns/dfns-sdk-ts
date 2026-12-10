@@ -69,60 +69,15 @@ export class AuthClient {
     return response.json()
   }
 
-  async archiveCredential(request: T.ArchiveCredentialRequest): Promise<T.ArchiveCredentialResponse> {
-    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+  async addUserGroupMembers(request: T.AddUserGroupMembersRequest): Promise<T.AddUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
       path: request ?? {},
       query: {},
     })
 
     const response = await userActionFetch(path, {
-      method: 'DELETE',
-      body: {},
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archivePersonalAccessToken(request: T.ArchivePersonalAccessTokenRequest): Promise<T.ArchivePersonalAccessTokenResponse> {
-    const path = buildPathAndQuery('/auth/pats/:tokenId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await userActionFetch(path, {
-      method: 'DELETE',
-      body: {},
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archiveServiceAccount(request: T.ArchiveServiceAccountRequest): Promise<T.ArchiveServiceAccountResponse> {
-    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
-      path: request ?? {},
-      query: request.query ?? {},
-    })
-
-    const response = await userActionFetch(path, {
-      method: 'DELETE',
-      body: {},
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archiveUser(request: T.ArchiveUserRequest): Promise<T.ArchiveUserResponse> {
-    const path = buildPathAndQuery('/auth/users/:userId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await userActionFetch(path, {
-      method: 'DELETE',
-      body: {},
+      method: 'POST',
+      body: request.body,
       apiOptions: this.apiOptions,
     })
 
@@ -314,8 +269,37 @@ export class AuthClient {
     return response.json()
   }
 
+  async createSecretsImportSession(): Promise<T.CreateSecretsImportSessionResponse> {
+    const path = buildPathAndQuery('/auth/secrets/import-sessions', {
+      path: {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async createServiceAccount(request: T.CreateServiceAccountRequest): Promise<T.CreateServiceAccountResponse> {
     const path = buildPathAndQuery('/auth/service-accounts', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async createServiceAccountCredential(request: T.CreateServiceAccountCredentialRequest): Promise<T.CreateServiceAccountCredentialResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials', {
       path: request ?? {},
       query: {},
     })
@@ -394,6 +378,21 @@ export class AuthClient {
     return response.json()
   }
 
+  async createUserGroup(request: T.CreateUserGroupRequest): Promise<T.CreateUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async deactivateCredential(request: T.DeactivateCredentialRequest): Promise<T.DeactivateCredentialResponse> {
     const path = buildPathAndQuery('/auth/credentials/deactivate', {
       path: request ?? {},
@@ -447,7 +446,7 @@ export class AuthClient {
 
     const response = await userActionFetch(path, {
       method: 'PUT',
-      body: {},
+      body: request.body,
       apiOptions: this.apiOptions,
     })
 
@@ -474,6 +473,116 @@ export class AuthClient {
     return this.delegatedLogin(request)
   }
 
+  async deleteCredential(request: T.DeleteCredentialRequest): Promise<T.DeleteCredentialResponse> {
+    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  /** @deprecated, use deleteCredential instead */
+  async archiveCredential(request: T.DeleteCredentialRequest): Promise<T.DeleteCredentialResponse> {
+    return this.deleteCredential(request)
+  }
+
+  async deletePersonalAccessToken(request: T.DeletePersonalAccessTokenRequest): Promise<T.DeletePersonalAccessTokenResponse> {
+    const path = buildPathAndQuery('/auth/pats/:tokenId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  /** @deprecated, use deletePersonalAccessToken instead */
+  async archivePersonalAccessToken(request: T.DeletePersonalAccessTokenRequest): Promise<T.DeletePersonalAccessTokenResponse> {
+    return this.deletePersonalAccessToken(request)
+  }
+
+  async deleteServiceAccount(request: T.DeleteServiceAccountRequest): Promise<T.DeleteServiceAccountResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
+      path: request ?? {},
+      query: request.query ?? {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  /** @deprecated, use deleteServiceAccount instead */
+  async archiveServiceAccount(request: T.DeleteServiceAccountRequest): Promise<T.DeleteServiceAccountResponse> {
+    return this.deleteServiceAccount(request)
+  }
+
+  async deleteServiceAccountCredential(request: T.DeleteServiceAccountCredentialRequest): Promise<T.DeleteServiceAccountCredentialResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deleteUser(request: T.DeleteUserRequest): Promise<T.DeleteUserResponse> {
+    const path = buildPathAndQuery('/auth/users/:userId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  /** @deprecated, use deleteUser instead */
+  async archiveUser(request: T.DeleteUserRequest): Promise<T.DeleteUserResponse> {
+    return this.deleteUser(request)
+  }
+
+  async deleteUserGroup(request: T.DeleteUserGroupRequest): Promise<T.DeleteUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: {},
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async exchangeAccessToken(request: T.ExchangeAccessTokenRequest): Promise<T.ExchangeAccessTokenResponse> {
     const path = buildPathAndQuery('/auth/tokens', {
       path: request ?? {},
@@ -483,20 +592,6 @@ export class AuthClient {
     const response = await simpleFetch(path, {
       method: 'POST',
       body: request.body,
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async getApplication(request: T.GetApplicationRequest): Promise<T.GetApplicationResponse> {
-    const path = buildPathAndQuery('/auth/apps/:appId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
@@ -559,6 +654,20 @@ export class AuthClient {
     return response.json()
   }
 
+  async getUserGroup(request: T.GetUserGroupRequest): Promise<T.GetUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async inviteTenantUser(request: T.InviteTenantUserRequest): Promise<T.InviteTenantUserResponse> {
     const path = buildPathAndQuery('/auth/users/invite', {
       path: request ?? {},
@@ -568,20 +677,6 @@ export class AuthClient {
     const response = await userActionFetch(path, {
       method: 'POST',
       body: request.body,
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async listApplications(): Promise<T.ListApplicationsResponse> {
-    const path = buildPathAndQuery('/auth/apps', {
-      path: {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
@@ -649,6 +744,34 @@ export class AuthClient {
     return response.json()
   }
 
+  async listUserGroupMembers(request: T.ListUserGroupMembersRequest): Promise<T.ListUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
+      path: request ?? {},
+      query: request.query ?? {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async listUserGroups(request?: T.ListUserGroupsRequest): Promise<T.ListUserGroupsResponse> {
+    const path = buildPathAndQuery('/auth/user-groups', {
+      path: request ?? {},
+      query: request?.query ?? {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async listUsers(request?: T.ListUsersRequest): Promise<T.ListUsersResponse> {
     const path = buildPathAndQuery('/auth/users', {
       path: request ?? {},
@@ -687,6 +810,51 @@ export class AuthClient {
     const response = await simpleFetch(path, {
       method: 'PUT',
       body: request?.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLogin(request: T.OidcLoginRequest): Promise<T.OidcLoginResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLoginCredentials(request: T.OidcLoginCredentialsRequest): Promise<T.OidcLoginCredentialsResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc/credentials', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLoginInit(request: T.OidcLoginInitRequest): Promise<T.OidcLoginInitResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc/init', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
       apiOptions: this.apiOptions,
     })
 
@@ -741,6 +909,36 @@ export class AuthClient {
 
     const response = await simpleFetch(path, {
       method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async releasePasswordProtectedKey(request: T.ReleasePasswordProtectedKeyRequest): Promise<T.ReleasePasswordProtectedKeyResponse> {
+    const path = buildPathAndQuery('/auth/credentials/ppk/release', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async removeUserGroupMembers(request: T.RemoveUserGroupMembersRequest): Promise<T.RemoveUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
       body: request.body,
       apiOptions: this.apiOptions,
     })
@@ -870,6 +1068,21 @@ export class AuthClient {
 
   async updateUser(request: T.UpdateUserRequest): Promise<T.UpdateUserResponse> {
     const path = buildPathAndQuery('/auth/users/:userId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'PUT',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async updateUserGroup(request: T.UpdateUserGroupRequest): Promise<T.UpdateUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
       path: request ?? {},
       query: {},
     })

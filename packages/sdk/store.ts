@@ -1,4 +1,4 @@
-import { CreateCredentialChallengeResponse, CreateRegistrationChallengeResponse } from './generated/auth/types'
+import { CreateRegistrationChallengeResponse } from './generated/auth/types'
 
 export type AuthenticatorAttachment = 'platform' | 'cross-platform'
 
@@ -26,23 +26,9 @@ export type Fido2Attestation = {
   }
 }
 
-export type PasswordAttestation = {
-  credentialKind: 'Password'
-  credentialInfo: {
-    password: string
-  }
-}
+export type FirstFactorAttestation = KeyAttestation | Fido2Attestation
 
-export type TotpAttestation = {
-  credentialKind: 'Totp'
-  credentialInfo: {
-    otpCode: string
-  }
-}
-
-export type FirstFactorAttestation = KeyAttestation | Fido2Attestation | PasswordAttestation
-
-export type SecondFactorAttestation = KeyAttestation | Fido2Attestation | TotpAttestation
+export type SecondFactorAttestation = KeyAttestation | Fido2Attestation
 
 export type RecoveryKeyAttestation = {
   credentialKind: 'RecoveryKey'
@@ -56,13 +42,15 @@ export type RecoveryKeyAttestation = {
 
 export type RecoveryFactorAttestation = RecoveryKeyAttestation
 
-export type CredentialAttestation =
-  | KeyAttestation
-  | Fido2Attestation
-  | PasswordAttestation
-  | TotpAttestation
-  | RecoveryKeyAttestation
+export type CredentialAttestation = KeyAttestation | Fido2Attestation | RecoveryKeyAttestation
 
 export interface CredentialStore<T extends CredentialAttestation = FirstFactorAttestation> {
-  create(challenge: CreateRegistrationChallengeResponse | CreateCredentialChallengeResponse): Promise<T>
+  create(options: {
+    challenge: string
+    pubKeyCredParams: { alg: number; type: string }[]
+    user: { displayName: string; id: string; name: string }
+    attestation: AttestationConveyancePreference
+    excludeCredentials: { id: string; type: string }[]
+    authenticatorSelection?: unknown
+  }): Promise<T>
 }

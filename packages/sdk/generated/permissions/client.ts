@@ -24,7 +24,7 @@ export class PermissionsClient {
     return response.json()
   }
 
-  async createAssignment(request: T.CreateAssignmentRequest): Promise<T.CreateAssignmentResponse> {
+  async assignPermission(request: T.AssignPermissionRequest): Promise<T.AssignPermissionResponse> {
     const path = buildPathAndQuery('/permissions/:permissionId/assignments', {
       path: request ?? {},
       query: {},
@@ -37,6 +37,11 @@ export class PermissionsClient {
     })
 
     return response.json()
+  }
+
+  /** @deprecated, use assignPermission instead */
+  async createAssignment(request: T.AssignPermissionRequest): Promise<T.AssignPermissionResponse> {
+    return this.assignPermission(request)
   }
 
   async createPermission(request: T.CreatePermissionRequest): Promise<T.CreatePermissionResponse> {
@@ -54,10 +59,10 @@ export class PermissionsClient {
     return response.json()
   }
 
-  async deleteAssignment(request: T.DeleteAssignmentRequest): Promise<T.DeleteAssignmentResponse> {
-    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+  async deletePermission(request: T.DeletePermissionRequest): Promise<T.DeletePermissionResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId', {
       path: request ?? {},
-      query: request.query ?? {},
+      query: {},
     })
 
     const response = await userActionFetch(path, {
@@ -66,7 +71,7 @@ export class PermissionsClient {
       apiOptions: this.apiOptions,
     })
 
-    
+    return response.json()
   }
 
   async getPermission(request: T.GetPermissionRequest): Promise<T.GetPermissionResponse> {
@@ -109,6 +114,26 @@ export class PermissionsClient {
     })
 
     return response.json()
+  }
+
+  async revokePermission(request: T.RevokePermissionRequest): Promise<T.RevokePermissionResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await userActionFetch(path, {
+      method: 'DELETE',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    
+  }
+
+  /** @deprecated, use revokePermission instead */
+  async deleteAssignment(request: T.RevokePermissionRequest): Promise<T.RevokePermissionResponse> {
+    return this.revokePermission(request)
   }
 
   async updatePermission(request: T.UpdatePermissionRequest): Promise<T.UpdatePermissionResponse> {

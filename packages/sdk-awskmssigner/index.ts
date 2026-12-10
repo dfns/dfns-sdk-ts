@@ -1,8 +1,10 @@
-import { CredentialSigner, DfnsError, KeyAssertion, UserActionChallenge } from '@dfns/sdk'
+import { CredentialSigner, DfnsError, KeyAssertion } from '@dfns/sdk'
 import { toBase64Url } from '@dfns/sdk/utils'
 import { KMSClient, KMSClientConfig, SignCommand, SigningAlgorithmSpec } from '@aws-sdk/client-kms'
 
 export class AwsKmsKeySigner implements CredentialSigner<KeyAssertion> {
+  readonly useClientChallenge?: boolean
+
   private client = new KMSClient(this.options.kmsClientConfig)
 
   constructor(
@@ -13,20 +15,26 @@ export class AwsKmsKeySigner implements CredentialSigner<KeyAssertion> {
         id: string
         algorithm: SigningAlgorithmSpec
       }
+      useClientChallenge?: boolean
     }
-  ) {}
+  ) {
+    this.useClientChallenge = options.useClientChallenge
+  }
 
-  async sign(challenge: UserActionChallenge): Promise<KeyAssertion> {
+  async sign(options: { challenge: string; allowCredentials?: { key?: { id: string }[] } }): Promise<KeyAssertion> {
     const { credId } = this.options
-    const allowedCredId = challenge.allowCredentials.key.map((cred) => cred.id)
-    if (!allowedCredId.includes(credId)) {
-      throw new DfnsError(-1, `${credId} does not match allowed credentials: ${allowedCredId}`)
+
+    if (options.allowCredentials) {
+      const allowedIds = options.allowCredentials.key?.map((cred) => cred.id) ?? []
+      if (!allowedIds.includes(credId)) {
+        throw new DfnsError(-1, `${credId} does not match allowed credentials: ${allowedIds.join(', ')}`)
+      }
     }
 
     const clientData = Buffer.from(
       JSON.stringify({
         type: 'key.get',
-        challenge: challenge.challenge,
+        challenge: options.challenge,
       })
     )
 

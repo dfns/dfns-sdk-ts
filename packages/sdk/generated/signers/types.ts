@@ -1,3 +1,36 @@
+export type CancelFleetOperationBody = {
+    groupId: string;
+    reason?: string | undefined;
+};
+
+export type CancelFleetOperationParams = {
+    storeId: string;
+};
+
+export type CancelFleetOperationResponse = {
+    groupId: string;
+    storeId: string;
+    orgId: string;
+    status: "Initialized" | "InReview" | "Rejected" | "Approved" | "Canceled";
+    createdBy: string;
+    submittedBy: string | null;
+    dateSubmitted: string | null;
+    reviewedBy: string | null;
+    dateReviewed: string | null;
+    canceledBy: string | null;
+    dateCanceled: string | null;
+    reason: string | null;
+    dateCreated: string;
+    operations: {
+        operationId: string;
+        kind: "Genesis" | "Clone" | "AddMacUser" | "KeyHarvest" | "AddProvisioner";
+        status: "Initialized" | "InReview" | "Rejected" | "Approved" | "Canceled";
+        dateCreated: string;
+    }[];
+};
+
+export type CancelFleetOperationRequest = CancelFleetOperationParams & { body: CancelFleetOperationBody }
+
 export type CreateAddMacUserInputBody = {
     kind: "AddMacUser";
     macTargetSerial: string;
@@ -11,6 +44,20 @@ export type CreateAddMacUserInputParams = {
 export type CreateAddMacUserInputResponse = string;
 
 export type CreateAddMacUserInputRequest = CreateAddMacUserInputParams & { body: CreateAddMacUserInputBody }
+
+export type CreateAddProvisionerInputBody = {
+    kind: "AddProvisioner";
+    yubikeySerial: string;
+    hsmTargetSerial: string;
+};
+
+export type CreateAddProvisionerInputParams = {
+    storeId: string;
+};
+
+export type CreateAddProvisionerInputResponse = string;
+
+export type CreateAddProvisionerInputRequest = CreateAddProvisionerInputParams & { body: CreateAddProvisionerInputBody }
 
 export type CreateCloneInputBody = {
     kind: "Clone";
@@ -30,11 +77,16 @@ export type CreateCloneInputRequest = CreateCloneInputParams & { body: CreateClo
 export type CreateGenesisInputBody = {
     kind: "Genesis";
     numProvisioners: number;
+    numOperational: number;
     numSecp256k1: number;
     numEd25519: number;
     hsmGenesisSerial: string;
     macGenesisSerial?: string | undefined;
-    hsmGenesisFirmwareVersion?: ("2.2" | "2.4") | undefined;
+    hsmGenesisFirmwareVersion?: ("2.4") | undefined;
+    /** Development environments only (rejected with a 400 in production). Deep-merged over the generated genesis `options` block: objects merge recursively, any other value (including new fields and type changes) replaces the existing value. */
+    debugOptions?: {
+        [x: string]: unknown;
+    } | undefined;
 };
 
 export type CreateGenesisInputParams = {
@@ -44,6 +96,23 @@ export type CreateGenesisInputParams = {
 export type CreateGenesisInputResponse = string;
 
 export type CreateGenesisInputRequest = CreateGenesisInputParams & { body: CreateGenesisInputBody }
+
+export type CreateKeyHarvestInputBody = {
+    kind: "KeyHarvest";
+    hsmTargetSerial: string;
+    macTargetSerial: string;
+    macTargetUsername: string;
+    numSecp256k1?: number | undefined;
+    numEd25519?: number | undefined;
+};
+
+export type CreateKeyHarvestInputParams = {
+    storeId: string;
+};
+
+export type CreateKeyHarvestInputResponse = string;
+
+export type CreateKeyHarvestInputRequest = CreateKeyHarvestInputParams & { body: CreateKeyHarvestInputBody }
 
 export type CreateOnchainSignInputBody = {};
 
@@ -113,7 +182,7 @@ export type __WireSubmitAddMacUserOutputBody = {
                     provisioners: {
                         [x: string]: string;
                     };
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                     key_harvest: {
                         "ed25519-start": number;
                         ed25519: number;
@@ -128,7 +197,7 @@ export type __WireSubmitAddMacUserOutputBody = {
                     hsm_identity_key: string;
                     mac_target_serial: string;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                 } | {
                     type: "add-mac-user";
                     ceremony_mode?: string | undefined;
@@ -137,7 +206,24 @@ export type __WireSubmitAddMacUserOutputBody = {
                     mac_target_serial: string;
                     mac_username?: string | undefined;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-provisioner";
+                    ceremony_mode?: string | undefined;
+                    provisioner_label: string;
+                    provisioner_public_key_hex: string;
+                    yubikey_serial: string;
+                } | {
+                    type: "key-harvest";
+                    hsm_target_serial: string;
+                    mac_target_serial: string;
+                    mac_target_username: string;
+                    key_harvest: {
+                        secp256k1?: number | undefined;
+                        secp256k1_end?: number | undefined;
+                        ed25519?: number | undefined;
+                        ed25519_end?: number | undefined;
+                    };
                 };
             };
         };
@@ -155,6 +241,93 @@ export type SubmitAddMacUserOutputResponse = {
 };
 
 export type SubmitAddMacUserOutputRequest = SubmitAddMacUserOutputParams & { body: SubmitAddMacUserOutputBody }
+
+export type __WireSubmitAddProvisionerOutputBody = {
+    fileChecksum: string;
+    outputJson: {
+        type: "fleet-output";
+        version: 1;
+        status: "success";
+        org_id: string;
+        fleet_id: string;
+        fleet_label: string;
+        keystore_id: string;
+        group_id: string;
+        online_domain: string;
+        governance?: {
+            [x: string]: unknown;
+        } | undefined;
+        outputs: {
+            [x: string]: {
+                success: {
+                    type: "genesis-registration";
+                    ceremony_mode?: string | undefined;
+                    hsm_serial: string;
+                    hsm_identity_key: string;
+                    mac_serial: string;
+                    mac_se_wrap_key_pub_key: string;
+                    provisioners: {
+                        [x: string]: string;
+                    };
+                    hsm_sealed?: (unknown | null) | undefined;
+                    key_harvest: {
+                        "ed25519-start": number;
+                        ed25519: number;
+                        error: string | null;
+                        "secp256k1-start": number;
+                        secp256k1: number;
+                    };
+                } | {
+                    type: "clone-registration";
+                    ceremony_mode?: string | undefined;
+                    hsm_target_serial: string;
+                    hsm_identity_key: string;
+                    mac_target_serial: string;
+                    mac_se_wrap_key_pub_key: string;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-mac-user";
+                    ceremony_mode?: string | undefined;
+                    hsm_target_serial: string;
+                    hsm_identity_key: string;
+                    mac_target_serial: string;
+                    mac_username?: string | undefined;
+                    mac_se_wrap_key_pub_key: string;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-provisioner";
+                    ceremony_mode?: string | undefined;
+                    provisioner_label: string;
+                    provisioner_public_key_hex: string;
+                    yubikey_serial: string;
+                } | {
+                    type: "key-harvest";
+                    hsm_target_serial: string;
+                    mac_target_serial: string;
+                    mac_target_username: string;
+                    key_harvest: {
+                        secp256k1?: number | undefined;
+                        secp256k1_end?: number | undefined;
+                        ed25519?: number | undefined;
+                        ed25519_end?: number | undefined;
+                    };
+                };
+            };
+        };
+    };
+};
+
+export type SubmitAddProvisionerOutputBody = Omit<__WireSubmitAddProvisionerOutputBody, 'fileChecksum'>
+
+export type SubmitAddProvisionerOutputParams = {
+    storeId: string;
+};
+
+export type SubmitAddProvisionerOutputResponse = {
+    message: string;
+};
+
+export type SubmitAddProvisionerOutputRequest = SubmitAddProvisionerOutputParams & { body: SubmitAddProvisionerOutputBody }
 
 export type __WireSubmitCloneOutputBody = {
     fileChecksum: string;
@@ -183,7 +356,7 @@ export type __WireSubmitCloneOutputBody = {
                     provisioners: {
                         [x: string]: string;
                     };
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                     key_harvest: {
                         "ed25519-start": number;
                         ed25519: number;
@@ -198,7 +371,7 @@ export type __WireSubmitCloneOutputBody = {
                     hsm_identity_key: string;
                     mac_target_serial: string;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                 } | {
                     type: "add-mac-user";
                     ceremony_mode?: string | undefined;
@@ -207,7 +380,24 @@ export type __WireSubmitCloneOutputBody = {
                     mac_target_serial: string;
                     mac_username?: string | undefined;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-provisioner";
+                    ceremony_mode?: string | undefined;
+                    provisioner_label: string;
+                    provisioner_public_key_hex: string;
+                    yubikey_serial: string;
+                } | {
+                    type: "key-harvest";
+                    hsm_target_serial: string;
+                    mac_target_serial: string;
+                    mac_target_username: string;
+                    key_harvest: {
+                        secp256k1?: number | undefined;
+                        secp256k1_end?: number | undefined;
+                        ed25519?: number | undefined;
+                        ed25519_end?: number | undefined;
+                    };
                 };
             };
         };
@@ -253,7 +443,7 @@ export type __WireSubmitGenesisOutputBody = {
                     provisioners: {
                         [x: string]: string;
                     };
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                     key_harvest: {
                         "ed25519-start": number;
                         ed25519: number;
@@ -268,7 +458,7 @@ export type __WireSubmitGenesisOutputBody = {
                     hsm_identity_key: string;
                     mac_target_serial: string;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
                 } | {
                     type: "add-mac-user";
                     ceremony_mode?: string | undefined;
@@ -277,7 +467,24 @@ export type __WireSubmitGenesisOutputBody = {
                     mac_target_serial: string;
                     mac_username?: string | undefined;
                     mac_se_wrap_key_pub_key: string;
-                    hsm_sealed?: unknown | null;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-provisioner";
+                    ceremony_mode?: string | undefined;
+                    provisioner_label: string;
+                    provisioner_public_key_hex: string;
+                    yubikey_serial: string;
+                } | {
+                    type: "key-harvest";
+                    hsm_target_serial: string;
+                    mac_target_serial: string;
+                    mac_target_username: string;
+                    key_harvest: {
+                        secp256k1?: number | undefined;
+                        secp256k1_end?: number | undefined;
+                        ed25519?: number | undefined;
+                        ed25519_end?: number | undefined;
+                    };
                 };
             };
         };
@@ -295,6 +502,93 @@ export type SubmitGenesisOutputResponse = {
 };
 
 export type SubmitGenesisOutputRequest = SubmitGenesisOutputParams & { body: SubmitGenesisOutputBody }
+
+export type __WireSubmitKeyHarvestOutputBody = {
+    fileChecksum: string;
+    outputJson: {
+        type: "fleet-output";
+        version: 1;
+        status: "success";
+        org_id: string;
+        fleet_id: string;
+        fleet_label: string;
+        keystore_id: string;
+        group_id: string;
+        online_domain: string;
+        governance?: {
+            [x: string]: unknown;
+        } | undefined;
+        outputs: {
+            [x: string]: {
+                success: {
+                    type: "genesis-registration";
+                    ceremony_mode?: string | undefined;
+                    hsm_serial: string;
+                    hsm_identity_key: string;
+                    mac_serial: string;
+                    mac_se_wrap_key_pub_key: string;
+                    provisioners: {
+                        [x: string]: string;
+                    };
+                    hsm_sealed?: (unknown | null) | undefined;
+                    key_harvest: {
+                        "ed25519-start": number;
+                        ed25519: number;
+                        error: string | null;
+                        "secp256k1-start": number;
+                        secp256k1: number;
+                    };
+                } | {
+                    type: "clone-registration";
+                    ceremony_mode?: string | undefined;
+                    hsm_target_serial: string;
+                    hsm_identity_key: string;
+                    mac_target_serial: string;
+                    mac_se_wrap_key_pub_key: string;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-mac-user";
+                    ceremony_mode?: string | undefined;
+                    hsm_target_serial: string;
+                    hsm_identity_key: string;
+                    mac_target_serial: string;
+                    mac_username?: string | undefined;
+                    mac_se_wrap_key_pub_key: string;
+                    hsm_sealed?: (unknown | null) | undefined;
+                } | {
+                    type: "add-provisioner";
+                    ceremony_mode?: string | undefined;
+                    provisioner_label: string;
+                    provisioner_public_key_hex: string;
+                    yubikey_serial: string;
+                } | {
+                    type: "key-harvest";
+                    hsm_target_serial: string;
+                    mac_target_serial: string;
+                    mac_target_username: string;
+                    key_harvest: {
+                        secp256k1?: number | undefined;
+                        secp256k1_end?: number | undefined;
+                        ed25519?: number | undefined;
+                        ed25519_end?: number | undefined;
+                    };
+                };
+            };
+        };
+    };
+};
+
+export type SubmitKeyHarvestOutputBody = Omit<__WireSubmitKeyHarvestOutputBody, 'fileChecksum'>
+
+export type SubmitKeyHarvestOutputParams = {
+    storeId: string;
+};
+
+export type SubmitKeyHarvestOutputResponse = {
+    message: string;
+};
+
+export type SubmitKeyHarvestOutputRequest = SubmitKeyHarvestOutputParams & { body: SubmitKeyHarvestOutputBody }
 
 export type __WireSubmitOnchainSignOutputBody = {
     fileChecksum: string;

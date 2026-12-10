@@ -12,13 +12,13 @@ export class DelegatedPayoutsClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -55,13 +55,13 @@ export class DelegatedPayoutsClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -87,21 +87,6 @@ export class DelegatedPayoutsClient {
       method: 'POST',
       body: request.body,
       headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async createPayoutQuote(request: T.CreatePayoutQuoteRequest): Promise<T.CreatePayoutQuoteResponse> {
-    const path = buildPathAndQuery('/payouts/quote', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'POST',
-      body: request.body,
       apiOptions: this.apiOptions,
     })
 
@@ -134,5 +119,25 @@ export class DelegatedPayoutsClient {
     })
 
     return response.json()
+  }
+
+  async requestPayoutQuote(request: T.RequestPayoutQuoteRequest): Promise<T.RequestPayoutQuoteResponse> {
+    const path = buildPathAndQuery('/payouts/quote', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  /** @deprecated, use requestPayoutQuote instead */
+  async createPayoutQuote(request: T.RequestPayoutQuoteRequest): Promise<T.RequestPayoutQuoteResponse> {
+    return this.requestPayoutQuote(request)
   }
 }

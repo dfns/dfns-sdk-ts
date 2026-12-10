@@ -27,13 +27,13 @@ export class DelegatedNetworksClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -70,13 +70,13 @@ export class DelegatedNetworksClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -108,10 +108,10 @@ export class DelegatedNetworksClient {
     return response.json()
   }
 
-  async getCantonValidator(request: T.GetCantonValidatorRequest): Promise<T.GetCantonValidatorResponse> {
-    const path = buildPathAndQuery('/networks/:network/validators/:validatorId', {
+  async estimateFees(request?: T.EstimateFeesRequest): Promise<T.EstimateFeesResponse> {
+    const path = buildPathAndQuery('/networks/fees', {
       path: request ?? {},
-      query: {},
+      query: request?.query ?? {},
     })
 
     const response = await simpleFetch(path, {
@@ -122,10 +122,15 @@ export class DelegatedNetworksClient {
     return response.json()
   }
 
-  async getFees(request?: T.GetFeesRequest): Promise<T.GetFeesResponse> {
-    const path = buildPathAndQuery('/networks/fees', {
+  /** @deprecated, use estimateFees instead */
+  async getFees(request?: T.EstimateFeesRequest): Promise<T.EstimateFeesResponse> {
+    return this.estimateFees(request)
+  }
+
+  async getCantonValidator(request: T.GetCantonValidatorRequest): Promise<T.GetCantonValidatorResponse> {
+    const path = buildPathAndQuery('/networks/:network/validators/:validatorId', {
       path: request ?? {},
-      query: request?.query ?? {},
+      query: {},
     })
 
     const response = await simpleFetch(path, {
@@ -150,18 +155,61 @@ export class DelegatedNetworksClient {
     return response.json()
   }
 
+  async reindexTransactionInit(request: T.ReindexTransactionRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/networks/:network/transactions/reindex', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'POST',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async reindexTransactionComplete(
+    request: T.ReindexTransactionRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.ReindexTransactionResponse> {
+    const path = buildPathAndQuery('/networks/:network/transactions/reindex', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async updateCantonValidatorInit(request: T.UpdateCantonValidatorRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/networks/:network/validators/:validatorId', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )

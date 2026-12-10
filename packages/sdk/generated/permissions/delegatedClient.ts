@@ -12,13 +12,13 @@ export class DelegatedPermissionsClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -50,18 +50,18 @@ export class DelegatedPermissionsClient {
     return response.json()
   }
 
-  async createAssignmentInit(request: T.CreateAssignmentRequest): Promise<UserActionChallengeResponse> {
+  async assignPermissionInit(request: T.AssignPermissionRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/permissions/:permissionId/assignments', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -69,10 +69,10 @@ export class DelegatedPermissionsClient {
     return challenge
   }
 
-  async createAssignmentComplete(
-    request: T.CreateAssignmentRequest,
+  async assignPermissionComplete(
+    request: T.AssignPermissionRequest,
     signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.CreateAssignmentResponse> {
+  ): Promise<T.AssignPermissionResponse> {
     const path = buildPathAndQuery('/permissions/:permissionId/assignments', {
       path: request ?? {},
       query: {},
@@ -98,13 +98,13 @@ export class DelegatedPermissionsClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -136,18 +136,18 @@ export class DelegatedPermissionsClient {
     return response.json()
   }
 
-  async deleteAssignmentInit(request: T.DeleteAssignmentRequest): Promise<UserActionChallengeResponse> {
-    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+  async deletePermissionInit(request: T.DeletePermissionRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId', {
       path: request ?? {},
-      query: request.query ?? {},
+      query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -155,13 +155,13 @@ export class DelegatedPermissionsClient {
     return challenge
   }
 
-  async deleteAssignmentComplete(
-    request: T.DeleteAssignmentRequest,
+  async deletePermissionComplete(
+    request: T.DeletePermissionRequest,
     signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.DeleteAssignmentResponse> {
-    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+  ): Promise<T.DeletePermissionResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId', {
       path: request ?? {},
-      query: request.query ?? {},
+      query: {},
     })
 
     const { userAction } = await BaseAuthApi.signUserActionChallenge(
@@ -176,7 +176,7 @@ export class DelegatedPermissionsClient {
       apiOptions: this.apiOptions,
     })
 
-    
+    return response.json()
   }
 
   async getPermission(request: T.GetPermissionRequest): Promise<T.GetPermissionResponse> {
@@ -221,18 +221,61 @@ export class DelegatedPermissionsClient {
     return response.json()
   }
 
+  async revokePermissionInit(request: T.RevokePermissionRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async revokePermissionComplete(
+    request: T.RevokePermissionRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.RevokePermissionResponse> {
+    const path = buildPathAndQuery('/permissions/:permissionId/assignments/:assignmentId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    
+  }
+
   async updatePermissionInit(request: T.UpdatePermissionRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/permissions/:permissionId', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )

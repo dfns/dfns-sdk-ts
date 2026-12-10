@@ -1,13 +1,13 @@
 import { fetch as _fetch } from 'cross-fetch'
 
 import { DfnsError, PolicyPendingError } from '../dfnsError'
+import pkg from '../package.json'
 import { DfnsBaseApiOptions } from '../types/generic'
-import { assertAuthTokenIsSameOrg } from './authToken'
+import { extractTokenScope } from './authToken'
 import { sha256 } from './sha256'
+import { buildFullUrl } from './url'
 
-const DEFAULT_DFNS_BASE_URL = 'https://api.dfns.io'
-
-import { version } from '../package.json'
+export const DEFAULT_DFNS_BASE_URL = 'https://api.dfns.io'
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
@@ -19,13 +19,12 @@ export type FetchOptions<T> = {
   apiOptions: T
 }
 
-export type Fetch<T> = (resource: string | URL, options: FetchOptions<T>) => Promise<Response>
+export type Fetch<T> = (resource: string, options: FetchOptions<T>) => Promise<Response>
 
 export const fullUrl = <T extends DfnsBaseApiOptions>(fetch: Fetch<T>): Fetch<T> => {
   return async (resource, options) => {
     const baseUrl = options.apiOptions.baseUrl || DEFAULT_DFNS_BASE_URL
-    resource = new URL(resource, baseUrl)
-    return fetch(resource, options)
+    return fetch(buildFullUrl(resource, baseUrl).toString(), options)
   }
 }
 
@@ -93,10 +92,24 @@ export const catchPolicyPending = <T>(fetch: Fetch<T>): Fetch<T> => {
 
 export const dfnsAuth = <T extends DfnsBaseApiOptions>(fetch: Fetch<T>): Fetch<T> => {
   return async (resource, options) => {
-    const { orgId, authToken } = options.apiOptions
+    const { authToken } = options.apiOptions
 
-    if (authToken && orgId) {
-      assertAuthTokenIsSameOrg({ orgId, authToken })
+    if (authToken) {
+      const tokenScope = extractTokenScope({ authToken })
+
+      // if orgId passed in SDK instantiation, check auth token scope matches
+      if (options.apiOptions.orgId && options.apiOptions.orgId !== tokenScope.orgId) {
+        throw new Error(`Provided auth token is not scoped to org ID ${options.apiOptions.orgId}`)
+      }
+
+      // if tenantId passed in SDK instantiation, check auth token scope matches
+      if (options.apiOptions.tenantId && options.apiOptions.tenantId !== tokenScope.tenantId) {
+        throw new Error(`Provided auth token is not scoped to tenant ID ${options.apiOptions.tenantId}`)
+      }
+
+      // pass these scopes down to other middlewares
+      options.apiOptions.orgId = tokenScope.orgId
+      options.apiOptions.tenantId = tokenScope.tenantId
     }
 
     const authorization: Record<string, string> = authToken
@@ -106,7 +119,7 @@ export const dfnsAuth = <T extends DfnsBaseApiOptions>(fetch: Fetch<T>): Fetch<T
       : {}
 
     options.headers = {
-      'x-dfns-sdk-version': version,
+      'x-dfns-sdk-version': pkg.version,
       ...authorization,
       ...(options.headers ?? {}),
     }
@@ -115,6 +128,6 @@ export const dfnsAuth = <T extends DfnsBaseApiOptions>(fetch: Fetch<T>): Fetch<T
   }
 }
 
-export const simpleFetch = fullUrl(
-  jsonSerializer(dfnsAuth(catchPolicyPending(errorHandler(<Fetch<DfnsBaseApiOptions>>_fetch))))
+export const simpleFetch = jsonSerializer(
+  dfnsAuth(catchPolicyPending(errorHandler(fullUrl(<Fetch<DfnsBaseApiOptions>>_fetch))))
 )

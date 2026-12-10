@@ -40,7 +40,7 @@ export type CreateCantonValidatorBody = {
     kind: "Custom";
     /** Configuration to reach your validator Signing API. We will call the validator External Signing API at the url (and using the credentials) defined below ; for instance `$URL/api/validator/v0/admin/external-party/topology/generate`. See the underlying calls details [here](https://docs.dev.sync.global/app_dev/validator_api/index.html#validator-api-external-signing). */
     validator: {
-        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/environments)) */
+        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/regions)) */
         url: string;
         /** How Dfns will authenticate into your validator/ledger. You should have setup authentication already (see details [here](https://docs.dev.sync.global/validator_operator/validator_helm.html#helm-validator-auth)), you can reuse the same Application details. See examples in this endpoint payload examples above. */
         oauth2: {
@@ -52,13 +52,13 @@ export type CreateCantonValidatorBody = {
             audience: string;
             /** The client id from your auth provider for this application. */
             clientId: string;
-            /** The client secret from your auth provider for this application. */
+            /** The client secret from your auth provider for this application, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
             clientSecret: string;
         };
     };
     /** Configuration to reach your validator Ledger JSON API. We will call endpoints such as `/v2/state/ledger-end`, `/v2/state/active-contracts`, `/v2/parties/participant-id`, `/v2/interactive-submission/prepare`, `/v2/interactive-submission/execute`, `/v2/commands/completions`. See the underlying details [here](https://docs.dev.sync.global/app_dev/ledger_api/index.html). */
     ledger: {
-        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/environments)) */
+        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/regions)) */
         url: string;
         /** How Dfns will authenticate into your validator/ledger. You should have setup authentication already (see details [here](https://docs.dev.sync.global/validator_operator/validator_helm.html#helm-validator-auth)), you can reuse the same Application details. See examples in this endpoint payload examples above. */
         oauth2: {
@@ -70,7 +70,7 @@ export type CreateCantonValidatorBody = {
             audience: string;
             /** The client id from your auth provider for this application. */
             clientId: string;
-            /** The client secret from your auth provider for this application. */
+            /** The client secret from your auth provider for this application, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
             clientSecret: string;
         };
     };
@@ -90,6 +90,7 @@ export type CreateCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;
@@ -112,6 +113,7 @@ export type DeleteCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;
@@ -119,33 +121,11 @@ export type DeleteCantonValidatorResponse = {
 
 export type DeleteCantonValidatorRequest = DeleteCantonValidatorParams
 
-export type GetCantonValidatorParams = {
-    network: "canton" | "canton-devnet" | "canton-testnet";
-    validatorId: string;
+export type EstimateFeesQuery = {
+    network: string;
 };
 
-export type GetCantonValidatorResponse = {
-    id: string;
-    /** Organization id. */
-    orgId: string;
-    /** The Canton network this validator is configured for. */
-    network: "Canton" | "CantonDevnet" | "CantonTestnet";
-    /** Nickname for this validator. */
-    name?: string | undefined;
-    /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
-    kind: "Shared" | "Custom";
-    dateCreated: string;
-    /** Party hint used to derive the Canton party id for wallets created under this validator. */
-    partyHint: string;
-};
-
-export type GetCantonValidatorRequest = GetCantonValidatorParams
-
-export type GetFeesQuery = {
-    network: "Bitcoin" | "BitcoinSignet" | "BitcoinTestnet3" | "BitcoinTestnet4" | "Litecoin" | "LitecoinTestnet" | "Dogecoin" | "DogecoinTestnet" | "Adi" | "AdiTestnet" | "AdiTestnetAb" | "ArbitrumOne" | "ArbitrumGoerli" | "ArbitrumSepolia" | "ArcTestnet" | "Areum" | "AvalancheC" | "AvalancheCFuji" | "Base" | "BaseGoerli" | "BaseSepolia" | "Bob" | "BobSepolia" | "Bsc" | "BscTestnet" | "Berachain" | "BerachainBArtio" | "BerachainBepolia" | "BesuTestnet" | "BesuTestnet2" | "Celo" | "CeloAlfajores" | "Codex" | "CodexSepolia" | "Ethereum" | "EthereumClassic" | "EthereumClassicMordor" | "EthereumGoerli" | "EthereumSepolia" | "EthereumHolesky" | "EthereumHoodi" | "FantomOpera" | "FantomTestnet" | "FlareC" | "FlareCCoston2" | "FlowEvm" | "FlowEvmTestnet" | "Ink" | "InkSepolia" | "Optimism" | "OptimismGoerli" | "OptimismSepolia" | "Plasma" | "PlasmaTestnet" | "Plume" | "PlumeSepolia" | "Polygon" | "PolygonAmoy" | "PolygonMumbai" | "Race" | "RaceSepolia" | "Rayls" | "RaylsTestnet" | "Robinhood" | "RobinhoodSepolia" | "Sonic" | "SonicTestnet" | "Tempo" | "TempoAndantino" | "TempoModerato" | "Tsc" | "TscTestnet1" | "Xdc" | "XdcApothem" | "XLayer" | "XLayerSepolia" | "Solana" | "SolanaDevnet";
-};
-
-export type GetFeesResponse = {
+export type EstimateFeesResponse = {
     kind: "Bitcoin";
     network: "Bitcoin" | "BitcoinSignet" | "BitcoinTestnet3" | "BitcoinTestnet4" | "Litecoin" | "LitecoinTestnet" | "Dogecoin" | "DogecoinTestnet";
     blockNumber: number;
@@ -169,7 +149,7 @@ export type GetFeesResponse = {
     };
 } | {
     kind: "Eip1559";
-    network: "Adi" | "AdiTestnet" | "AdiTestnetAb" | "ArbitrumOne" | "ArbitrumGoerli" | "ArbitrumSepolia" | "ArcTestnet" | "Areum" | "AvalancheC" | "AvalancheCFuji" | "Base" | "BaseGoerli" | "BaseSepolia" | "Bob" | "BobSepolia" | "Bsc" | "BscTestnet" | "Berachain" | "BerachainBArtio" | "BerachainBepolia" | "BesuTestnet" | "BesuTestnet2" | "Celo" | "CeloAlfajores" | "Codex" | "CodexSepolia" | "Ethereum" | "EthereumClassic" | "EthereumClassicMordor" | "EthereumGoerli" | "EthereumSepolia" | "EthereumHolesky" | "EthereumHoodi" | "FantomOpera" | "FantomTestnet" | "FlareC" | "FlareCCoston2" | "FlowEvm" | "FlowEvmTestnet" | "Ink" | "InkSepolia" | "Optimism" | "OptimismGoerli" | "OptimismSepolia" | "Plasma" | "PlasmaTestnet" | "Plume" | "PlumeSepolia" | "Polygon" | "PolygonAmoy" | "PolygonMumbai" | "Race" | "RaceSepolia" | "Rayls" | "RaylsTestnet" | "Robinhood" | "RobinhoodSepolia" | "Sonic" | "SonicTestnet" | "Tempo" | "TempoAndantino" | "TempoModerato" | "Tsc" | "TscTestnet1" | "Xdc" | "XdcApothem" | "XLayer" | "XLayerSepolia";
+    network: string;
     blockNumber: number;
     slow: {
         /** Maximum priority fee (tip) per unit of gas, denominated in wei (the lowest denomination). */
@@ -209,7 +189,36 @@ export type GetFeesResponse = {
     };
 };
 
-export type GetFeesRequest = { query?: GetFeesQuery }
+export type EstimateFeesRequest = { query?: EstimateFeesQuery }
+
+export type GetFeesQuery = EstimateFeesQuery
+
+export type GetFeesResponse = EstimateFeesResponse
+
+export type GetFeesRequest = EstimateFeesRequest
+
+export type GetCantonValidatorParams = {
+    network: "canton" | "canton-devnet" | "canton-testnet";
+    validatorId: string;
+};
+
+export type GetCantonValidatorResponse = {
+    id: string;
+    /** Organization id. */
+    orgId: string;
+    /** The Canton network this validator is configured for. */
+    network: "Canton" | "CantonDevnet" | "CantonTestnet";
+    /** Nickname for this validator. */
+    name?: string | undefined;
+    /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
+    kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
+    dateCreated: string;
+    /** Party hint used to derive the Canton party id for wallets created under this validator. */
+    partyHint: string;
+};
+
+export type GetCantonValidatorRequest = GetCantonValidatorParams
 
 export type ListCantonValidatorsParams = {
     network: "canton" | "canton-devnet" | "canton-testnet";
@@ -234,6 +243,7 @@ export type ListCantonValidatorsResponse = {
         name?: string | undefined;
         /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
         kind: "Shared" | "Custom";
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
         dateCreated: string;
         /** Party hint used to derive the Canton party id for wallets created under this validator. */
         partyHint: string;
@@ -244,11 +254,27 @@ export type ListCantonValidatorsResponse = {
 
 export type ListCantonValidatorsRequest = ListCantonValidatorsParams & { query?: ListCantonValidatorsQuery }
 
+export type ReindexTransactionBody = {
+    /** Hash of the transaction to re-index */
+    txHash: string;
+};
+
+export type ReindexTransactionParams = {
+    /** Network name formatted in kebab case */
+    network: string;
+};
+
+export type ReindexTransactionResponse = {
+    success: true;
+};
+
+export type ReindexTransactionRequest = ReindexTransactionParams & { body: ReindexTransactionBody }
+
 export type UpdateCantonValidatorBody = {
     /** Nickname for this validator. */
     name?: string | undefined;
     validator?: {
-        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/environments)) */
+        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/regions)) */
         url: string;
         /** How Dfns will authenticate into your validator/ledger. You should have setup authentication already (see details [here](https://docs.dev.sync.global/validator_operator/validator_helm.html#helm-validator-auth)), you can reuse the same Application details. See examples in this endpoint payload examples above. */
         oauth2: {
@@ -260,12 +286,12 @@ export type UpdateCantonValidatorBody = {
             audience: string;
             /** The client id from your auth provider for this application. */
             clientId: string;
-            /** The client secret from your auth provider for this application. */
+            /** The client secret from your auth provider for this application, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
             clientSecret: string;
         };
     } | undefined;
     ledger?: {
-        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/environments)) */
+        /** URL to reach the API at this address. The calls will be originating from our IP addresses (see [Dfns Environments](https://docs.dfns.co/api-reference/regions)) */
         url: string;
         /** How Dfns will authenticate into your validator/ledger. You should have setup authentication already (see details [here](https://docs.dev.sync.global/validator_operator/validator_helm.html#helm-validator-auth)), you can reuse the same Application details. See examples in this endpoint payload examples above. */
         oauth2: {
@@ -277,7 +303,7 @@ export type UpdateCantonValidatorBody = {
             audience: string;
             /** The client id from your auth provider for this application. */
             clientId: string;
-            /** The client secret from your auth provider for this application. */
+            /** The client secret from your auth provider for this application, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
             clientSecret: string;
         };
     } | undefined;
@@ -298,6 +324,7 @@ export type UpdateCantonValidatorResponse = {
     name?: string | undefined;
     /** `Shared` if using the Dfns-hosted shared validator, `Custom` if connecting your own validator. */
     kind: "Shared" | "Custom";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the validator was linked. */
     dateCreated: string;
     /** Party hint used to derive the Canton party id for wallets created under this validator. */
     partyHint: string;

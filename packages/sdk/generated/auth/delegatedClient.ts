@@ -12,13 +12,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -55,13 +55,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -98,13 +98,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -141,13 +141,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -179,18 +179,18 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
-  async archiveCredentialInit(request: T.ArchiveCredentialRequest): Promise<UserActionChallengeResponse> {
-    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+  async addUserGroupMembersInit(request: T.AddUserGroupMembersRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
-        userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
-        userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
+        userActionHttpMethod: 'POST',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
       },
       this.apiOptions
     )
@@ -198,11 +198,11 @@ export class DelegatedAuthClient {
     return challenge
   }
 
-  async archiveCredentialComplete(
-    request: T.ArchiveCredentialRequest,
+  async addUserGroupMembersComplete(
+    request: T.AddUserGroupMembersRequest,
     signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.ArchiveCredentialResponse> {
-    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+  ): Promise<T.AddUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
       path: request ?? {},
       query: {},
     })
@@ -213,137 +213,8 @@ export class DelegatedAuthClient {
     )
 
     const response = await simpleFetch(path, {
-      method: 'DELETE',
-      body: {},
-      headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archivePersonalAccessTokenInit(request: T.ArchivePersonalAccessTokenRequest): Promise<UserActionChallengeResponse> {
-    const path = buildPathAndQuery('/auth/pats/:tokenId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const challenge = await BaseAuthApi.createUserActionChallenge(
-      {
-        userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
-        userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
-      },
-      this.apiOptions
-    )
-
-    return challenge
-  }
-
-  async archivePersonalAccessTokenComplete(
-    request: T.ArchivePersonalAccessTokenRequest,
-    signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.ArchivePersonalAccessTokenResponse> {
-    const path = buildPathAndQuery('/auth/pats/:tokenId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const { userAction } = await BaseAuthApi.signUserActionChallenge(
-      signedChallenge,
-      this.apiOptions
-    )
-
-    const response = await simpleFetch(path, {
-      method: 'DELETE',
-      body: {},
-      headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archiveServiceAccountInit(request: T.ArchiveServiceAccountRequest): Promise<UserActionChallengeResponse> {
-    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
-      path: request ?? {},
-      query: request.query ?? {},
-    })
-
-    const challenge = await BaseAuthApi.createUserActionChallenge(
-      {
-        userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
-        userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
-      },
-      this.apiOptions
-    )
-
-    return challenge
-  }
-
-  async archiveServiceAccountComplete(
-    request: T.ArchiveServiceAccountRequest,
-    signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.ArchiveServiceAccountResponse> {
-    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
-      path: request ?? {},
-      query: request.query ?? {},
-    })
-
-    const { userAction } = await BaseAuthApi.signUserActionChallenge(
-      signedChallenge,
-      this.apiOptions
-    )
-
-    const response = await simpleFetch(path, {
-      method: 'DELETE',
-      body: {},
-      headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async archiveUserInit(request: T.ArchiveUserRequest): Promise<UserActionChallengeResponse> {
-    const path = buildPathAndQuery('/auth/users/:userId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const challenge = await BaseAuthApi.createUserActionChallenge(
-      {
-        userActionHttpMethod: 'DELETE',
-        userActionHttpPath: path,
-        userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
-      },
-      this.apiOptions
-    )
-
-    return challenge
-  }
-
-  async archiveUserComplete(
-    request: T.ArchiveUserRequest,
-    signedChallenge: SignUserActionChallengeRequest
-  ): Promise<T.ArchiveUserResponse> {
-    const path = buildPathAndQuery('/auth/users/:userId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const { userAction } = await BaseAuthApi.signUserActionChallenge(
-      signedChallenge,
-      this.apiOptions
-    )
-
-    const response = await simpleFetch(path, {
-      method: 'DELETE',
-      body: {},
+      method: 'POST',
+      body: request.body,
       headers: { 'x-dfns-useraction': userAction },
       apiOptions: this.apiOptions,
     })
@@ -356,13 +227,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -434,13 +305,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -492,13 +363,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -535,13 +406,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -593,13 +464,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -661,18 +532,32 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async createSecretsImportSession(): Promise<T.CreateSecretsImportSessionResponse> {
+    const path = buildPathAndQuery('/auth/secrets/import-sessions', {
+      path: {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async createServiceAccountInit(request: T.CreateServiceAccountRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/auth/service-accounts', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -685,6 +570,49 @@ export class DelegatedAuthClient {
     signedChallenge: SignUserActionChallengeRequest
   ): Promise<T.CreateServiceAccountResponse> {
     const path = buildPathAndQuery('/auth/service-accounts', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async createServiceAccountCredentialInit(request: T.CreateServiceAccountCredentialRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'POST',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async createServiceAccountCredentialComplete(
+    request: T.CreateServiceAccountCredentialRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.CreateServiceAccountCredentialResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials', {
       path: request ?? {},
       query: {},
     })
@@ -724,13 +652,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -797,18 +725,61 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async createUserGroupInit(request: T.CreateUserGroupRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/user-groups', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'POST',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async createUserGroupComplete(
+    request: T.CreateUserGroupRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.CreateUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async deactivateCredentialInit(request: T.DeactivateCredentialRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/auth/credentials/deactivate', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -845,13 +816,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -888,13 +859,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -931,13 +902,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
-        userActionPayload: JSON.stringify({}),
-        userActionServerKind: 'Api',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
       },
       this.apiOptions
     )
@@ -961,7 +932,7 @@ export class DelegatedAuthClient {
 
     const response = await simpleFetch(path, {
       method: 'PUT',
-      body: {},
+      body: request.body,
       headers: { 'x-dfns-useraction': userAction },
       apiOptions: this.apiOptions,
     })
@@ -974,13 +945,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -1012,6 +983,264 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async deleteCredentialInit(request: T.DeleteCredentialRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deleteCredentialComplete(
+    request: T.DeleteCredentialRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeleteCredentialResponse> {
+    const path = buildPathAndQuery('/auth/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deletePersonalAccessTokenInit(request: T.DeletePersonalAccessTokenRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/pats/:tokenId', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deletePersonalAccessTokenComplete(
+    request: T.DeletePersonalAccessTokenRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeletePersonalAccessTokenResponse> {
+    const path = buildPathAndQuery('/auth/pats/:tokenId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deleteServiceAccountInit(request: T.DeleteServiceAccountRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
+      path: request ?? {},
+      query: request.query ?? {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deleteServiceAccountComplete(
+    request: T.DeleteServiceAccountRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeleteServiceAccountResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/:serviceAccountId', {
+      path: request ?? {},
+      query: request.query ?? {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deleteServiceAccountCredentialInit(request: T.DeleteServiceAccountCredentialRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deleteServiceAccountCredentialComplete(
+    request: T.DeleteServiceAccountCredentialRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeleteServiceAccountCredentialResponse> {
+    const path = buildPathAndQuery('/auth/service-accounts/credentials/:credentialUuid', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deleteUserInit(request: T.DeleteUserRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/users/:userId', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deleteUserComplete(
+    request: T.DeleteUserRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeleteUserResponse> {
+    const path = buildPathAndQuery('/auth/users/:userId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async deleteUserGroupInit(request: T.DeleteUserGroupRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify({}),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async deleteUserGroupComplete(
+    request: T.DeleteUserGroupRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.DeleteUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: {},
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async exchangeAccessToken(request: T.ExchangeAccessTokenRequest): Promise<T.ExchangeAccessTokenResponse> {
     const path = buildPathAndQuery('/auth/tokens', {
       path: request ?? {},
@@ -1021,20 +1250,6 @@ export class DelegatedAuthClient {
     const response = await simpleFetch(path, {
       method: 'POST',
       body: request.body,
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async getApplication(request: T.GetApplicationRequest): Promise<T.GetApplicationResponse> {
-    const path = buildPathAndQuery('/auth/apps/:appId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
@@ -1097,18 +1312,32 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async getUserGroup(request: T.GetUserGroupRequest): Promise<T.GetUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async inviteTenantUserInit(request: T.InviteTenantUserRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/auth/users/invite', {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'POST',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -1134,20 +1363,6 @@ export class DelegatedAuthClient {
       method: 'POST',
       body: request.body,
       headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async listApplications(): Promise<T.ListApplicationsResponse> {
-    const path = buildPathAndQuery('/auth/apps', {
-      path: {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
@@ -1215,6 +1430,34 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async listUserGroupMembers(request: T.ListUserGroupMembersRequest): Promise<T.ListUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
+      path: request ?? {},
+      query: request.query ?? {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async listUserGroups(request?: T.ListUserGroupsRequest): Promise<T.ListUserGroupsResponse> {
+    const path = buildPathAndQuery('/auth/user-groups', {
+      path: request ?? {},
+      query: request?.query ?? {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'GET',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async listUsers(request?: T.ListUsersRequest): Promise<T.ListUsersResponse> {
     const path = buildPathAndQuery('/auth/users', {
       path: request ?? {},
@@ -1253,6 +1496,51 @@ export class DelegatedAuthClient {
     const response = await simpleFetch(path, {
       method: 'PUT',
       body: request?.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLogin(request: T.OidcLoginRequest): Promise<T.OidcLoginResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLoginCredentials(request: T.OidcLoginCredentialsRequest): Promise<T.OidcLoginCredentialsResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc/credentials', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async oidcLoginInit(request: T.OidcLoginInitRequest): Promise<T.OidcLoginInitResponse> {
+    const path = buildPathAndQuery('/auth/login/oidc/init', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
       apiOptions: this.apiOptions,
     })
 
@@ -1308,6 +1596,64 @@ export class DelegatedAuthClient {
     const response = await simpleFetch(path, {
       method: 'POST',
       body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async releasePasswordProtectedKey(request: T.ReleasePasswordProtectedKeyRequest): Promise<T.ReleasePasswordProtectedKeyResponse> {
+    const path = buildPathAndQuery('/auth/credentials/ppk/release', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async removeUserGroupMembersInit(request: T.RemoveUserGroupMembersRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'DELETE',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async removeUserGroupMembersComplete(
+    request: T.RemoveUserGroupMembersRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.RemoveUserGroupMembersResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId/members', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'DELETE',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
       apiOptions: this.apiOptions,
     })
 
@@ -1409,13 +1755,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -1452,13 +1798,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -1495,13 +1841,13 @@ export class DelegatedAuthClient {
       path: request ?? {},
       query: {},
     })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
 
     const challenge = await BaseAuthApi.createUserActionChallenge(
       {
         userActionHttpMethod: 'PUT',
-        userActionHttpPath: path,
+        userActionHttpPath,
         userActionPayload: JSON.stringify(request.body),
-        userActionServerKind: 'Api',
       },
       this.apiOptions
     )
@@ -1514,6 +1860,49 @@ export class DelegatedAuthClient {
     signedChallenge: SignUserActionChallengeRequest
   ): Promise<T.UpdateUserResponse> {
     const path = buildPathAndQuery('/auth/users/:userId', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const { userAction } = await BaseAuthApi.signUserActionChallenge(
+      signedChallenge,
+      this.apiOptions
+    )
+
+    const response = await simpleFetch(path, {
+      method: 'PUT',
+      body: request.body,
+      headers: { 'x-dfns-useraction': userAction },
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async updateUserGroupInit(request: T.UpdateUserGroupRequest): Promise<UserActionChallengeResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
+      path: request ?? {},
+      query: {},
+    })
+    const userActionHttpPath = new URL(path, 'https://dfns.invalid').pathname
+
+    const challenge = await BaseAuthApi.createUserActionChallenge(
+      {
+        userActionHttpMethod: 'PUT',
+        userActionHttpPath,
+        userActionPayload: JSON.stringify(request.body),
+      },
+      this.apiOptions
+    )
+
+    return challenge
+  }
+
+  async updateUserGroupComplete(
+    request: T.UpdateUserGroupRequest,
+    signedChallenge: SignUserActionChallengeRequest
+  ): Promise<T.UpdateUserGroupResponse> {
+    const path = buildPathAndQuery('/auth/user-groups/:userGroupId', {
       path: request ?? {},
       query: {},
     })
