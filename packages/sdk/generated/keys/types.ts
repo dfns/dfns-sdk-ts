@@ -11,7 +11,7 @@ export type CreateKeyBody = {
     deriveFrom?: {
         /** The master key to derive from. */
         keyId: string;
-        /** Use this to specify the derivation path of the signing key. One will be auto generated if left blank. */
+        /** Use this to specify the derivation path of the signing key, e.g. `m/44'/60'/0'/0/0`. Hardened levels are written with `'` (not `h`). At most 15 levels. One will be auto generated if left blank. */
         path?: string | undefined;
     } | undefined;
     /** The key store to save the key to. */
@@ -29,7 +29,7 @@ export type CreateKeyResponse = {
     scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
     /** The elliptic curve for the key. */
     curve: "ed25519" | "secp256k1" | "stark";
-    /** Hex-encoded public key. */
+    /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
     publicKey: string;
     /** Whether this key can be used as a master key for HD derivation. */
     masterKey?: boolean | undefined;
@@ -91,7 +91,7 @@ export type DeleteKeyResponse = {
     scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
     /** The elliptic curve for the key. */
     curve: "ed25519" | "secp256k1" | "stark";
-    /** Hex-encoded public key. */
+    /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
     publicKey: string;
     /** Whether this key can be used as a master key for HD derivation. */
     masterKey?: boolean | undefined;
@@ -762,7 +762,7 @@ export type GetKeyResponse = {
     scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
     /** The elliptic curve for the key. */
     curve: "ed25519" | "secp256k1" | "stark";
-    /** Hex-encoded public key. */
+    /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
     publicKey: string;
     /** Whether this key can be used as a master key for HD derivation. */
     masterKey?: boolean | undefined;
@@ -1158,7 +1158,7 @@ export type ImportKeyResponse = {
     scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
     /** The elliptic curve for the key. */
     curve: "ed25519" | "secp256k1" | "stark";
-    /** Hex-encoded public key. */
+    /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
     publicKey: string;
     /** Whether this key can be used as a master key for HD derivation. */
     masterKey?: boolean | undefined;
@@ -1207,7 +1207,7 @@ export type ListKeysResponse = {
         scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
         /** The elliptic curve for the key. */
         curve: "ed25519" | "secp256k1" | "stark";
-        /** Hex-encoded public key. */
+        /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
         publicKey: string;
         /** Whether this key can be used as a master key for HD derivation. */
         masterKey?: boolean | undefined;
@@ -1588,7 +1588,7 @@ export type UpdateKeyResponse = {
     scheme: "DH" | "ECDSA" | "EdDSA" | "Schnorr";
     /** The elliptic curve for the key. */
     curve: "ed25519" | "secp256k1" | "stark";
-    /** Hex-encoded public key. */
+    /** Hex-encoded public key. Empty for a master key on an HSM that does not expose master public keys. */
     publicKey: string;
     /** Whether this key can be used as a master key for HD derivation. */
     masterKey?: boolean | undefined;

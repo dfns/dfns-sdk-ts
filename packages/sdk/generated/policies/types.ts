@@ -44,7 +44,7 @@ export type CreateApprovalDecisionResponse = {
                 expiresAt?: string | undefined;
                 /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -89,7 +89,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -132,7 +132,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -174,7 +174,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -214,7 +214,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -260,7 +260,7 @@ export type CreateApprovalDecisionResponse = {
                 memo?: (string | "") | undefined;
                 /** If true it will create a transfer offer. */
                 offer?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -300,7 +300,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                 tokenAddress: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -342,7 +342,7 @@ export type CreateApprovalDecisionResponse = {
                 tokenId: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -382,7 +382,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -424,7 +424,7 @@ export type CreateApprovalDecisionResponse = {
                 tokenId: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -466,7 +466,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -519,7 +519,7 @@ export type CreateApprovalDecisionResponse = {
                     /** The maximum fee accepted, in minimum denomination. */
                     amount: string;
                 })[] | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -573,7 +573,7 @@ export type CreateApprovalDecisionResponse = {
                     /** The maximum fee accepted, in minimum denomination. */
                     amount: string;
                 })[] | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -617,7 +617,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -661,7 +661,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -701,7 +701,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -741,7 +741,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -787,7 +787,7 @@ export type CreateApprovalDecisionResponse = {
                 createDestinationAccount?: boolean | undefined;
                 /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -832,7 +832,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -872,7 +872,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -912,7 +912,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -952,7 +952,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -994,7 +994,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -4613,7 +4613,7 @@ export type CreatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
         };
     };
     action: {
@@ -6142,7 +6142,7 @@ export type GetApprovalResponse = {
                 expiresAt?: string | undefined;
                 /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6187,7 +6187,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6230,7 +6230,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6272,7 +6272,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6312,7 +6312,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6358,7 +6358,7 @@ export type GetApprovalResponse = {
                 memo?: (string | "") | undefined;
                 /** If true it will create a transfer offer. */
                 offer?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6398,7 +6398,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                 tokenAddress: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6440,7 +6440,7 @@ export type GetApprovalResponse = {
                 tokenId: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6480,7 +6480,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6522,7 +6522,7 @@ export type GetApprovalResponse = {
                 tokenId: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6564,7 +6564,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6617,7 +6617,7 @@ export type GetApprovalResponse = {
                     /** The maximum fee accepted, in minimum denomination. */
                     amount: string;
                 })[] | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6671,7 +6671,7 @@ export type GetApprovalResponse = {
                     /** The maximum fee accepted, in minimum denomination. */
                     amount: string;
                 })[] | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6715,7 +6715,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6759,7 +6759,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6799,7 +6799,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6839,7 +6839,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6885,7 +6885,7 @@ export type GetApprovalResponse = {
                 createDestinationAccount?: boolean | undefined;
                 /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6930,7 +6930,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6970,7 +6970,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -7010,7 +7010,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -7050,7 +7050,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -7092,7 +7092,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -11586,7 +11586,7 @@ export type ListApprovalsResponse = {
                     expiresAt?: string | undefined;
                     /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                     useDurableNonce?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11631,7 +11631,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11674,7 +11674,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11716,7 +11716,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11756,7 +11756,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11802,7 +11802,7 @@ export type ListApprovalsResponse = {
                     memo?: (string | "") | undefined;
                     /** If true it will create a transfer offer. */
                     offer?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11842,7 +11842,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                     tokenAddress: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11884,7 +11884,7 @@ export type ListApprovalsResponse = {
                     tokenId: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11924,7 +11924,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11966,7 +11966,7 @@ export type ListApprovalsResponse = {
                     tokenId: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12008,7 +12008,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12061,7 +12061,7 @@ export type ListApprovalsResponse = {
                         /** The maximum fee accepted, in minimum denomination. */
                         amount: string;
                     })[] | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12115,7 +12115,7 @@ export type ListApprovalsResponse = {
                         /** The maximum fee accepted, in minimum denomination. */
                         amount: string;
                     })[] | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12159,7 +12159,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12203,7 +12203,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12243,7 +12243,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12283,7 +12283,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The token to transfer. */
                     tokenId: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12329,7 +12329,7 @@ export type ListApprovalsResponse = {
                     createDestinationAccount?: boolean | undefined;
                     /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                     useDurableNonce?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12374,7 +12374,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12414,7 +12414,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12454,7 +12454,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12494,7 +12494,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The token to transfer. */
                     tokenId: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -12536,7 +12536,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -17651,7 +17651,7 @@ export type UpdatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
         };
     };
     action: {

@@ -90,7 +90,7 @@ export type CreateCustodianTransferResponse = {
         /** A unique ID from your system, used as an idempotency key. */
         externalId?: string | undefined;
     };
-    status: "Pending" | "InProgress" | "Completed" | "Failed" | "Rejected";
+    status: "Pending" | "Completed" | "Failed" | "Rejected";
     reason?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
