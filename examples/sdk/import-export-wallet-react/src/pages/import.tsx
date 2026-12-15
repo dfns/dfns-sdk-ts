@@ -45,12 +45,12 @@ export default function ImportWallet(): JSX.Element {
     setWallet(wallet)
   }, [])
 
-  const handleExportWallet = useCallback((walletId: string) => {
+  const handleExportWallet = useCallback((walletId: string, keyId: string) => {
     const ctx = newWalletExportContext()
 
     dfnsApi()
-      .wallets.exportWallet({
-        walletId,
+      .keys.exportKey({
+        keyId,
         body: ctx.getConf(),
       })
       .then((response) => {
@@ -78,7 +78,7 @@ export default function ImportWallet(): JSX.Element {
             <code>{JSON.stringify(wallet, null, 2)}</code>
           </pre>
           <div className="flex justify-end">
-            <button className="btn" onClick={() => handleExportWallet(wallet.id)}>
+            <button className="btn" onClick={() => handleExportWallet(wallet.id, wallet.signingKey.id)}>
               Export Wallet
             </button>
           </div>

@@ -7,9 +7,10 @@ export const POST = async (request: NextRequest) => {
   const client = delegatedClient(authToken)
 
   // Use the original request body payload to complete the action.
-  const signature = await client.wallets.generateSignatureComplete(
+  const wallet = await client.wallets.getWallet({ walletId })
+  const signature = await client.keys.generateSignatureComplete(
     {
-      walletId,
+      keyId: wallet.signingKey.id,
       body: requestBody,
     },
     signedChallenge
