@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { SignedTransaction, Transaction } from '@tronweb3/tronwallet-abstract-adapter'
 import { utils } from 'tronweb'
 
@@ -55,11 +56,12 @@ export class DfnsWallet {
   }
 
   public async signTransaction(transaction: Transaction): Promise<SignedTransaction> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Transaction',
         transaction: bufferToHex(utils.transaction.txJsonToPb(transaction).serializeBinary()),
+        network: this.metadata.network,
       },
     })
 
@@ -75,11 +77,12 @@ export class DfnsWallet {
   }
 
   public async signMessage(message: string): Promise<string> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Message',
         message: bufferToHex(utils.ethersUtils.toUtf8Bytes(message)),
+        network: this.metadata.network,
       },
     })
 

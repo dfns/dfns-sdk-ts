@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { Transaction, TransactionInput, TransactionOutpoint, TransactionOutput } from '@dfns/kaspa-wasm'
 
 export type DfnsWalletOptions = {
@@ -106,11 +107,12 @@ export class DfnsWallet {
   }
 
   public async sign(transaction: Transaction): Promise<Transaction> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Psbt',
         psbt: `0x${this.encodeTransaction(transaction)}`,
+        network: this.metadata.network,
       },
     })
 
@@ -123,11 +125,12 @@ export class DfnsWallet {
   }
 
   public async signHash(hash: string): Promise<string> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Hash',
         hash,
+        network: this.metadata.network,
       },
     })
 

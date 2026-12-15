@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GenerateSignatureResponse, GetWalletResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { Transaction, encode, hashes } from 'xrpl'
 
 export type DfnsWalletOptions = {
@@ -56,9 +57,13 @@ export class DfnsWallet {
   }
 
   public async signTransaction(transaction: Transaction): Promise<{ tx_blob: string; hash: string }> {
-    const signatureResponse = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Transaction', transaction: `0x${encode(transaction).toLowerCase()}` },
+    const signatureResponse = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Transaction',
+        transaction: `0x${encode(transaction).toLowerCase()}`,
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(signatureResponse)

@@ -1,7 +1,7 @@
-import { ExportWalletRequest } from '@dfns/sdk/types/wallets'
+import { ExportKeyRequest } from '@dfns/sdk/types/keys'
 
-type KeyProtocol = ExportWalletRequest['body']['supportedSchemes'][number]['protocol']
-type KeyCurve = ExportWalletRequest['body']['supportedSchemes'][number]['curve']
+type KeyProtocol = ExportKeyRequest['body']['supportedSchemes'][number]['protocol']
+type KeyCurve = ExportKeyRequest['body']['supportedSchemes'][number]['curve']
 
 export type WalletExportConfig = {
   encryptionKey: string
