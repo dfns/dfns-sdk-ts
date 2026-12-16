@@ -8,8 +8,9 @@ This simple example demonstrates how to import / export a wallet into Dfns, from
 
 Wallet import & export are opt-in features at Dfns. So first, you need to request to Dfns this feature. Then, the API User / Asset-Account that you'll use needs a couple permissions:
 - `Signers:ListSigners`
-- `Wallets:Import`
-- `Wallets:Export`
+- `Keys:Import`
+- `Wallets:Create`
+- `Keys:Export`
 
 ### Fill a new `.env`
 

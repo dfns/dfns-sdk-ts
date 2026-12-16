@@ -24,10 +24,11 @@ const main = async () => {
   // 2. This creates an "export context". Under the hood, it creates an encryption key to start wallet export, so that the wallet private key shares are transmitted back to you securely.
   const ctx = newWalletExportContext()
 
-  // 3. This is the API call exporting all key shares (encrypted) of the wallet
+  // 3. This is the API call exporting all key shares (encrypted) of the wallet's signing key
   try {
-    const exportedSigningKey = await dfnsApi.wallets.exportWallet({
-      walletId: WALLET_ID_TO_EXPORT,
+    const wallet = await dfnsApi.wallets.getWallet({ walletId: WALLET_ID_TO_EXPORT })
+    const exportedSigningKey = await dfnsApi.keys.exportKey({
+      keyId: wallet.signingKey.id,
       body: ctx.getConf(),
     })
 

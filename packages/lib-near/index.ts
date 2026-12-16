@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GenerateSignatureResponse, GetWalletResponse } from '@dfns/sdk/generated/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/generated/wallets'
 import { KeyType, PublicKey } from '@near-js/crypto'
 import { SignedMessage, Signer } from '@near-js/signers'
 import { Transaction, SignedTransaction, DelegateAction, SignedDelegate, encodeTransaction } from '@near-js/transactions'
@@ -73,11 +74,12 @@ export class DfnsWallet implements Signer {
     throw new Error('Method not implemented.')
   }
   async signTransaction(transaction: Transaction): Promise<[Uint8Array, SignedTransaction]> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Transaction',
         transaction: '0x' + Buffer.from(transaction.encode()).toString('hex'),
+        network: this.metadata.network,
       },
     })
 

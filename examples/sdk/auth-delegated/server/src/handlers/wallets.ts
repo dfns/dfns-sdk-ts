@@ -1,4 +1,4 @@
-import { GenerateSignatureBody } from '@dfns/sdk/generated/wallets'
+import { GenerateSignatureBody } from '@dfns/sdk/generated/keys'
 import { Request, Response } from 'express'
 
 import { delegatedClient } from '../clients'
@@ -15,11 +15,14 @@ export const generateSignatureInit = async (req: Request, res: Response) => {
   const { authToken, walletId, message } = req.body
   const client = delegatedClient(process.env.DFNS_ORG_ID!, authToken)
 
-  const body: GenerateSignatureBody = {
+  // A wallet signs with its signing key, on the wallet's network.
+  const wallet = await client.wallets.getWallet({ walletId })
+  const body = {
     kind: 'Message',
     message: Buffer.from(message, 'utf-8').toString('hex'),
-  }
-  const challenge = await client.wallets.generateSignatureInit({ walletId, body })
+    network: wallet.network,
+  } as GenerateSignatureBody
+  const challenge = await client.keys.generateSignatureInit({ keyId: wallet.signingKey.id, body })
 
   console.debug(challenge)
 
@@ -37,9 +40,10 @@ export const generateSignatureComplete = async (req: Request, res: Response) => 
   const client = delegatedClient(process.env.DFNS_ORG_ID!, authToken)
 
   // Use the original request body payload to complete the action.
-  const signature = await client.wallets.generateSignatureComplete(
+  const wallet = await client.wallets.getWallet({ walletId })
+  const signature = await client.keys.generateSignatureComplete(
     {
-      walletId,
+      keyId: wallet.signingKey.id,
       body: requestBody,
     },
     signedChallenge

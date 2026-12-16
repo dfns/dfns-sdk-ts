@@ -1,0 +1,17 @@
+{
+  "name": "export-key",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@dfns/sdk": "^0.8.28",
+    "@dfns/sdk-keysigner": "^0.8.28",
+    "@dfns/sdk-keyexport-utils-nodejs": "^0.8.28",
+    "dotenv": "16.1.4"
+  },
+  "devDependencies": {
+    "ts-node": "10.9.1"
+  },
+  "scripts": {
+    "exec": "ts-node index.ts"
+  }
+}

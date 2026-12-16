@@ -35,14 +35,16 @@ export default function Wallets() {
     event.preventDefault()
     setLoading(true)
     try {
-      const walletId = wallets.items[0].id
+      // A wallet signs with its signing key, on the wallet's network.
+      const wallet = wallets.items[0]
       const formData = new FormData(event.currentTarget)
 
-      const result = await dfnsApi(authToken).wallets.generateSignature({
-        walletId,
+      const result = await dfnsApi(authToken).keys.generateSignature({
+        keyId: wallet.signingKey.id,
         body: {
           kind: "Message",
           message: Buffer.from(formData.get('message') as string, 'utf-8').toString('hex'),
+          network: wallet.network,
         }
       })
 

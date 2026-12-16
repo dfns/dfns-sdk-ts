@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { AccountAuthenticatorNoAccountAuthenticator, AnyRawTransaction, Deserializer, MultiAgentTransaction, RawTransaction, SignedTransaction, SimpleTransaction, TransactionAuthenticatorFeePayer, TransactionAuthenticatorMultiAgent } from '@aptos-labs/ts-sdk'
 
 export const hexToBuffer = (hex: string): Buffer => {
@@ -67,12 +68,13 @@ export class DfnsWallet {
   public async signTransaction(transaction: RawTransaction | SignedTransaction | AnyRawTransaction): Promise<SignedTransaction> {
     transaction = this.prepareTransaction(transaction)
 
-    const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
-        body: {
-            kind: 'Transaction',
-            transaction: transaction.bcsToHex().toString(),
-        },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Transaction',
+        transaction: transaction.bcsToHex().toString(),
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(res)

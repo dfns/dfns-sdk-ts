@@ -1,6 +1,7 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
 import { HexString } from '@polkadot/util/types'
-import { GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import {
   PolkadotSigner,
   SignerPayloadRaw,
@@ -76,6 +77,7 @@ export class DfnsWallet implements PolkadotSigner {
     public address: string,
     public network: string,
     options: DfnsWalletOptions,
+    private readonly wallet: GetWalletResponse,
   ) {
     this.dfnsClient = options.dfnsClient
     this.walletId = options.walletId
@@ -96,7 +98,7 @@ export class DfnsWallet implements PolkadotSigner {
       })
     }
 
-    return new DfnsWallet(res.address!, res.network, options)
+    return new DfnsWallet(res.address!, res.network, options, res)
   }
 
   public async signRaw(raw: SignerPayloadRaw): Promise<SignerResult> {
@@ -107,13 +109,14 @@ export class DfnsWallet implements PolkadotSigner {
   public async signPayload(signerPayload: SignerPayloadJSON): Promise<SignerResult> {
     this.validateAddress(signerPayload.address)    
 
-    const response = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
-      body: { 
+    const response = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
+      body: {
         kind: 'SignerPayload',
         // remove null values from the payload to avoid issues with the DFNS API
-        payload: sanitizePayload(signerPayload)
-      }
+        payload: sanitizePayload(signerPayload),
+        network: this.wallet.network,
+      },
     })
 
     assertSignResponseSuccessful(response)
@@ -125,9 +128,13 @@ export class DfnsWallet implements PolkadotSigner {
   private async signMessage(data: string, address: string) {
     this.validateAddress(address)
 
-    const response = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
-      body: { kind: 'Message', message: data }
+    const response = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
+      body: {
+        kind: 'Message',
+        message: data,
+        network: this.wallet.network,
+      },
     })
 
     assertSignResponseSuccessful(response)

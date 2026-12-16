@@ -1,7 +1,8 @@
 /* eslint @typescript-eslint/no-unused-vars: 0 */
 
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { hash } from '@stablelib/blake2b'
 import { PublicKey, SignatureScheme, SignatureWithBytes, Signer } from '@iota/iota-sdk/cryptography'
 import { Ed25519PublicKey } from '@iota/iota-sdk/keypairs/ed25519'
@@ -57,11 +58,12 @@ export class DfnsWallet extends Signer {
   }
 
   async signTransaction(bytes: Uint8Array): Promise<SignatureWithBytes> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Transaction',
         transaction: `0x${Buffer.from(bytes).toString('hex')}`,
+        network: this.metadata.network,
       },
     })
 
