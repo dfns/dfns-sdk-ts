@@ -20,6 +20,8 @@ export type ActivatePersonalAccessTokenResponse = {
     accessToken?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -99,6 +101,8 @@ export type ActivateServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -974,6 +978,8 @@ export type CreatePersonalAccessTokenResponse = {
     accessToken: string;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -1219,6 +1225,8 @@ export type CreateServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -1280,7 +1288,7 @@ export type CreateServiceAccountCredentialResponse = {
 export type CreateServiceAccountCredentialRequest = { body: CreateServiceAccountCredentialBody }
 
 export type CreateSocialRegistrationChallengeBody = {
-    /** Organization id. */
+    /** ID of the organization the end user belongs to. Always send it: a request without it is rejected with `400`. */
     orgId?: string | undefined;
     /** Social login provider used to issue the JWT. */
     socialLoginProviderKind: "Oidc";
@@ -1632,6 +1640,8 @@ export type DeactivatePersonalAccessTokenResponse = {
     accessToken?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -1716,6 +1726,8 @@ export type DeactivateServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -1851,6 +1863,8 @@ export type DeletePersonalAccessTokenResponse = {
     accessToken?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -1941,6 +1955,8 @@ export type DeleteServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -2070,9 +2086,11 @@ export type GetAuditLogParams = {
 export type GetAuditLogResponse = {
     /** Log id. */
     id: string | string;
-    /** Action performed. */
+    /** Action performed: the signed action, base64-encoded. When `payloadRedacted` is true it holds only `server`, `method`, `path` and `summary`, with `payload` set to `<redacted>`. A legacy event with no recorded route holds the `payload` placeholder alone. */
     action: string;
-    /** User Action Signature used as token for permorming this action. */
+    /** True for every event whose route Dfns has not reviewed as safe to expose in full, whether or not that request carried a secret: `action` is returned with its `payload` replaced by `<redacted>`, `actionToken` is empty and the signature `assertion` is null. */
+    payloadRedacted: boolean;
+    /** User Action Signature used as token for permorming this action. Empty when `payloadRedacted` is true. */
     actionToken: string;
     /** User who performed the action. */
     userId: string | null;
@@ -2096,7 +2114,7 @@ export type GetAuditLogResponse = {
         kind: ("Fido2" | "Key" | "PasswordProtectedKey" | "RecoveryKey" | "SessionKey") | null;
         /** Public Key which can be used to verify signature. */
         publicKey: string;
-        /** Cryptographic signature evidence. Null when the action was recorded without a WebAuthn assertion (e.g. system-initiated actions or staff-flow org-owner creations). */
+        /** Cryptographic signature evidence. Null when the action was recorded without a WebAuthn assertion (e.g. system-initiated actions or staff-flow org-owner creations), or when `payloadRedacted` is true. */
         assertion: {
             /** Used to verify the signature for Fido2 credentials. Null for Key credentials, which sign clientData directly. */
             authenticatorData: string | null;
@@ -2120,6 +2138,8 @@ export type GetPersonalAccessTokenResponse = {
     accessToken?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -2199,6 +2219,8 @@ export type GetServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -2360,6 +2382,8 @@ export type ListPersonalAccessTokensResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
@@ -2435,6 +2459,8 @@ export type ListServiceAccountsResponse = {
             accessToken?: string | undefined;
             /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+            dateExpires?: string | undefined;
             /** ID of the credential associated with the access token. */
             credId: string;
             /** Whether the access token is active. */
@@ -3482,7 +3508,7 @@ export type SendRecoveryCodeResponse = {
 export type SendRecoveryCodeRequest = { body: SendRecoveryCodeBody }
 
 export type SocialLoginBody = {
-    /** Organization id. */
+    /** ID of the organization the end user belongs to. Always send it: a request without it is rejected with `400`. */
     orgId?: string | undefined;
     /** Social login provider used to issue the JWT. */
     socialLoginProviderKind: "Oidc";
@@ -3564,6 +3590,8 @@ export type UpdatePersonalAccessTokenResponse = {
     accessToken?: string | undefined;
     /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+    dateExpires?: string | undefined;
     /** ID of the credential associated with the access token. */
     credId: string;
     /** Whether the access token is active. */
@@ -3650,6 +3678,8 @@ export type UpdateServiceAccountResponse = {
         accessToken?: string | undefined;
         /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the access token expires. Absent when the token has no expiration date. */
+        dateExpires?: string | undefined;
         /** ID of the credential associated with the access token. */
         credId: string;
         /** Whether the access token is active. */
