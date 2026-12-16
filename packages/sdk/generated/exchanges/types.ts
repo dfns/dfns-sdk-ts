@@ -702,7 +702,7 @@ export type CreateDepositRequest = CreateDepositParams & { body: CreateDepositBo
 
 export type CreateExchangeBody = {
     name?: string | undefined;
-    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime";
+    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime" | "Okx" | "OkxEea" | "OkxUs";
     readConfiguration: {
         /** API key of the exchange, encrypted. It must not be sent in cleartext, but be sealed first (cf secrets ingestion). */
         publicApiKey: string;
@@ -726,7 +726,7 @@ export type CreateExchangeBody = {
 export type CreateExchangeResponse = {
     id: string;
     name?: string | undefined;
-    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime";
+    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime" | "Okx" | "OkxEea" | "OkxUs";
     dateCreated: string;
 };
 
@@ -1451,7 +1451,7 @@ export type GetExchangeParams = {
 export type GetExchangeResponse = {
     id: string;
     name?: string | undefined;
-    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime";
+    kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime" | "Okx" | "OkxEea" | "OkxUs";
     dateCreated: string;
 };
 
@@ -1584,7 +1584,7 @@ export type ListExchangesResponse = {
     items: {
         id: string;
         name?: string | undefined;
-        kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime";
+        kind: "Binance" | "Kraken" | "CoinbaseApp" | "CoinbasePrime" | "Okx" | "OkxEea" | "OkxUs";
         dateCreated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */

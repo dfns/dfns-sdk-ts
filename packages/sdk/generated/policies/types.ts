@@ -1308,7 +1308,9 @@ export type CreateApprovalDecisionResponse = {
                 hash: string;
                 /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                 taprootMerkleRoot?: string | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1316,7 +1318,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Message";
                 /** An arbitrary hex encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1324,7 +1328,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Transaction";
                 /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                 transaction: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1332,7 +1338,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Eip191";
                 /** Hex-encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1362,7 +1370,9 @@ export type CreateApprovalDecisionResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1374,7 +1384,9 @@ export type CreateApprovalDecisionResponse = {
                 nonce: number;
                 /** Chain ID. */
                 chainId: number;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1404,7 +1416,9 @@ export type CreateApprovalDecisionResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1414,7 +1428,9 @@ export type CreateApprovalDecisionResponse = {
                 psbt: string;
                 /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
                 sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1424,7 +1440,9 @@ export type CreateApprovalDecisionResponse = {
                 message: string;
                 /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                 format?: ("Simple" | "Full") | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1432,7 +1450,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "SignDocDirect";
                 /** The hex encoded `SignDoc` Protobuf. */
                 signDoc: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1481,7 +1501,9 @@ export type CreateApprovalDecisionResponse = {
                 ```
                  */
                 payload: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1492,7 +1514,9 @@ export type CreateApprovalDecisionResponse = {
                 /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                 externalAad?: string | undefined;
                 context: "Signature1";
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1544,7 +1568,9 @@ export type CreateApprovalDecisionResponse = {
                     };
                 };
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1552,7 +1578,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "StellarFeeBumpTransaction";
                 innerTransaction: string;
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1843,6 +1871,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1890,6 +1919,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1929,6 +1959,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1971,6 +2002,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2010,6 +2042,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2051,6 +2084,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2090,6 +2124,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2129,6 +2164,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2169,6 +2205,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2214,6 +2251,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2257,6 +2295,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2302,6 +2341,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2350,6 +2390,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2396,6 +2437,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2436,6 +2478,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2477,6 +2520,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2518,6 +2562,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2557,6 +2602,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2597,6 +2643,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2640,6 +2687,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2679,6 +2727,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2718,6 +2767,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2757,6 +2807,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2797,6 +2848,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2836,6 +2888,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2875,6 +2928,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2914,6 +2968,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -4613,7 +4668,7 @@ export type CreatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("CreateWallet" | "TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy" | "ActivateStation70Backup")[];
         };
     };
     action: {
@@ -7406,7 +7461,9 @@ export type GetApprovalResponse = {
                 hash: string;
                 /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                 taprootMerkleRoot?: string | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7414,7 +7471,9 @@ export type GetApprovalResponse = {
                 kind: "Message";
                 /** An arbitrary hex encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7422,7 +7481,9 @@ export type GetApprovalResponse = {
                 kind: "Transaction";
                 /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                 transaction: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7430,7 +7491,9 @@ export type GetApprovalResponse = {
                 kind: "Eip191";
                 /** Hex-encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7460,7 +7523,9 @@ export type GetApprovalResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7472,7 +7537,9 @@ export type GetApprovalResponse = {
                 nonce: number;
                 /** Chain ID. */
                 chainId: number;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7502,7 +7569,9 @@ export type GetApprovalResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7512,7 +7581,9 @@ export type GetApprovalResponse = {
                 psbt: string;
                 /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
                 sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7522,7 +7593,9 @@ export type GetApprovalResponse = {
                 message: string;
                 /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                 format?: ("Simple" | "Full") | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7530,7 +7603,9 @@ export type GetApprovalResponse = {
                 kind: "SignDocDirect";
                 /** The hex encoded `SignDoc` Protobuf. */
                 signDoc: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7579,7 +7654,9 @@ export type GetApprovalResponse = {
                 ```
                  */
                 payload: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7590,7 +7667,9 @@ export type GetApprovalResponse = {
                 /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                 externalAad?: string | undefined;
                 context: "Signature1";
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7642,7 +7721,9 @@ export type GetApprovalResponse = {
                     };
                 };
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7650,7 +7731,9 @@ export type GetApprovalResponse = {
                 kind: "StellarFeeBumpTransaction";
                 innerTransaction: string;
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7941,6 +8024,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7988,6 +8072,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8027,6 +8112,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8069,6 +8155,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8108,6 +8195,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8149,6 +8237,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8188,6 +8277,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8227,6 +8317,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8267,6 +8358,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8312,6 +8404,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8355,6 +8448,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8400,6 +8494,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8448,6 +8543,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8494,6 +8590,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8534,6 +8631,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8575,6 +8673,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8616,6 +8715,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8655,6 +8755,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8695,6 +8796,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8738,6 +8840,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8777,6 +8880,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8816,6 +8920,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8855,6 +8960,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8895,6 +9001,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8934,6 +9041,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8973,6 +9081,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -9012,6 +9121,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -12850,7 +12960,9 @@ export type ListApprovalsResponse = {
                     hash: string;
                     /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                     taprootMerkleRoot?: string | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12858,7 +12970,9 @@ export type ListApprovalsResponse = {
                     kind: "Message";
                     /** An arbitrary hex encoded message. */
                     message: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12866,7 +12980,9 @@ export type ListApprovalsResponse = {
                     kind: "Transaction";
                     /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                     transaction: string | {};
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12874,7 +12990,9 @@ export type ListApprovalsResponse = {
                     kind: "Eip191";
                     /** Hex-encoded message. */
                     message: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12904,7 +13022,9 @@ export type ListApprovalsResponse = {
                     message: {
                         [x: string]: unknown;
                     };
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12916,7 +13036,9 @@ export type ListApprovalsResponse = {
                     nonce: number;
                     /** Chain ID. */
                     chainId: number;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12946,7 +13068,9 @@ export type ListApprovalsResponse = {
                     message: {
                         [x: string]: unknown;
                     };
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12956,7 +13080,9 @@ export type ListApprovalsResponse = {
                     psbt: string;
                     /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
                     sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12966,7 +13092,9 @@ export type ListApprovalsResponse = {
                     message: string;
                     /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                     format?: ("Simple" | "Full") | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12974,7 +13102,9 @@ export type ListApprovalsResponse = {
                     kind: "SignDocDirect";
                     /** The hex encoded `SignDoc` Protobuf. */
                     signDoc: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -13023,7 +13153,9 @@ export type ListApprovalsResponse = {
                     ```
                      */
                     payload: string | {};
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -13034,7 +13166,9 @@ export type ListApprovalsResponse = {
                     /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                     externalAad?: string | undefined;
                     context: "Signature1";
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -13086,7 +13220,9 @@ export type ListApprovalsResponse = {
                         };
                     };
                     transactionReference: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -13094,7 +13230,9 @@ export type ListApprovalsResponse = {
                     kind: "StellarFeeBumpTransaction";
                     innerTransaction: string;
                     transactionReference: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -13385,6 +13523,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13432,6 +13571,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13471,6 +13611,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13513,6 +13654,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13552,6 +13694,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13593,6 +13736,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13632,6 +13776,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13671,6 +13816,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13711,6 +13857,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13756,6 +13903,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13799,6 +13947,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13844,6 +13993,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13892,6 +14042,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13938,6 +14089,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13978,6 +14130,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14019,6 +14172,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14060,6 +14214,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14099,6 +14254,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14139,6 +14295,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14182,6 +14339,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14221,6 +14379,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14260,6 +14419,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14299,6 +14459,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14339,6 +14500,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14378,6 +14540,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14417,6 +14580,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -14456,6 +14620,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -17651,7 +17816,7 @@ export type UpdatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("CreateWallet" | "TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy" | "ActivateStation70Backup")[];
         };
     };
     action: {

@@ -184,7 +184,9 @@ export type GenerateSignatureBody = {
     hash: string;
     /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
     taprootMerkleRoot?: string | undefined;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -192,7 +194,9 @@ export type GenerateSignatureBody = {
     kind: "Message";
     /** An arbitrary hex encoded message. */
     message: string;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -200,7 +204,9 @@ export type GenerateSignatureBody = {
     kind: "Transaction";
     /** The unsigned hex-encoded transaction or JSON object for compatible networks */
     transaction: string | {};
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -208,7 +214,9 @@ export type GenerateSignatureBody = {
     kind: "Eip191";
     /** Hex-encoded message. */
     message: string;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -238,7 +246,9 @@ export type GenerateSignatureBody = {
     message: {
         [x: string]: unknown;
     };
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -250,7 +260,9 @@ export type GenerateSignatureBody = {
     nonce: number;
     /** Chain ID. */
     chainId: number;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -280,7 +292,9 @@ export type GenerateSignatureBody = {
     message: {
         [x: string]: unknown;
     };
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -290,7 +304,9 @@ export type GenerateSignatureBody = {
     psbt: string;
     /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
     sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -300,7 +316,9 @@ export type GenerateSignatureBody = {
     message: string;
     /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
     format?: ("Simple" | "Full") | undefined;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -308,7 +326,9 @@ export type GenerateSignatureBody = {
     kind: "SignDocDirect";
     /** The hex encoded `SignDoc` Protobuf. */
     signDoc: string;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -357,7 +377,9 @@ export type GenerateSignatureBody = {
     ```
      */
     payload: string | {};
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -368,7 +390,9 @@ export type GenerateSignatureBody = {
     /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
     externalAad?: string | undefined;
     context: "Signature1";
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -420,7 +444,9 @@ export type GenerateSignatureBody = {
         };
     };
     transactionReference: string;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -428,7 +454,9 @@ export type GenerateSignatureBody = {
     kind: "StellarFeeBumpTransaction";
     innerTransaction: string;
     transactionReference: string;
+    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
     network?: string | undefined;
+    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
     externalId?: string | undefined;
@@ -457,7 +485,9 @@ export type GenerateSignatureResponse = {
         hash: string;
         /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
         taprootMerkleRoot?: string | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -465,7 +495,9 @@ export type GenerateSignatureResponse = {
         kind: "Message";
         /** An arbitrary hex encoded message. */
         message: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -473,7 +505,9 @@ export type GenerateSignatureResponse = {
         kind: "Transaction";
         /** The unsigned hex-encoded transaction or JSON object for compatible networks */
         transaction: string | {};
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -481,7 +515,9 @@ export type GenerateSignatureResponse = {
         kind: "Eip191";
         /** Hex-encoded message. */
         message: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -511,7 +547,9 @@ export type GenerateSignatureResponse = {
         message: {
             [x: string]: unknown;
         };
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -523,7 +561,9 @@ export type GenerateSignatureResponse = {
         nonce: number;
         /** Chain ID. */
         chainId: number;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -553,7 +593,9 @@ export type GenerateSignatureResponse = {
         message: {
             [x: string]: unknown;
         };
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -563,7 +605,9 @@ export type GenerateSignatureResponse = {
         psbt: string;
         /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
         sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -573,7 +617,9 @@ export type GenerateSignatureResponse = {
         message: string;
         /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
         format?: ("Simple" | "Full") | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -581,7 +627,9 @@ export type GenerateSignatureResponse = {
         kind: "SignDocDirect";
         /** The hex encoded `SignDoc` Protobuf. */
         signDoc: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -630,7 +678,9 @@ export type GenerateSignatureResponse = {
         ```
          */
         payload: string | {};
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -641,7 +691,9 @@ export type GenerateSignatureResponse = {
         /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
         externalAad?: string | undefined;
         context: "Signature1";
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -693,7 +745,9 @@ export type GenerateSignatureResponse = {
             };
         };
         transactionReference: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -701,7 +755,9 @@ export type GenerateSignatureResponse = {
         kind: "StellarFeeBumpTransaction";
         innerTransaction: string;
         transactionReference: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -838,7 +894,9 @@ export type GetSignatureResponse = {
         hash: string;
         /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
         taprootMerkleRoot?: string | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -846,7 +904,9 @@ export type GetSignatureResponse = {
         kind: "Message";
         /** An arbitrary hex encoded message. */
         message: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -854,7 +914,9 @@ export type GetSignatureResponse = {
         kind: "Transaction";
         /** The unsigned hex-encoded transaction or JSON object for compatible networks */
         transaction: string | {};
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -862,7 +924,9 @@ export type GetSignatureResponse = {
         kind: "Eip191";
         /** Hex-encoded message. */
         message: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -892,7 +956,9 @@ export type GetSignatureResponse = {
         message: {
             [x: string]: unknown;
         };
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -904,7 +970,9 @@ export type GetSignatureResponse = {
         nonce: number;
         /** Chain ID. */
         chainId: number;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -934,7 +1002,9 @@ export type GetSignatureResponse = {
         message: {
             [x: string]: unknown;
         };
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -944,7 +1014,9 @@ export type GetSignatureResponse = {
         psbt: string;
         /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
         sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -954,7 +1026,9 @@ export type GetSignatureResponse = {
         message: string;
         /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
         format?: ("Simple" | "Full") | undefined;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -962,7 +1036,9 @@ export type GetSignatureResponse = {
         kind: "SignDocDirect";
         /** The hex encoded `SignDoc` Protobuf. */
         signDoc: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -1011,7 +1087,9 @@ export type GetSignatureResponse = {
         ```
          */
         payload: string | {};
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -1022,7 +1100,9 @@ export type GetSignatureResponse = {
         /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
         externalAad?: string | undefined;
         context: "Signature1";
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -1074,7 +1154,9 @@ export type GetSignatureResponse = {
             };
         };
         transactionReference: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -1082,7 +1164,9 @@ export type GetSignatureResponse = {
         kind: "StellarFeeBumpTransaction";
         innerTransaction: string;
         transactionReference: string;
+        /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
         network?: string | undefined;
+        /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
         blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
         /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
         externalId?: string | undefined;
@@ -1273,7 +1357,9 @@ export type ListSignaturesResponse = {
             hash: string;
             /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
             taprootMerkleRoot?: string | undefined;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1281,7 +1367,9 @@ export type ListSignaturesResponse = {
             kind: "Message";
             /** An arbitrary hex encoded message. */
             message: string;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1289,7 +1377,9 @@ export type ListSignaturesResponse = {
             kind: "Transaction";
             /** The unsigned hex-encoded transaction or JSON object for compatible networks */
             transaction: string | {};
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1297,7 +1387,9 @@ export type ListSignaturesResponse = {
             kind: "Eip191";
             /** Hex-encoded message. */
             message: string;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1327,7 +1419,9 @@ export type ListSignaturesResponse = {
             message: {
                 [x: string]: unknown;
             };
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1339,7 +1433,9 @@ export type ListSignaturesResponse = {
             nonce: number;
             /** Chain ID. */
             chainId: number;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1369,7 +1465,9 @@ export type ListSignaturesResponse = {
             message: {
                 [x: string]: unknown;
             };
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1379,7 +1477,9 @@ export type ListSignaturesResponse = {
             psbt: string;
             /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
             sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1389,7 +1489,9 @@ export type ListSignaturesResponse = {
             message: string;
             /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
             format?: ("Simple" | "Full") | undefined;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1397,7 +1499,9 @@ export type ListSignaturesResponse = {
             kind: "SignDocDirect";
             /** The hex encoded `SignDoc` Protobuf. */
             signDoc: string;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1446,7 +1550,9 @@ export type ListSignaturesResponse = {
             ```
              */
             payload: string | {};
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1457,7 +1563,9 @@ export type ListSignaturesResponse = {
             /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
             externalAad?: string | undefined;
             context: "Signature1";
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1509,7 +1617,9 @@ export type ListSignaturesResponse = {
                 };
             };
             transactionReference: string;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
@@ -1517,7 +1627,9 @@ export type ListSignaturesResponse = {
             kind: "StellarFeeBumpTransaction";
             innerTransaction: string;
             transactionReference: string;
+            /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
             network?: string | undefined;
+            /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
             blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
             /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
             externalId?: string | undefined;
