@@ -5,7 +5,6 @@ import { GetWalletResponse } from '@dfns/sdk/generated/wallets'
 import { KeyType, PublicKey } from '@near-js/crypto'
 import { SignedMessage, Signer } from '@near-js/signers'
 import { Transaction, SignedTransaction, DelegateAction, SignedDelegate, encodeTransaction } from '@near-js/transactions'
-import { baseEncode } from '@near-js/utils'
 import { sha256 } from '@noble/hashes/sha2'
 
 export const hexToBuffer = (hex: string): Buffer => {
@@ -89,12 +88,10 @@ export class DfnsWallet implements Signer {
     }
 
     const signedTransaction = SignedTransaction.decode(hexToBuffer(res.signedData))
-    const txHash = baseEncode(sha256(encodeTransaction(signedTransaction.transaction)))
+    // The signer contract wants the raw sha256. Callers base58-encode that when they print a tx id.
+    const txHash = sha256(encodeTransaction(signedTransaction.transaction))
 
-    return [
-      hexToBuffer(txHash),
-      signedTransaction,
-    ]
+    return [txHash, signedTransaction]
   }
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   signDelegateAction(_delegateAction: DelegateAction): Promise<[Uint8Array, SignedDelegate]> {
