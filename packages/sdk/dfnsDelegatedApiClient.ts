@@ -13,6 +13,7 @@ import { DelegatedSignersClient } from './generated/signers'
 import { DelegatedStakingClient } from './generated/staking'
 import { DelegatedSwapsClient } from './generated/swaps'
 import { DelegatedVaultsClient } from './generated/vaults'
+import { DelegatedVerifiedAssetsClient } from './generated/verifiedAssets'
 import { DelegatedWalletsClient } from './generated/wallets'
 import { DelegatedWebhooksClient } from './generated/webhooks'
 import { DfnsBaseApiOptions } from './types/generic'
@@ -80,6 +81,10 @@ export class DfnsDelegatedApiClient {
 
   public get vaults() {
     return new DelegatedVaultsClient(this.apiOptions)
+  }
+
+  public get verifiedAssets() {
+    return new DelegatedVerifiedAssetsClient(this.apiOptions)
   }
 
   public get wallets() {

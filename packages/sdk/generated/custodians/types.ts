@@ -47,7 +47,6 @@ export type CreateCustodianResponse = {
 export type CreateCustodianRequest = { body: CreateCustodianBody }
 
 export type CreateCustodianTransferBody = {
-    network: string;
     kind: "Native";
     /** The destination address. */
     to: string;
@@ -55,6 +54,18 @@ export type CreateCustodianTransferBody = {
     amount: string;
     /** The memo or destination tag (supported networks only). */
     memo?: (string | "") | undefined;
+    network: string;
+    /** A unique ID from your system, used as an idempotency key. */
+    externalId?: string | undefined;
+} | {
+    kind: "Erc20";
+    /** The ERC-20 contract address. */
+    contract: string;
+    /** The destination address. */
+    to: string;
+    /** The amount of tokens to transfer in minimum denomination. */
+    amount: string;
+    network: string;
     /** A unique ID from your system, used as an idempotency key. */
     externalId?: string | undefined;
 };
@@ -79,7 +90,6 @@ export type CreateCustodianTransferResponse = {
         tokenId?: string | undefined;
     };
     requestBody: {
-        network: string;
         kind: "Native";
         /** The destination address. */
         to: string;
@@ -87,12 +97,26 @@ export type CreateCustodianTransferResponse = {
         amount: string;
         /** The memo or destination tag (supported networks only). */
         memo?: (string | "") | undefined;
+        network: string;
+        /** A unique ID from your system, used as an idempotency key. */
+        externalId?: string | undefined;
+    } | {
+        kind: "Erc20";
+        /** The ERC-20 contract address. */
+        contract: string;
+        /** The destination address. */
+        to: string;
+        /** The amount of tokens to transfer in minimum denomination. */
+        amount: string;
+        network: string;
         /** A unique ID from your system, used as an idempotency key. */
         externalId?: string | undefined;
     };
-    status: "Pending" | "InProgress" | "Completed" | "Failed" | "Rejected";
+    status: "Pending" | "Completed" | "Failed" | "Rejected";
     reason?: string | undefined;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
     dateRequested: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer reached a final status. */
     dateFinalized?: string | undefined;
 };
 

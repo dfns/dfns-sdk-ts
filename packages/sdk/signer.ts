@@ -1,6 +1,6 @@
 export type CredentialFactor = 'first' | 'second' | 'either'
 
-export type CredentialKind = 'Key' | 'PasswordProtectedKey' | 'Fido2' | 'Password' | 'Totp' | 'RecoveryKey'
+export type CredentialKind = 'Key' | 'PasswordProtectedKey' | 'Fido2' | 'RecoveryKey'
 
 export type CredentialTransport = 'usb' | 'nfc' | 'ble' | 'internal'
 
@@ -56,16 +56,6 @@ export type Fido2Assertion = {
   }
 }
 
-export type PasswordAssertion = {
-  kind: 'Password'
-  password: string
-}
-
-export type TotpAssertion = {
-  kind: 'Totp'
-  otpCode: string
-}
-
 export type RecoveryKeyAssertion = {
   kind: 'RecoveryKey'
   credentialAssertion: {
@@ -76,11 +66,11 @@ export type RecoveryKeyAssertion = {
   }
 }
 
-export type FirstFactorAssertion = KeyAssertion | Fido2Assertion | PasswordAssertion
+export type FirstFactorAssertion = KeyAssertion | Fido2Assertion
 
-export type SecondFactorAssertion = KeyAssertion | Fido2Assertion | TotpAssertion
+export type SecondFactorAssertion = KeyAssertion | Fido2Assertion
 
-export type CredentialAssertion = KeyAssertion | Fido2Assertion | PasswordAssertion | TotpAssertion
+export type CredentialAssertion = KeyAssertion | Fido2Assertion
 
 export interface CredentialSigner<T extends CredentialAssertion = FirstFactorAssertion> {
   readonly useClientChallenge?: boolean

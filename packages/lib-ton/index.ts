@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { Cell } from '@ton/ton'
 
 export type DfnsWalletOptions = {
@@ -61,11 +62,12 @@ export class DfnsWallet {
   }
 
   public async sign(message: Cell): Promise<Buffer> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Message',
         message: `0x${message.toBoc().toString('hex')}`,
+        network: this.metadata.network,
       },
     })
 

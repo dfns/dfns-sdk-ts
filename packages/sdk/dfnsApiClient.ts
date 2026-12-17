@@ -14,6 +14,7 @@ import { SignersClient } from './generated/signers'
 import { StakingClient } from './generated/staking'
 import { SwapsClient } from './generated/swaps'
 import { VaultsClient } from './generated/vaults'
+import { VerifiedAssetsClient } from './generated/verifiedAssets'
 import { WalletsClient } from './generated/wallets'
 import { WebhooksClient } from './generated/webhooks'
 import { DfnsBaseApiOptions } from './types/generic'
@@ -84,6 +85,10 @@ export class DfnsApiClient {
 
   public get vaults() {
     return new VaultsClient(this.apiOptions)
+  }
+
+  public get verifiedAssets() {
+    return new VerifiedAssetsClient(this.apiOptions)
   }
 
   public get wallets() {

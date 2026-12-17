@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { Network, Psbt, SignerAsync } from 'bitcoinjs-lib'
 import { tweakKey } from 'bitcoinjs-lib/src/payments/bip341'
 
@@ -83,9 +84,14 @@ export class DfnsWallet implements SignerAsync {
   }
 
   private async _sign(hash: Buffer, taprootMerkleRoot?: Buffer): Promise<Buffer> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Hash', hash: `0x${hash.toString('hex')}`, taprootMerkleRoot: taprootMerkleRoot && `0x${taprootMerkleRoot.toString('hex')}` },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash: `0x${hash.toString('hex')}`,
+        taprootMerkleRoot: taprootMerkleRoot && `0x${taprootMerkleRoot.toString('hex')}`,
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(res)
@@ -100,9 +106,13 @@ export class DfnsWallet implements SignerAsync {
   }
 
   public async SignPsbt(psbt: Psbt): Promise<Psbt> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Psbt', psbt: `0x${psbt.toHex()}` },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Psbt',
+        psbt: `0x${psbt.toHex()}`,
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(res)

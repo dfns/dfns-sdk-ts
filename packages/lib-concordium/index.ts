@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { ActivateWalletResponse, GenerateSignatureResponse, GetWalletResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { ActivateWalletResponse, GetWalletResponse } from '@dfns/sdk/types/wallets'
 import {
   AccountAddress,
   Transaction,
@@ -29,6 +30,7 @@ export class DfnsWallet {
   private status: string
   private address?: string
   private publicKey: string
+  private wallet: GetWalletResponse
 
   private constructor(
     dfnsOptions: DfnsWalletOptions,
@@ -39,6 +41,7 @@ export class DfnsWallet {
     this.status = walletResponse.status
     this.address = walletResponse.address
     this.publicKey = walletResponse.signingKey.publicKey
+    this.wallet = walletResponse
   }
 
   public static async init(options: DfnsWalletOptions): Promise<DfnsWallet> {
@@ -85,12 +88,13 @@ export class DfnsWallet {
       throw new DfnsError(-1, 'transaction is not signable', { transaction })
     }
 
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
       body: {
         kind: 'Transaction',
         // take care of bigints
         transaction: JSON.parse(Transaction.toJSONString(transaction)),
+        network: this.wallet.network,
       },
     })
 
@@ -115,5 +119,6 @@ export class DfnsWallet {
     this.status = res.status
     this.address = res.address
     this.publicKey = res.signingKey.publicKey
+    this.wallet = res
   }
 }

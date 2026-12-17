@@ -4,7 +4,8 @@
 // doesn't have). Sharing one lib would mean loose typing now and BCS mismatches later, so we pin
 // each lib to a single SDK and let the two chains evolve on their own.
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { AccountAuthenticatorNoAccountAuthenticator, AnyRawTransaction, Deserializer, MultiAgentTransaction, RawTransaction, SignedTransaction, SimpleTransaction, TransactionAuthenticatorFeePayer, TransactionAuthenticatorMultiAgent } from '@moveindustries/ts-sdk'
 
 const movementNetwork = [
@@ -77,12 +78,13 @@ export class DfnsWallet {
   public async signTransaction(transaction: RawTransaction | SignedTransaction | AnyRawTransaction): Promise<SignedTransaction> {
     transaction = this.prepareTransaction(transaction)
 
-    const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
-        body: {
-            kind: 'Transaction',
-            transaction: transaction.bcsToHex().toString(),
-        },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Transaction',
+        transaction: transaction.bcsToHex().toString(),
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(res)

@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import {
   AbstractSigner,
   Provider,
@@ -127,10 +128,14 @@ export class DfnsWallet extends AbstractSigner {
   }
 
   private async signHash(hash: string): Promise<string> {
-    const { walletId, dfnsClient } = this.options
-    const res = await dfnsClient.wallets.generateSignature({
-      walletId,
-      body: { kind: 'Hash', hash },
+    const metadata = await this.getCachedMetadata()
+    const res = await this.options.dfnsClient.keys.generateSignature({
+      keyId: metadata.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash,
+        network: metadata.network,
+      },
     })
 
     assertSigned(res)
@@ -162,9 +167,13 @@ export class DfnsWallet extends AbstractSigner {
 
     const metadata = await this.getCachedMetadata()
     if (metadata.boundToEvmNetwork) {
-      const res = await this.options.dfnsClient.wallets.generateSignature({
-        walletId: metadata.id,
-        body: { kind: 'Transaction', transaction: btx.unsignedSerialized },
+      const res = await this.options.dfnsClient.keys.generateSignature({
+        keyId: metadata.signingKey.id,
+        body: {
+          kind: 'Transaction',
+          transaction: btx.unsignedSerialized,
+          network: metadata.network,
+        },
       })
 
       assertSigned(res)
@@ -184,9 +193,13 @@ export class DfnsWallet extends AbstractSigner {
       if (typeof message === 'string') {
         message = toUtf8Bytes(message)
       }
-      const res = await this.options.dfnsClient.wallets.generateSignature({
-        walletId: metadata.id,
-        body: { kind: 'Message', message: hexlify(message) },
+      const res = await this.options.dfnsClient.keys.generateSignature({
+        keyId: metadata.signingKey.id,
+        body: {
+          kind: 'Message',
+          message: hexlify(message),
+          network: metadata.network,
+        },
       })
 
       assertSigned(res)
@@ -214,8 +227,8 @@ export class DfnsWallet extends AbstractSigner {
 
     const metadata = await this.getCachedMetadata()
     if (metadata.boundToEvmNetwork) {
-      const res = await this.options.dfnsClient.wallets.generateSignature({
-        walletId: metadata.id,
+      const res = await this.options.dfnsClient.keys.generateSignature({
+        keyId: metadata.signingKey.id,
         body: {
           kind: 'Eip712',
           types,
@@ -227,6 +240,7 @@ export class DfnsWallet extends AbstractSigner {
             salt: populated.domain.salt ? hexlify(populated.domain.salt) : undefined,
           },
           message: populated.value,
+          network: metadata.network,
         },
       })
 

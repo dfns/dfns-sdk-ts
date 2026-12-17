@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { hash } from '@stablelib/blake2b'
 import { Signer } from '@taquito/taquito'
 import { Prefix, b58cencode, buf2hex, hex2buf, mergebuf, prefix } from '@taquito/utils'
@@ -102,9 +103,13 @@ export class DfnsWallet implements Signer {
   }
 
   private async generateSignatureForTransaction(transaction: string): Promise<GenerateSignatureResponse> {
-    return await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Transaction', transaction: addHexPrefix(transaction) },
+    return await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Transaction',
+        transaction: addHexPrefix(transaction),
+        network: this.metadata.network,
+      },
     })
   }
 
@@ -120,9 +125,13 @@ export class DfnsWallet implements Signer {
 
     const bytesHash = hash(data, 32)
 
-    return await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Hash', hash: addHexPrefix(buf2hex(bytesHash)) },
+    return await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash: addHexPrefix(buf2hex(bytesHash)),
+        network: this.metadata.network,
+      },
     })
   }
 }

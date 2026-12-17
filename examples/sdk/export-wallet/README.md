@@ -21,8 +21,9 @@ For explanations, check the annotated code inside [index.ts](./index.ts)
 
 ### Permissions
 
-Wallet export is an opt-in feature at Dfns. So first, you need to request to Dfns this feature. Then, the API User / Asset-Account that you'll use needs the permission:
-- `Wallets:Export`
+Key export is an opt-in feature at Dfns. So first, you need to request to Dfns this feature. Then, the API User / Asset-Account that you'll use needs the permissions:
+- `Wallets:Read`
+- `Keys:Export`
 
 ### Fill a new `.env`
 

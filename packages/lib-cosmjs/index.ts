@@ -2,7 +2,8 @@ import { ripemd160, sha256 } from '@cosmjs/crypto'
 import { toBech32 } from '@cosmjs/encoding'
 import { AccountData, DirectSignResponse, makeSignBytes, OfflineDirectSigner } from '@cosmjs/proto-signing'
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { SignDoc } from 'cosmjs-types/cosmos/tx/v1beta1/tx'
 
 export type DfnsWalletOptions = {
@@ -69,11 +70,12 @@ export class DfnsWallet implements OfflineDirectSigner {
   }
 
   async signDirect(_signerAddress: string, signDoc: SignDoc): Promise<DirectSignResponse> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'SignDocDirect',
         signDoc: `0x${Buffer.from(makeSignBytes(signDoc)).toString('hex')}`,
+        network: this.metadata.network,
       },
     })
 

@@ -87,6 +87,7 @@ export type CreateStakeResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Babylon";
     data: {
@@ -158,6 +159,7 @@ export type CreateStakeResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Iota";
     data: {
@@ -231,6 +233,7 @@ export type CreateStakeResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Ethereum";
     data: {
@@ -300,6 +303,7 @@ export type CreateStakeResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Xdc";
     data: {
@@ -403,6 +407,7 @@ export type CreateStakeResponse = ({
         });
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake action was created. */
         dateCreated: string;
     }[];
 };
@@ -496,6 +501,7 @@ export type CreateStakeActionResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Babylon";
     data: {
@@ -567,6 +573,7 @@ export type CreateStakeActionResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Iota";
     data: {
@@ -640,6 +647,7 @@ export type CreateStakeActionResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Ethereum";
     data: {
@@ -709,6 +717,7 @@ export type CreateStakeActionResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Xdc";
     data: {
@@ -812,6 +821,7 @@ export type CreateStakeActionResponse = ({
         });
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake action was created. */
         dateCreated: string;
     }[];
 };
@@ -901,6 +911,7 @@ export type GetStakesResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Babylon";
     data: {
@@ -972,6 +983,7 @@ export type GetStakesResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Iota";
     data: {
@@ -1045,6 +1057,7 @@ export type GetStakesResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Ethereum";
     data: {
@@ -1114,6 +1127,7 @@ export type GetStakesResponse = ({
     }) & {
         externalId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
     dateCreated: string;
     protocol: "Xdc";
     data: {
@@ -1217,6 +1231,7 @@ export type GetStakesResponse = ({
         });
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake action was created. */
         dateCreated: string;
     }[];
 };
@@ -1329,6 +1344,7 @@ export type ListStakeActionsResponse = {
         });
         /** The failure reason, if any. Only present when status is Failed. */
         failureReason?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake action was created. */
         dateCreated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -1407,6 +1423,7 @@ export type ListStakesResponse = {
         }) & {
             externalId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
         dateCreated: string;
         protocol: "Babylon";
         data: {
@@ -1478,6 +1495,7 @@ export type ListStakesResponse = {
         }) & {
             externalId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
         dateCreated: string;
         protocol: "Iota";
         data: {
@@ -1551,6 +1569,7 @@ export type ListStakesResponse = {
         }) & {
             externalId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
         dateCreated: string;
         protocol: "Ethereum";
         data: {
@@ -1620,6 +1639,7 @@ export type ListStakesResponse = {
         }) & {
             externalId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the stake was created. */
         dateCreated: string;
         protocol: "Xdc";
         data: {

@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import {
   type AvailableVeChainProviders,
   RPC_METHODS,
@@ -32,7 +33,13 @@ export class DfnsWallet extends VeChainAbstractSigner {
   private readonly dfnsClient
   public readonly walletId
 
-  private constructor(private ad: string, client: DfnsApiClient, walletId: string, provider?: AvailableVeChainProviders) {
+  private constructor(
+    private ad: string,
+    client: DfnsApiClient,
+    walletId: string,
+    private readonly wallet: GetWalletResponse,
+    provider?: AvailableVeChainProviders
+  ) {
     super(provider)
     this.dfnsClient = client
     this.address = ad
@@ -58,13 +65,17 @@ export class DfnsWallet extends VeChainAbstractSigner {
 
     const publicKey = new ec('secp256k1').keyFromPublic(res.signingKey.publicKey, 'hex')
     const ad = Address.ofPublicKey(Buffer.from(publicKey.getPublic(false, 'array'))).toString()
-    return new DfnsWallet(ad, dfnsClient, walletId, provider)
+    return new DfnsWallet(ad, dfnsClient, walletId, res, provider)
   }
 
   private async sign(msgHash: Buffer): Promise<Buffer> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
-      body: { kind: 'Hash', hash: msgHash.toString('hex') },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash: msgHash.toString('hex'),
+        network: this.wallet.network,
+      },
     })
 
     assertSigned(res)
@@ -81,7 +92,7 @@ export class DfnsWallet extends VeChainAbstractSigner {
   }
 
   public connect(provider: AvailableVeChainProviders): this {
-    return new DfnsWallet(this.address, this.dfnsClient, this.walletId, provider) as this
+    return new DfnsWallet(this.address, this.dfnsClient, this.walletId, this.wallet, provider) as this
   }
 
   public async getAddress(): Promise<string> {

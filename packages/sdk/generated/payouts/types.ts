@@ -116,7 +116,9 @@ export type CreatePayoutResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
     dateFinalized?: string | undefined;
     provider: "Borderless";
     /** Borderless provider-specific payout data. */
@@ -127,7 +129,9 @@ export type CreatePayoutResponse = {
         paymentInstructionsId: string;
         /** The purpose of the withdrawal payment. */
         paymentPurpose: "salary payment" | "personal remittance" | "rent payment" | "property purchase" | "owned account abroad" | "advertising expenses" | "advisory fees" | "business insurance" | "construction" | "delivery fees" | "education" | "exports" | "donation" | "hotel" | "loan payment" | "maintenance expenses" | "medical expense" | "office expenses" | "royalty fees" | "service charge" | "shares investment" | "tax payment" | "transportation fees" | "travel" | "utility bills" | "other";
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was confirmed via Action Confirm. */
         dateConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was canceled via Action Cancel. */
         dateCanceled?: string | undefined;
         /** The Borderless execution status. */
         executionStatus: "Initializing" | "AwaitingPayoutInstructions" | "AwaitingPayoutConfirmation" | "SubmittingPayoutTransfer" | "PendingPolicyApproval" | "DepositProcessing" | "DisbursementPending" | "Completed" | "Rejected" | "Failed" | "Expired" | "Canceled";
@@ -143,7 +147,9 @@ export type CreatePayoutResponse = {
         transferId?: string | undefined;
         /** The blockchain transaction hash once the transfer is confirmed. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
         dateDepositConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Borderless verified fiat has settled. */
         datePayoutConfirmed?: string | undefined;
     };
 } | {
@@ -200,7 +206,9 @@ export type CreatePayoutResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
     dateFinalized?: string | undefined;
     provider: "CircleMint";
     /** Circle Mint provider-specific payout data. */
@@ -225,7 +233,9 @@ export type CreatePayoutResponse = {
         circlePayoutId?: string | undefined;
         /** Circle tracking reference for the fiat payout. */
         trackingRef?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
         dateDepositConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Circle confirmed the fiat payout. */
         datePayoutConfirmed?: string | undefined;
     };
 };
@@ -326,7 +336,9 @@ export type GetPayoutResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
     dateFinalized?: string | undefined;
     provider: "Borderless";
     /** Borderless provider-specific payout data. */
@@ -337,7 +349,9 @@ export type GetPayoutResponse = {
         paymentInstructionsId: string;
         /** The purpose of the withdrawal payment. */
         paymentPurpose: "salary payment" | "personal remittance" | "rent payment" | "property purchase" | "owned account abroad" | "advertising expenses" | "advisory fees" | "business insurance" | "construction" | "delivery fees" | "education" | "exports" | "donation" | "hotel" | "loan payment" | "maintenance expenses" | "medical expense" | "office expenses" | "royalty fees" | "service charge" | "shares investment" | "tax payment" | "transportation fees" | "travel" | "utility bills" | "other";
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was confirmed via Action Confirm. */
         dateConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was canceled via Action Cancel. */
         dateCanceled?: string | undefined;
         /** The Borderless execution status. */
         executionStatus: "Initializing" | "AwaitingPayoutInstructions" | "AwaitingPayoutConfirmation" | "SubmittingPayoutTransfer" | "PendingPolicyApproval" | "DepositProcessing" | "DisbursementPending" | "Completed" | "Rejected" | "Failed" | "Expired" | "Canceled";
@@ -353,7 +367,9 @@ export type GetPayoutResponse = {
         transferId?: string | undefined;
         /** The blockchain transaction hash once the transfer is confirmed. */
         transactionHash?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
         dateDepositConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Borderless verified fiat has settled. */
         datePayoutConfirmed?: string | undefined;
     };
 } | {
@@ -410,7 +426,9 @@ export type GetPayoutResponse = {
         /** Token id. */
         tokenId?: string | undefined;
     };
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
     dateFinalized?: string | undefined;
     provider: "CircleMint";
     /** Circle Mint provider-specific payout data. */
@@ -435,7 +453,9 @@ export type GetPayoutResponse = {
         circlePayoutId?: string | undefined;
         /** Circle tracking reference for the fiat payout. */
         trackingRef?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
         dateDepositConfirmed?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Circle confirmed the fiat payout. */
         datePayoutConfirmed?: string | undefined;
     };
 };
@@ -511,7 +531,9 @@ export type ListPayoutsResponse = {
             /** Token id. */
             tokenId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
         dateFinalized?: string | undefined;
         provider: "Borderless";
         /** Borderless provider-specific payout data. */
@@ -522,7 +544,9 @@ export type ListPayoutsResponse = {
             paymentInstructionsId: string;
             /** The purpose of the withdrawal payment. */
             paymentPurpose: "salary payment" | "personal remittance" | "rent payment" | "property purchase" | "owned account abroad" | "advertising expenses" | "advisory fees" | "business insurance" | "construction" | "delivery fees" | "education" | "exports" | "donation" | "hotel" | "loan payment" | "maintenance expenses" | "medical expense" | "office expenses" | "royalty fees" | "service charge" | "shares investment" | "tax payment" | "transportation fees" | "travel" | "utility bills" | "other";
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was confirmed via Action Confirm. */
             dateConfirmed?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the settlement was canceled via Action Cancel. */
             dateCanceled?: string | undefined;
             /** The Borderless execution status. */
             executionStatus: "Initializing" | "AwaitingPayoutInstructions" | "AwaitingPayoutConfirmation" | "SubmittingPayoutTransfer" | "PendingPolicyApproval" | "DepositProcessing" | "DisbursementPending" | "Completed" | "Rejected" | "Failed" | "Expired" | "Canceled";
@@ -538,7 +562,9 @@ export type ListPayoutsResponse = {
             transferId?: string | undefined;
             /** The blockchain transaction hash once the transfer is confirmed. */
             transactionHash?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
             dateDepositConfirmed?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Borderless verified fiat has settled. */
             datePayoutConfirmed?: string | undefined;
         };
     } | {
@@ -595,7 +621,9 @@ export type ListPayoutsResponse = {
             /** Token id. */
             tokenId?: string | undefined;
         };
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the payout was finalized. */
         dateFinalized?: string | undefined;
         provider: "CircleMint";
         /** Circle Mint provider-specific payout data. */
@@ -620,7 +648,9 @@ export type ListPayoutsResponse = {
             circlePayoutId?: string | undefined;
             /** Circle tracking reference for the fiat payout. */
             trackingRef?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when the on-chain deposit was confirmed. */
             dateDepositConfirmed?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). ISO 8601 timestamp when Circle confirmed the fiat payout. */
             datePayoutConfirmed?: string | undefined;
         };
     })[];

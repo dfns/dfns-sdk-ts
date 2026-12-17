@@ -1,8 +1,10 @@
 export type CreateWebhookBody = {
+    /** Webhook url */
     url: string;
     /** Webhook status */
     status?: ("Enabled" | "Disabled") | undefined;
     description?: string | undefined;
+    /** All events this webhook is subscribed to. */
     events: (("policy.triggered" | "policy.approval.pending" | "policy.approval.resolved" | "key.created" | "key.deleted" | "key.delegated" | "key.exported" | "wallet.blockchainevent.detected" | "wallet.blockchain_event.transfer.included" | "wallet.blockchain_event.misc.confirmed" | "wallet.balance.updated" | "wallet.created" | "wallet.activated" | "wallet.delegated" | "wallet.exported" | "wallet.signature.failed" | "wallet.signature.rejected" | "wallet.signature.requested" | "wallet.signature.signed" | "wallet.transaction.broadcasted" | "wallet.transaction.confirmed" | "wallet.transaction.failed" | "wallet.transaction.rejected" | "wallet.transaction.requested" | "wallet.transfer.broadcasted" | "wallet.transfer.confirmed" | "wallet.transfer.failed" | "wallet.transfer.rejected" | "wallet.transfer.requested" | "wallet.transfer.screened" | "wallet.offer.received" | "wallet.offer.accepted" | "wallet.offer.rejected" | "wallet.offer.withdrawn" | "wallet.offer.expired" | "wallet.tags.modified" | "vault.created" | "vault.updated" | "vault.tags.modified" | "vault.event.created" | "address_watch.blockchain_event.transfer.confirmed" | "address_watch.blockchain_event.misc.confirmed" | "payout.action.required" | "allocation.action.created" | "allocation.action.completed" | "allocation.action.failed" | "swap.requested" | "swap.rejected" | "swap.completed" | "swap.failed") | "*")[];
 };
 
@@ -158,8 +160,10 @@ export type PingWebhookResponse = {
 export type PingWebhookRequest = PingWebhookParams
 
 export type UpdateWebhookBody = {
+    /** Webhook url */
     url?: string | undefined;
     description?: (string | undefined) | undefined;
+    /** All events this webhook is subscribed to. */
     events?: (("policy.triggered" | "policy.approval.pending" | "policy.approval.resolved" | "key.created" | "key.deleted" | "key.delegated" | "key.exported" | "wallet.blockchainevent.detected" | "wallet.blockchain_event.transfer.included" | "wallet.blockchain_event.misc.confirmed" | "wallet.balance.updated" | "wallet.created" | "wallet.activated" | "wallet.delegated" | "wallet.exported" | "wallet.signature.failed" | "wallet.signature.rejected" | "wallet.signature.requested" | "wallet.signature.signed" | "wallet.transaction.broadcasted" | "wallet.transaction.confirmed" | "wallet.transaction.failed" | "wallet.transaction.rejected" | "wallet.transaction.requested" | "wallet.transfer.broadcasted" | "wallet.transfer.confirmed" | "wallet.transfer.failed" | "wallet.transfer.rejected" | "wallet.transfer.requested" | "wallet.transfer.screened" | "wallet.offer.received" | "wallet.offer.accepted" | "wallet.offer.rejected" | "wallet.offer.withdrawn" | "wallet.offer.expired" | "wallet.tags.modified" | "vault.created" | "vault.updated" | "vault.tags.modified" | "vault.event.created" | "address_watch.blockchain_event.transfer.confirmed" | "address_watch.blockchain_event.misc.confirmed" | "payout.action.required" | "allocation.action.created" | "allocation.action.completed" | "allocation.action.failed" | "swap.requested" | "swap.rejected" | "swap.completed" | "swap.failed") | "*")[] | undefined;
     /** Webhook status */
     status?: (("Enabled" | "Disabled") | undefined) | undefined;
