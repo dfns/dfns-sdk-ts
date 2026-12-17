@@ -18,12 +18,12 @@ export default function ExportWallet(): JSX.Element {
       })
   }, [])
 
-  const handleExportWallet = useCallback((walletId: string) => {
+  const handleExportWallet = useCallback((walletId: string, keyId: string) => {
     const ctx = newWalletExportContext()
 
     dfnsApi()
-      .wallets.exportWallet({
-        walletId,
+      .keys.exportKey({
+        keyId,
         body: ctx.getConf(),
       })
       .then((response) => {
@@ -52,7 +52,7 @@ export default function ExportWallet(): JSX.Element {
                 <td>{wallet.network}</td>
                 <td>{new Date(wallet.dateCreated).toLocaleString()}</td>
                 <td>
-                  <button className="btn" onClick={() => handleExportWallet(wallet.id)}>
+                  <button className="btn" onClick={() => handleExportWallet(wallet.id, wallet.signingKey.id)}>
                     Export
                   </button>
                 </td>

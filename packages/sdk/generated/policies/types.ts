@@ -44,7 +44,7 @@ export type CreateApprovalDecisionResponse = {
                 expiresAt?: string | undefined;
                 /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -89,7 +89,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -132,7 +132,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -174,7 +174,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -214,7 +214,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -260,7 +260,7 @@ export type CreateApprovalDecisionResponse = {
                 memo?: (string | "") | undefined;
                 /** If true it will create a transfer offer. */
                 offer?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -300,7 +300,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                 tokenAddress: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -342,7 +342,7 @@ export type CreateApprovalDecisionResponse = {
                 tokenId: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -382,7 +382,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -424,7 +424,7 @@ export type CreateApprovalDecisionResponse = {
                 tokenId: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -466,7 +466,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -507,7 +507,19 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -549,7 +561,19 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -593,7 +617,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -637,7 +661,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -677,7 +701,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -717,7 +741,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -763,7 +787,7 @@ export type CreateApprovalDecisionResponse = {
                 createDestinationAccount?: boolean | undefined;
                 /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -808,7 +832,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -848,7 +872,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -888,7 +912,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -928,7 +952,7 @@ export type CreateApprovalDecisionResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -970,7 +994,7 @@ export type CreateApprovalDecisionResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -1036,9 +1060,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             /** The fee paid for this transfer in minimum denomination. */
             fee?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
             dateConfirmed?: string | undefined;
             /** The id of the approval request if this transfer triggered a policy. */
             approvalId?: string | undefined;
@@ -1076,6 +1104,8 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
             } | {
@@ -1130,7 +1160,7 @@ export type CreateApprovalDecisionResponse = {
                 externalId?: string | undefined;
             } | {
                 kind: "CreateSolanaNonceAccounts";
-                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                 nonceAuthority?: string | undefined;
                 /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                 count?: number | undefined;
@@ -1244,9 +1274,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -1274,7 +1308,9 @@ export type CreateApprovalDecisionResponse = {
                 hash: string;
                 /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                 taprootMerkleRoot?: string | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1282,7 +1318,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Message";
                 /** An arbitrary hex encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1290,7 +1328,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Transaction";
                 /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                 transaction: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1298,7 +1338,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Eip191";
                 /** Hex-encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1328,7 +1370,9 @@ export type CreateApprovalDecisionResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1340,7 +1384,9 @@ export type CreateApprovalDecisionResponse = {
                 nonce: number;
                 /** Chain ID. */
                 chainId: number;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1370,7 +1416,9 @@ export type CreateApprovalDecisionResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1378,7 +1426,11 @@ export type CreateApprovalDecisionResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1388,7 +1440,9 @@ export type CreateApprovalDecisionResponse = {
                 message: string;
                 /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                 format?: ("Simple" | "Full") | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1396,7 +1450,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "SignDocDirect";
                 /** The hex encoded `SignDoc` Protobuf. */
                 signDoc: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1445,7 +1501,9 @@ export type CreateApprovalDecisionResponse = {
                 ```
                  */
                 payload: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1456,7 +1514,9 @@ export type CreateApprovalDecisionResponse = {
                 /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                 externalAad?: string | undefined;
                 context: "Signature1";
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1508,7 +1568,9 @@ export type CreateApprovalDecisionResponse = {
                     };
                 };
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1516,7 +1578,9 @@ export type CreateApprovalDecisionResponse = {
                 kind: "StellarFeeBumpTransaction";
                 innerTransaction: string;
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -1548,9 +1612,13 @@ export type CreateApprovalDecisionResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
             dateSigned?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -1803,6 +1871,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1850,6 +1919,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1889,6 +1959,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1931,6 +2002,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -1970,6 +2042,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2011,6 +2084,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2050,6 +2124,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2089,6 +2164,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2129,6 +2205,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2174,6 +2251,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2217,6 +2295,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2262,6 +2341,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2310,6 +2390,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2356,6 +2437,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2396,6 +2478,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2437,6 +2520,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2478,6 +2562,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2517,6 +2602,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2557,6 +2643,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2600,6 +2687,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2639,6 +2727,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2678,6 +2767,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2717,6 +2807,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2757,6 +2848,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2796,6 +2888,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2835,6 +2928,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -2874,6 +2968,7 @@ export type CreateApprovalDecisionResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -3043,7 +3138,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -3088,7 +3182,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -3126,6 +3226,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -3167,6 +3272,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -3183,6 +3293,44 @@ export type CreateApprovalDecisionResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -3206,6 +3354,11 @@ export type CreateApprovalDecisionResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -3246,7 +3399,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -3262,6 +3421,12 @@ export type CreateApprovalDecisionResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -3414,12 +3579,18 @@ export type CreateApprovalDecisionResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
                     } | undefined;
                     keyStoreId?: {
                         in: string[];
+                    } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
                     } | undefined;
                 } | undefined;
             } | {
@@ -3455,6 +3626,18 @@ export type CreateApprovalDecisionResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -3466,6 +3649,7 @@ export type CreateApprovalDecisionResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -3523,6 +3707,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3567,6 +3756,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3611,6 +3805,11 @@ export type CreateApprovalDecisionResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -3657,7 +3856,13 @@ export type CreateApprovalDecisionResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         };
     } | {
@@ -3669,7 +3874,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -3677,7 +3881,9 @@ export type CreateApprovalDecisionResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Permission";
@@ -3706,7 +3912,6 @@ export type CreateApprovalDecisionResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -3714,7 +3919,9 @@ export type CreateApprovalDecisionResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Assignment";
@@ -3854,7 +4061,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Permissions:Assign";
@@ -3888,6 +4101,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -3925,6 +4143,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -3937,6 +4160,44 @@ export type CreatePolicyBody = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -3960,6 +4221,11 @@ export type CreatePolicyBody = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -3996,7 +4262,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Wallets:Sign";
@@ -4008,6 +4280,12 @@ export type CreatePolicyBody = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -4160,12 +4438,18 @@ export type CreatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -4197,6 +4481,18 @@ export type CreatePolicyBody = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -4208,6 +4504,7 @@ export type CreatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -4261,6 +4558,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4301,6 +4603,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4341,6 +4648,11 @@ export type CreatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4356,7 +4668,7 @@ export type CreatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("CreateWallet" | "TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy" | "ActivateStation70Backup")[];
         };
     };
     action: {
@@ -4383,7 +4695,13 @@ export type CreatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type CreatePolicyResponse = {
@@ -4422,7 +4740,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -4460,6 +4784,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4501,6 +4830,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -4517,6 +4851,44 @@ export type CreatePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -4540,6 +4912,11 @@ export type CreatePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -4580,7 +4957,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -4596,6 +4979,12 @@ export type CreatePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -4748,12 +5137,18 @@ export type CreatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -4789,6 +5184,18 @@ export type CreatePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -4800,6 +5207,7 @@ export type CreatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -4857,6 +5265,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4901,6 +5314,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4945,6 +5363,11 @@ export type CreatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -4991,7 +5414,13 @@ export type CreatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type CreatePolicyRequest = { body: CreatePolicyBody }
@@ -5036,7 +5465,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -5074,6 +5509,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -5115,6 +5555,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -5131,6 +5576,44 @@ export type DeletePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -5154,6 +5637,11 @@ export type DeletePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -5194,7 +5682,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -5210,6 +5704,12 @@ export type DeletePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -5362,12 +5862,18 @@ export type DeletePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -5403,6 +5909,18 @@ export type DeletePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -5414,6 +5932,7 @@ export type DeletePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -5471,6 +5990,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5515,6 +6039,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5559,6 +6088,11 @@ export type DeletePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -5605,7 +6139,13 @@ export type DeletePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type DeletePolicyRequest = DeletePolicyParams
@@ -5657,7 +6197,7 @@ export type GetApprovalResponse = {
                 expiresAt?: string | undefined;
                 /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5702,7 +6242,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5745,7 +6285,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5787,7 +6327,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5827,7 +6367,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5873,7 +6413,7 @@ export type GetApprovalResponse = {
                 memo?: (string | "") | undefined;
                 /** If true it will create a transfer offer. */
                 offer?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5913,7 +6453,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                 tokenAddress: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5955,7 +6495,7 @@ export type GetApprovalResponse = {
                 tokenId: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -5995,7 +6535,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6037,7 +6577,7 @@ export type GetApprovalResponse = {
                 tokenId: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6079,7 +6619,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The priority that determines the fees paid for the transfer. */
                 priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6120,7 +6660,19 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6162,7 +6714,19 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                maxCustomFees?: ({
+                    kind: "Native";
+                    /** The maximum fee accepted, in tinybars. */
+                    amount: string;
+                } | {
+                    kind: "Hts";
+                    /** The token the fee is charged in. */
+                    tokenId: string;
+                    /** The maximum fee accepted, in minimum denomination. */
+                    amount: string;
+                })[] | undefined;
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6206,7 +6770,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6250,7 +6814,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6290,7 +6854,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6330,7 +6894,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6376,7 +6940,7 @@ export type GetApprovalResponse = {
                 createDestinationAccount?: boolean | undefined;
                 /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                 useDurableNonce?: boolean | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6421,7 +6985,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6461,7 +7025,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6501,7 +7065,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The amount of tokens to transfer in minimum denomination. */
                 amount: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6541,7 +7105,7 @@ export type GetApprovalResponse = {
                 to: string;
                 /** The token to transfer. */
                 tokenId: string;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6583,7 +7147,7 @@ export type GetApprovalResponse = {
                 amount: string;
                 /** The memo or destination tag. */
                 memo?: (string | "") | undefined;
-                /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
                 /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                 travelRule?: ({
@@ -6649,9 +7213,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             /** The fee paid for this transfer in minimum denomination. */
             fee?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
             dateConfirmed?: string | undefined;
             /** The id of the approval request if this transfer triggered a policy. */
             approvalId?: string | undefined;
@@ -6689,6 +7257,8 @@ export type GetApprovalResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
             } | {
@@ -6743,7 +7313,7 @@ export type GetApprovalResponse = {
                 externalId?: string | undefined;
             } | {
                 kind: "CreateSolanaNonceAccounts";
-                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                 nonceAuthority?: string | undefined;
                 /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                 count?: number | undefined;
@@ -6857,9 +7427,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
             dateBroadcasted?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -6887,7 +7461,9 @@ export type GetApprovalResponse = {
                 hash: string;
                 /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                 taprootMerkleRoot?: string | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6895,7 +7471,9 @@ export type GetApprovalResponse = {
                 kind: "Message";
                 /** An arbitrary hex encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6903,7 +7481,9 @@ export type GetApprovalResponse = {
                 kind: "Transaction";
                 /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                 transaction: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6911,7 +7491,9 @@ export type GetApprovalResponse = {
                 kind: "Eip191";
                 /** Hex-encoded message. */
                 message: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6941,7 +7523,9 @@ export type GetApprovalResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6953,7 +7537,9 @@ export type GetApprovalResponse = {
                 nonce: number;
                 /** Chain ID. */
                 chainId: number;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6983,7 +7569,9 @@ export type GetApprovalResponse = {
                 message: {
                     [x: string]: unknown;
                 };
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -6991,7 +7579,11 @@ export type GetApprovalResponse = {
                 kind: "Psbt";
                 /** The hex encoded PSBT. */
                 psbt: string;
+                /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7001,7 +7593,9 @@ export type GetApprovalResponse = {
                 message: string;
                 /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                 format?: ("Simple" | "Full") | undefined;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7009,7 +7603,9 @@ export type GetApprovalResponse = {
                 kind: "SignDocDirect";
                 /** The hex encoded `SignDoc` Protobuf. */
                 signDoc: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7058,7 +7654,9 @@ export type GetApprovalResponse = {
                 ```
                  */
                 payload: string | {};
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7069,7 +7667,9 @@ export type GetApprovalResponse = {
                 /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                 externalAad?: string | undefined;
                 context: "Signature1";
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7121,7 +7721,9 @@ export type GetApprovalResponse = {
                     };
                 };
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7129,7 +7731,9 @@ export type GetApprovalResponse = {
                 kind: "StellarFeeBumpTransaction";
                 innerTransaction: string;
                 transactionReference: string;
+                /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                 network?: string | undefined;
+                /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                 blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                 /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                 externalId?: string | undefined;
@@ -7161,9 +7765,13 @@ export type GetApprovalResponse = {
             txHash?: string | undefined;
             fee?: string | undefined;
             approvalId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
             dateRequested: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
             datePolicyResolved?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
             dateSigned?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
             dateConfirmed?: string | undefined;
             externalId?: string | undefined;
             /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -7416,6 +8024,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7463,6 +8072,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7502,6 +8112,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7544,6 +8155,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7583,6 +8195,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7624,6 +8237,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7663,6 +8277,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7702,6 +8317,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7742,6 +8358,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7787,6 +8404,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7830,6 +8448,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7875,6 +8494,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7923,6 +8543,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -7969,6 +8590,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8009,6 +8631,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8050,6 +8673,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8091,6 +8715,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8130,6 +8755,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8170,6 +8796,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8213,6 +8840,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8252,6 +8880,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8291,6 +8920,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8330,6 +8960,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8370,6 +9001,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8409,6 +9041,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8448,6 +9081,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8487,6 +9121,7 @@ export type GetApprovalResponse = {
             network: string;
             blockNumber: number;
             txHash: string;
+            /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
             index?: string | undefined;
             timestamp: string;
             status: "Included" | "Confirmed";
@@ -8656,7 +9291,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -8701,7 +9335,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -8739,6 +9379,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -8780,6 +9425,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -8796,6 +9446,44 @@ export type GetApprovalResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -8819,6 +9507,11 @@ export type GetApprovalResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -8859,7 +9552,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -8875,6 +9574,12 @@ export type GetApprovalResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -9027,12 +9732,18 @@ export type GetApprovalResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
                     } | undefined;
                     keyStoreId?: {
                         in: string[];
+                    } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
                     } | undefined;
                 } | undefined;
             } | {
@@ -9068,6 +9779,18 @@ export type GetApprovalResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -9079,6 +9802,7 @@ export type GetApprovalResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -9136,6 +9860,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9180,6 +9909,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9224,6 +9958,11 @@ export type GetApprovalResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -9270,7 +10009,13 @@ export type GetApprovalResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         };
     } | {
@@ -9282,7 +10027,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -9290,7 +10034,9 @@ export type GetApprovalResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Permission";
@@ -9319,7 +10065,6 @@ export type GetApprovalResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             /** Current status of the change request. */
             status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -9327,7 +10072,9 @@ export type GetApprovalResponse = {
             entityId: string;
             /** User action of the change request. */
             userActionId?: string | undefined;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
             dateCreated: string;
+            /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
             dateResolved?: string | undefined;
             approvalId?: string | undefined;
             kind: "Assignment";
@@ -9475,7 +10222,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -9513,6 +10266,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -9554,6 +10312,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -9570,6 +10333,44 @@ export type GetPolicyResponse = ({
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -9593,6 +10394,11 @@ export type GetPolicyResponse = ({
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -9633,7 +10439,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -9649,6 +10461,12 @@ export type GetPolicyResponse = ({
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -9801,12 +10619,18 @@ export type GetPolicyResponse = ({
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -9842,6 +10666,18 @@ export type GetPolicyResponse = ({
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -9853,6 +10689,7 @@ export type GetPolicyResponse = ({
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -9910,6 +10747,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -9954,6 +10796,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -9998,6 +10845,11 @@ export type GetPolicyResponse = ({
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -10044,7 +10896,13 @@ export type GetPolicyResponse = ({
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 }) & {
     pendingChangeRequest?: {
         id: string;
@@ -10052,7 +10910,6 @@ export type GetPolicyResponse = ({
         requester: {
             userId: string;
             tokenId?: string | undefined;
-            appId?: string | undefined;
         };
         kind: "Policy";
         operationKind: "Update";
@@ -10097,7 +10954,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         } | {
             id: string;
             name: string;
@@ -10135,6 +10998,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 permissionId: {
                     in: string[];
                 };
@@ -10176,6 +11044,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 permissionId: {
                     in: string[];
                 };
@@ -10192,6 +11065,44 @@ export type GetPolicyResponse = ({
                 kind: "AlwaysTrigger";
                 configuration?: {} | undefined;
             };
+            /**
+            This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+            
+            One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+            
+            The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+            
+            The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+            
+            ```json
+            {
+              "action": {
+                "kind": "RequestApproval",
+                "autoRejectTimeout": 60, // minutes
+                "approvalGroups": [
+                  {
+                    "name": "Admins",
+                    "quorum": 2, // only 2 approvers required in that group
+                    "approvers": {
+                      "userId": {
+                        "in": ["us-...1", "us-...2", "us-...3"],
+                      }
+                    }
+                  }
+                ],
+            
+              }
+            }
+            ```
+            
+            **Don't lock yourself up**
+            
+            By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+            
+            *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+            
+            *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                 */
             action: {
                 kind: "RequestApproval";
                 approvalGroups: {
@@ -10215,6 +11126,11 @@ export type GetPolicyResponse = ({
                 autoRejectTimeout?: (number | undefined) | null;
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 policyId: {
                     in: string[];
                 };
@@ -10255,7 +11171,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         } | {
             id: string;
             name: string;
@@ -10271,6 +11193,12 @@ export type GetPolicyResponse = ({
                 configuration: {
                     /** Whitelisted recipient addresses */
                     addresses: string[];
+                };
+            } | {
+                kind: "PsbtSighashWhitelist";
+                configuration: {
+                    /** Whitelisted sighash types */
+                    sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                 };
             } | {
                 kind: "TransactionAmountLimit";
@@ -10423,12 +11351,18 @@ export type GetPolicyResponse = ({
                 walletTags?: {
                     hasAny?: string[] | undefined;
                     hasAll?: string[] | undefined;
+                    hasNone?: string[] | undefined;
                 } | undefined;
                 keyId?: {
                     in: string[];
                 } | undefined;
                 keyStoreId?: {
                     in: string[];
+                } | undefined;
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
                 } | undefined;
             } | undefined;
         } | {
@@ -10464,6 +11398,18 @@ export type GetPolicyResponse = ({
                         skipChainalysisFailure: boolean;
                     };
                 };
+            } | {
+                kind: "EllipticTransactionScreening";
+                configuration: {
+                    /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                    riskScoreThreshold: number;
+                    triggeredRules: {
+                        /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                        ruleIds: string[];
+                        /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                        categories: string[];
+                    };
+                };
             };
             action: {
                 kind: "NoAction";
@@ -10475,6 +11421,7 @@ export type GetPolicyResponse = ({
                 walletTags?: {
                     hasAny?: string[] | undefined;
                     hasAll?: string[] | undefined;
+                    hasNone?: string[] | undefined;
                 } | undefined;
                 keyId?: {
                     in: string[];
@@ -10532,6 +11479,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -10576,6 +11528,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -10620,6 +11577,11 @@ export type GetPolicyResponse = ({
                 kind: "Block";
             };
             filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
                 vaultId?: {
                     in: string[];
                 } | undefined;
@@ -10666,7 +11628,13 @@ export type GetPolicyResponse = ({
             } | {
                 kind: "Block";
             };
-            filters?: {} | undefined;
+            filters?: {
+                /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                initiatorId?: {
+                    in?: string[] | undefined;
+                    notIn?: string[] | undefined;
+                } | undefined;
+            } | undefined;
         };
     } | undefined;
 };
@@ -10728,7 +11696,7 @@ export type ListApprovalsResponse = {
                     expiresAt?: string | undefined;
                     /** Optional Solana-only flag. When `true` the SOL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). Use this for offline-signing flows where the construct → broadcast gap may exceed 90 seconds. The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                     useDurableNonce?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10773,7 +11741,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10816,7 +11784,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10858,7 +11826,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10898,7 +11866,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10944,7 +11912,7 @@ export type ListApprovalsResponse = {
                     memo?: (string | "") | undefined;
                     /** If true it will create a transfer offer. */
                     offer?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -10984,7 +11952,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The token address following (https://proposals.concordium.com/CIS/cis-2.html#token-address). */
                     tokenAddress: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11026,7 +11994,7 @@ export type ListApprovalsResponse = {
                     tokenId: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11066,7 +12034,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11108,7 +12076,7 @@ export type ListApprovalsResponse = {
                     tokenId: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11150,7 +12118,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The priority that determines the fees paid for the transfer. */
                     priority?: ("Slow" | "Standard" | "Fast") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11191,7 +12159,19 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                    maxCustomFees?: ({
+                        kind: "Native";
+                        /** The maximum fee accepted, in tinybars. */
+                        amount: string;
+                    } | {
+                        kind: "Hts";
+                        /** The token the fee is charged in. */
+                        tokenId: string;
+                        /** The maximum fee accepted, in minimum denomination. */
+                        amount: string;
+                    })[] | undefined;
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11233,7 +12213,19 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** Fixed custom fees charged to the sender on top of the transfer, in HBAR or in another HTS token, that you accept to pay. The transfer is rejected when the token charges a fixed fee not covered here. */
+                    maxCustomFees?: ({
+                        kind: "Native";
+                        /** The maximum fee accepted, in tinybars. */
+                        amount: string;
+                    } | {
+                        kind: "Hts";
+                        /** The token the fee is charged in. */
+                        tokenId: string;
+                        /** The maximum fee accepted, in minimum denomination. */
+                        amount: string;
+                    })[] | undefined;
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11277,7 +12269,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11321,7 +12313,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11361,7 +12353,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11401,7 +12393,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The token to transfer. */
                     tokenId: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11447,7 +12439,7 @@ export type ListApprovalsResponse = {
                     createDestinationAccount?: boolean | undefined;
                     /** Optional. When `true` the SPL transfer is built as a durable-nonce transaction using one of the wallet's nonce accounts (picked server-side). The wallet's nonce account pool must be pre-populated via `POST /wallets/{id}/transactions` with `kind: CreateSolanaNonceAccounts`. */
                     useDurableNonce?: boolean | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11492,7 +12484,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11532,7 +12524,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11572,7 +12564,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The amount of tokens to transfer in minimum denomination. */
                     amount: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11612,7 +12604,7 @@ export type ListApprovalsResponse = {
                     to: string;
                     /** The token to transfer. */
                     tokenId: string;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11654,7 +12646,7 @@ export type ListApprovalsResponse = {
                     amount: string;
                     /** The memo or destination tag. */
                     memo?: (string | "") | undefined;
-                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key. (read more [here](https://docs.dfns.co/api-reference/idempotency)) */
+                    /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                     /** A travel rule payload to associate with the transfer. (read more [here](https://docs.dfns.co/features/travel-rule)) */
                     travelRule?: ({
@@ -11720,9 +12712,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 /** The fee paid for this transfer in minimum denomination. */
                 fee?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transfer (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was broadcasted to the blockchain. */
                 dateBroadcasted?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transfer was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 /** The id of the approval request if this transfer triggered a policy. */
                 approvalId?: string | undefined;
@@ -11760,6 +12756,8 @@ export type ListApprovalsResponse = {
                     kind: "Psbt";
                     /** The hex encoded PSBT. */
                     psbt: string;
+                    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
                 } | {
@@ -11814,7 +12812,7 @@ export type ListApprovalsResponse = {
                     externalId?: string | undefined;
                 } | {
                     kind: "CreateSolanaNonceAccounts";
-                    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. */
+                    /** Optional Solana address. The wallet that will own the nonce accounts (be their on-chain authority). When omitted, the URL wallet bootstraps for itself. When set, the URL wallet pays the rent and signs the bootstrap, but the resulting accounts' authority is this address — used to bootstrap on behalf of an offline wallet that can't sign within the 90-second blockhash window. Must be a wallet of the same organization. */
                     nonceAuthority?: string | undefined;
                     /** Optional. Number of nonce accounts to create in one bootstrap transaction (1–8; capped by Solana max-tx-size budget). Defaults to 1. */
                     count?: number | undefined;
@@ -11928,9 +12926,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 fee?: string | undefined;
                 approvalId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this transaction (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was broadcasted to the blockchain. */
                 dateBroadcasted?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the transaction was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 externalId?: string | undefined;
                 /** The id of the replacement transaction (cancel or speed-up) issued for this transaction. */
@@ -11958,7 +12960,9 @@ export type ListApprovalsResponse = {
                     hash: string;
                     /** Required when signing with a Schnorr key. Specify the merkle root for tweaking the signing key, or the empty string "" to tweak with the default merkle root. */
                     taprootMerkleRoot?: string | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -11966,7 +12970,9 @@ export type ListApprovalsResponse = {
                     kind: "Message";
                     /** An arbitrary hex encoded message. */
                     message: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -11974,7 +12980,9 @@ export type ListApprovalsResponse = {
                     kind: "Transaction";
                     /** The unsigned hex-encoded transaction or JSON object for compatible networks */
                     transaction: string | {};
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -11982,7 +12990,9 @@ export type ListApprovalsResponse = {
                     kind: "Eip191";
                     /** Hex-encoded message. */
                     message: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12012,7 +13022,9 @@ export type ListApprovalsResponse = {
                     message: {
                         [x: string]: unknown;
                     };
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12024,7 +13036,9 @@ export type ListApprovalsResponse = {
                     nonce: number;
                     /** Chain ID. */
                     chainId: number;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12054,7 +13068,9 @@ export type ListApprovalsResponse = {
                     message: {
                         [x: string]: unknown;
                     };
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12062,7 +13078,11 @@ export type ListApprovalsResponse = {
                     kind: "Psbt";
                     /** The hex encoded PSBT. */
                     psbt: string;
+                    /** Sighash types the inputs may be flagged with, on top of SIGHASH_DEFAULT (0) and SIGHASH_ALL (1) which are always allowed: an input the key signs flagged with any other type is rejected. On Bitcoin Cash the FORKID flag is implied. */
+                    sighashTypes?: (0 | 1 | 3 | 129 | 131)[] | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12072,7 +13092,9 @@ export type ListApprovalsResponse = {
                     message: string;
                     /** Defaults to Simple if not present. The formatted signature is returned in the `signedData` field in the response. */
                     format?: ("Simple" | "Full") | undefined;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12080,7 +13102,9 @@ export type ListApprovalsResponse = {
                     kind: "SignDocDirect";
                     /** The hex encoded `SignDoc` Protobuf. */
                     signDoc: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12129,7 +13153,9 @@ export type ListApprovalsResponse = {
                     ```
                      */
                     payload: string | {};
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12140,7 +13166,9 @@ export type ListApprovalsResponse = {
                     /** Allows an application to ask the user to sign some extra data but NOT put it inside the COSE structure (only as part of the data to sign). */
                     externalAad?: string | undefined;
                     context: "Signature1";
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12192,7 +13220,9 @@ export type ListApprovalsResponse = {
                         };
                     };
                     transactionReference: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12200,7 +13230,9 @@ export type ListApprovalsResponse = {
                     kind: "StellarFeeBumpTransaction";
                     innerTransaction: string;
                     transactionReference: string;
+                    /** Network the signature is for. Send `network` or `blockchainKind`. One of them is required except for `Hash` requests and for `Message` requests signed with an EdDSA key; without it, the request is rejected with `400` "missing 'network' or 'blockchainKind'". */
                     network?: string | undefined;
+                    /** Blockchain family the signature is for (for example `Evm`), when the signature is not tied to one network. Send `network` or `blockchainKind`, see `network`. */
                     blockchainKind?: ("Algorand" | "Aptos" | "Bitcoin" | "BitcoinCash" | "Canton" | "Cardano" | "Concordium" | "Cosmos" | "Evm" | "Hedera" | "Icp" | "Iota" | "Kaspa" | "Near" | "Polymesh" | "Solana" | "Starknet" | "Stellar" | "Substrate" | "Sui" | "Tezos" | "Ton" | "Tron" | "Xrpl") | undefined;
                     /** A unique ID from your system. It can be leveraged to be used as an idempotency key (read more [here](https://docs.dfns.co/api-reference/idempotency)). */
                     externalId?: string | undefined;
@@ -12232,9 +13264,13 @@ export type ListApprovalsResponse = {
                 txHash?: string | undefined;
                 fee?: string | undefined;
                 approvalId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was requested. */
                 dateRequested: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When policy evaluation resolved for this signature request (cleared or blocked). */
                 datePolicyResolved?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was signed. */
                 dateSigned?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the signature was confirmed on chain. */
                 dateConfirmed?: string | undefined;
                 externalId?: string | undefined;
                 /** Structured representation of the data used to construct the signature (e.g. nonce, gas parameters). Shape is blockchain specific. */
@@ -12487,6 +13523,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12534,6 +13571,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12573,6 +13611,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12615,6 +13654,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12654,6 +13694,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12695,6 +13736,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12734,6 +13776,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12773,6 +13816,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12813,6 +13857,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12858,6 +13903,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12901,6 +13947,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12946,6 +13993,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -12994,6 +14042,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13040,6 +14089,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13080,6 +14130,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13121,6 +14172,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13162,6 +14214,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13201,6 +14254,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13241,6 +14295,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13284,6 +14339,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13323,6 +14379,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13362,6 +14419,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13401,6 +14459,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13441,6 +14500,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13480,6 +14540,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13519,6 +14580,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13558,6 +14620,7 @@ export type ListApprovalsResponse = {
                 network: string;
                 blockNumber: number;
                 txHash: string;
+                /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
                 index?: string | undefined;
                 timestamp: string;
                 status: "Included" | "Confirmed";
@@ -13727,7 +14790,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 kind: "Policy";
                 operationKind: "Update";
@@ -13772,7 +14834,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 } | {
                     id: string;
                     name: string;
@@ -13810,6 +14878,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         permissionId: {
                             in: string[];
                         };
@@ -13851,6 +14924,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         permissionId: {
                             in: string[];
                         };
@@ -13867,6 +14945,44 @@ export type ListApprovalsResponse = {
                         kind: "AlwaysTrigger";
                         configuration?: {} | undefined;
                     };
+                    /**
+                    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                    
+                    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                    
+                    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                    
+                    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                    
+                    ```json
+                    {
+                      "action": {
+                        "kind": "RequestApproval",
+                        "autoRejectTimeout": 60, // minutes
+                        "approvalGroups": [
+                          {
+                            "name": "Admins",
+                            "quorum": 2, // only 2 approvers required in that group
+                            "approvers": {
+                              "userId": {
+                                "in": ["us-...1", "us-...2", "us-...3"],
+                              }
+                            }
+                          }
+                        ],
+                    
+                      }
+                    }
+                    ```
+                    
+                    **Don't lock yourself up**
+                    
+                    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                    
+                    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                    
+                    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                         */
                     action: {
                         kind: "RequestApproval";
                         approvalGroups: {
@@ -13890,6 +15006,11 @@ export type ListApprovalsResponse = {
                         autoRejectTimeout?: (number | undefined) | null;
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         policyId: {
                             in: string[];
                         };
@@ -13930,7 +15051,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 } | {
                     id: string;
                     name: string;
@@ -13946,6 +15073,12 @@ export type ListApprovalsResponse = {
                         configuration: {
                             /** Whitelisted recipient addresses */
                             addresses: string[];
+                        };
+                    } | {
+                        kind: "PsbtSighashWhitelist";
+                        configuration: {
+                            /** Whitelisted sighash types */
+                            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                         };
                     } | {
                         kind: "TransactionAmountLimit";
@@ -14098,12 +15231,18 @@ export type ListApprovalsResponse = {
                         walletTags?: {
                             hasAny?: string[] | undefined;
                             hasAll?: string[] | undefined;
+                            hasNone?: string[] | undefined;
                         } | undefined;
                         keyId?: {
                             in: string[];
                         } | undefined;
                         keyStoreId?: {
                             in: string[];
+                        } | undefined;
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
                         } | undefined;
                     } | undefined;
                 } | {
@@ -14139,6 +15278,18 @@ export type ListApprovalsResponse = {
                                 skipChainalysisFailure: boolean;
                             };
                         };
+                    } | {
+                        kind: "EllipticTransactionScreening";
+                        configuration: {
+                            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                            riskScoreThreshold: number;
+                            triggeredRules: {
+                                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                                ruleIds: string[];
+                                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                                categories: string[];
+                            };
+                        };
                     };
                     action: {
                         kind: "NoAction";
@@ -14150,6 +15301,7 @@ export type ListApprovalsResponse = {
                         walletTags?: {
                             hasAny?: string[] | undefined;
                             hasAll?: string[] | undefined;
+                            hasNone?: string[] | undefined;
                         } | undefined;
                         keyId?: {
                             in: string[];
@@ -14207,6 +15359,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14251,6 +15408,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14295,6 +15457,11 @@ export type ListApprovalsResponse = {
                         kind: "Block";
                     };
                     filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
                         vaultId?: {
                             in: string[];
                         } | undefined;
@@ -14341,7 +15508,13 @@ export type ListApprovalsResponse = {
                     } | {
                         kind: "Block";
                     };
-                    filters?: {} | undefined;
+                    filters?: {
+                        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                        initiatorId?: {
+                            in?: string[] | undefined;
+                            notIn?: string[] | undefined;
+                        } | undefined;
+                    } | undefined;
                 };
             };
         } | {
@@ -14353,7 +15526,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 /** Current status of the change request. */
                 status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -14361,7 +15533,9 @@ export type ListApprovalsResponse = {
                 entityId: string;
                 /** User action of the change request. */
                 userActionId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
                 dateCreated: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
                 dateResolved?: string | undefined;
                 approvalId?: string | undefined;
                 kind: "Permission";
@@ -14390,7 +15564,6 @@ export type ListApprovalsResponse = {
                 requester: {
                     userId: string;
                     tokenId?: string | undefined;
-                    appId?: string | undefined;
                 };
                 /** Current status of the change request. */
                 status: "Applied" | "Failed" | "Pending" | "Rejected";
@@ -14398,7 +15571,9 @@ export type ListApprovalsResponse = {
                 entityId: string;
                 /** User action of the change request. */
                 userActionId?: string | undefined;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was created. */
                 dateCreated: string;
+                /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the change request was resolved. */
                 dateResolved?: string | undefined;
                 approvalId?: string | undefined;
                 kind: "Assignment";
@@ -14552,7 +15727,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     } | {
         id: string;
         name: string;
@@ -14590,6 +15771,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             permissionId: {
                 in: string[];
             };
@@ -14631,6 +15817,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             permissionId: {
                 in: string[];
             };
@@ -14647,6 +15838,44 @@ export type ListPoliciesResponse = {
             kind: "AlwaysTrigger";
             configuration?: {} | undefined;
         };
+        /**
+        This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+        
+        One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+        
+        The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+        
+        The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+        
+        ```json
+        {
+          "action": {
+            "kind": "RequestApproval",
+            "autoRejectTimeout": 60, // minutes
+            "approvalGroups": [
+              {
+                "name": "Admins",
+                "quorum": 2, // only 2 approvers required in that group
+                "approvers": {
+                  "userId": {
+                    "in": ["us-...1", "us-...2", "us-...3"],
+                  }
+                }
+              }
+            ],
+        
+          }
+        }
+        ```
+        
+        **Don't lock yourself up**
+        
+        By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+        
+        *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+        
+        *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+             */
         action: {
             kind: "RequestApproval";
             approvalGroups: {
@@ -14670,6 +15899,11 @@ export type ListPoliciesResponse = {
             autoRejectTimeout?: (number | undefined) | null;
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             policyId: {
                 in: string[];
             };
@@ -14710,7 +15944,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     } | {
         id: string;
         name: string;
@@ -14726,6 +15966,12 @@ export type ListPoliciesResponse = {
             configuration: {
                 /** Whitelisted recipient addresses */
                 addresses: string[];
+            };
+        } | {
+            kind: "PsbtSighashWhitelist";
+            configuration: {
+                /** Whitelisted sighash types */
+                sighashTypes: (0 | 1 | 3 | 129 | 131)[];
             };
         } | {
             kind: "TransactionAmountLimit";
@@ -14878,12 +16124,18 @@ export type ListPoliciesResponse = {
             walletTags?: {
                 hasAny?: string[] | undefined;
                 hasAll?: string[] | undefined;
+                hasNone?: string[] | undefined;
             } | undefined;
             keyId?: {
                 in: string[];
             } | undefined;
             keyStoreId?: {
                 in: string[];
+            } | undefined;
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
             } | undefined;
         } | undefined;
     } | {
@@ -14919,6 +16171,18 @@ export type ListPoliciesResponse = {
                     skipChainalysisFailure: boolean;
                 };
             };
+        } | {
+            kind: "EllipticTransactionScreening";
+            configuration: {
+                /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                riskScoreThreshold: number;
+                triggeredRules: {
+                    /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                    ruleIds: string[];
+                    /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                    categories: string[];
+                };
+            };
         };
         action: {
             kind: "NoAction";
@@ -14930,6 +16194,7 @@ export type ListPoliciesResponse = {
             walletTags?: {
                 hasAny?: string[] | undefined;
                 hasAll?: string[] | undefined;
+                hasNone?: string[] | undefined;
             } | undefined;
             keyId?: {
                 in: string[];
@@ -14987,6 +16252,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15031,6 +16301,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15075,6 +16350,11 @@ export type ListPoliciesResponse = {
             kind: "Block";
         };
         filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
             vaultId?: {
                 in: string[];
             } | undefined;
@@ -15121,7 +16401,13 @@ export type ListPoliciesResponse = {
         } | {
             kind: "Block";
         };
-        filters?: {} | undefined;
+        filters?: {
+            /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+            initiatorId?: {
+                in?: string[] | undefined;
+                notIn?: string[] | undefined;
+            } | undefined;
+        } | undefined;
     }) & {
         pendingChangeRequest?: {
             id: string;
@@ -15129,7 +16415,6 @@ export type ListPoliciesResponse = {
             requester: {
                 userId: string;
                 tokenId?: string | undefined;
-                appId?: string | undefined;
             };
             kind: "Policy";
             operationKind: "Update";
@@ -15174,7 +16459,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -15212,6 +16503,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -15253,6 +16549,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     permissionId: {
                         in: string[];
                     };
@@ -15269,6 +16570,44 @@ export type ListPoliciesResponse = {
                     kind: "AlwaysTrigger";
                     configuration?: {} | undefined;
                 };
+                /**
+                This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+                
+                One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+                
+                The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+                
+                The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+                
+                ```json
+                {
+                  "action": {
+                    "kind": "RequestApproval",
+                    "autoRejectTimeout": 60, // minutes
+                    "approvalGroups": [
+                      {
+                        "name": "Admins",
+                        "quorum": 2, // only 2 approvers required in that group
+                        "approvers": {
+                          "userId": {
+                            "in": ["us-...1", "us-...2", "us-...3"],
+                          }
+                        }
+                      }
+                    ],
+                
+                  }
+                }
+                ```
+                
+                **Don't lock yourself up**
+                
+                By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+                
+                *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+                
+                *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+                     */
                 action: {
                     kind: "RequestApproval";
                     approvalGroups: {
@@ -15292,6 +16631,11 @@ export type ListPoliciesResponse = {
                     autoRejectTimeout?: (number | undefined) | null;
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     policyId: {
                         in: string[];
                     };
@@ -15332,7 +16676,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             } | {
                 id: string;
                 name: string;
@@ -15348,6 +16698,12 @@ export type ListPoliciesResponse = {
                     configuration: {
                         /** Whitelisted recipient addresses */
                         addresses: string[];
+                    };
+                } | {
+                    kind: "PsbtSighashWhitelist";
+                    configuration: {
+                        /** Whitelisted sighash types */
+                        sighashTypes: (0 | 1 | 3 | 129 | 131)[];
                     };
                 } | {
                     kind: "TransactionAmountLimit";
@@ -15500,12 +16856,18 @@ export type ListPoliciesResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
                     } | undefined;
                     keyStoreId?: {
                         in: string[];
+                    } | undefined;
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
                     } | undefined;
                 } | undefined;
             } | {
@@ -15541,6 +16903,18 @@ export type ListPoliciesResponse = {
                             skipChainalysisFailure: boolean;
                         };
                     };
+                } | {
+                    kind: "EllipticTransactionScreening";
+                    configuration: {
+                        /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+                        riskScoreThreshold: number;
+                        triggeredRules: {
+                            /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            ruleIds: string[];
+                            /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                            categories: string[];
+                        };
+                    };
                 };
                 action: {
                     kind: "NoAction";
@@ -15552,6 +16926,7 @@ export type ListPoliciesResponse = {
                     walletTags?: {
                         hasAny?: string[] | undefined;
                         hasAll?: string[] | undefined;
+                        hasNone?: string[] | undefined;
                     } | undefined;
                     keyId?: {
                         in: string[];
@@ -15609,6 +16984,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -15653,6 +17033,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -15697,6 +17082,11 @@ export type ListPoliciesResponse = {
                     kind: "Block";
                 };
                 filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
                     vaultId?: {
                         in: string[];
                     } | undefined;
@@ -15743,7 +17133,13 @@ export type ListPoliciesResponse = {
                 } | {
                     kind: "Block";
                 };
-                filters?: {} | undefined;
+                filters?: {
+                    /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+                    initiatorId?: {
+                        in?: string[] | undefined;
+                        notIn?: string[] | undefined;
+                    } | undefined;
+                } | undefined;
             };
         } | undefined;
     })[];
@@ -15813,7 +17209,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Permissions:Assign";
@@ -15847,6 +17249,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -15884,6 +17291,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -15896,6 +17308,44 @@ export type UpdatePolicyBody = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -15919,6 +17369,11 @@ export type UpdatePolicyBody = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -15955,7 +17410,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     name: string;
     activityKind: "Wallets:Sign";
@@ -15967,6 +17428,12 @@ export type UpdatePolicyBody = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -16119,12 +17586,18 @@ export type UpdatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -16156,6 +17629,18 @@ export type UpdatePolicyBody = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -16167,6 +17652,7 @@ export type UpdatePolicyBody = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -16220,6 +17706,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16260,6 +17751,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16300,6 +17796,11 @@ export type UpdatePolicyBody = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16315,7 +17816,7 @@ export type UpdatePolicyBody = {
         kind: "UserAction";
         configuration: {
             /** The user actions this rule applies to. The rule triggers on any of them. */
-            userActionKinds: ("TagWallet" | "UntagWallet" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy")[];
+            userActionKinds: ("CreateWallet" | "TagWallet" | "UntagWallet" | "TagVault" | "UntagVault" | "CreateVerifiedAsset" | "DeleteVerifiedAsset" | "CreateToken" | "RegisterTokenIdentity" | "MintToken" | "BurnToken" | "PauseToken" | "UnpauseToken" | "FreezeTokenAccount" | "ForceTransferToken" | "AddTokenAgent" | "RemoveTokenAgent" | "PayTokenDividend" | "CreateTokenOrder" | "CreateTokenNav" | "SettleTokenOrder" | "CancelTokenOrder" | "CreateCustodianTransfer" | "AddUserGroupMembers" | "RemoveUserGroupMembers" | "UpdateUserGroup" | "DeleteUserGroup" | "CreatePermission" | "UpdatePermission" | "DeletePermission" | "AssignPermission" | "RevokePermission" | "CreatePolicy" | "UpdatePolicy" | "DeletePolicy" | "ActivateStation70Backup")[];
         };
     };
     action: {
@@ -16342,7 +17843,13 @@ export type UpdatePolicyBody = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type UpdatePolicyParams = {
@@ -16385,7 +17892,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -16423,6 +17936,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -16464,6 +17982,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         permissionId: {
             in: string[];
         };
@@ -16480,6 +18003,44 @@ export type UpdatePolicyResponse = {
         kind: "AlwaysTrigger";
         configuration?: {} | undefined;
     };
+    /**
+    This action means that activity will first require an Approval process to be completed before it can  be executed (or be aborted if someone rejects it during the approval process).
+    
+    One or several groups of approvers need to be specified. These groups define who is allowed to approve / reject an activity.
+    
+    The activity will only be executed if all approver groups reach their "quorum" of approvals. Otherwise, if any one user within any approver group rejects, then the activity is aborted and the call is not executed.
+    
+    The example below shows a `RequestApproval` action, configured with one approval group requiring 2 approvals amongst three specific users.
+    
+    ```json
+    {
+      "action": {
+        "kind": "RequestApproval",
+        "autoRejectTimeout": 60, // minutes
+        "approvalGroups": [
+          {
+            "name": "Admins",
+            "quorum": 2, // only 2 approvers required in that group
+            "approvers": {
+              "userId": {
+                "in": ["us-...1", "us-...2", "us-...3"],
+              }
+            }
+          }
+        ],
+    
+      }
+    }
+    ```
+    
+    **Don't lock yourself up**
+    
+    By default, users cannot approve an activity they initiated themselves, even if they are in an approval group. To allow this, you must set `initiatorCanApprove: true`.
+    
+    *Example 1:* For any wallet transfer, a policy is setup to require approval from **1 specific admin user** (eg. the CEO). `initiatorCanApprove` was not set to `true`. If the CEO himself initiates a transfer, no-one can approve his transfer and it's stuck.
+    
+    *Example 2:* Company has only 3 users. A policy is setup to require approval from **any 3 users** (`quorum: 3`) for any modification of a policy. `initiatorCanApprove` was not set to `true`. In this case, they are locked, and the policy cannot be modified: whoever requests a modification cannot approve, and the policy is therefore always missing one approver. To unlock, they would need to invite a new user and give him the rights to approve as well.
+         */
     action: {
         kind: "RequestApproval";
         approvalGroups: {
@@ -16503,6 +18064,11 @@ export type UpdatePolicyResponse = {
         autoRejectTimeout?: (number | undefined) | null;
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         policyId: {
             in: string[];
         };
@@ -16543,7 +18109,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 } | {
     id: string;
     name: string;
@@ -16559,6 +18131,12 @@ export type UpdatePolicyResponse = {
         configuration: {
             /** Whitelisted recipient addresses */
             addresses: string[];
+        };
+    } | {
+        kind: "PsbtSighashWhitelist";
+        configuration: {
+            /** Whitelisted sighash types */
+            sighashTypes: (0 | 1 | 3 | 129 | 131)[];
         };
     } | {
         kind: "TransactionAmountLimit";
@@ -16711,12 +18289,18 @@ export type UpdatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
         } | undefined;
         keyStoreId?: {
             in: string[];
+        } | undefined;
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
         } | undefined;
     } | undefined;
 } | {
@@ -16752,6 +18336,18 @@ export type UpdatePolicyResponse = {
                 skipChainalysisFailure: boolean;
             };
         };
+    } | {
+        kind: "EllipticTransactionScreening";
+        configuration: {
+            /** Risk score threshold (0-10, decimals allowed). The policy triggers if the Elliptic risk score is at or above the threshold. */
+            riskScoreThreshold: number;
+            triggeredRules: {
+                /** IDs of risk rules from your Elliptic risk model. If any of these rules matched the analysis, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                ruleIds: string[];
+                /** Elliptic category names (eg. "Dark Market"), matched case-insensitively. If a matched risk rule involves any of these categories, the policy triggers regardless of the risk score. Leave empty to trigger on the risk score threshold only. */
+                categories: string[];
+            };
+        };
     };
     action: {
         kind: "NoAction";
@@ -16763,6 +18359,7 @@ export type UpdatePolicyResponse = {
         walletTags?: {
             hasAny?: string[] | undefined;
             hasAll?: string[] | undefined;
+            hasNone?: string[] | undefined;
         } | undefined;
         keyId?: {
             in: string[];
@@ -16820,6 +18417,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16864,6 +18466,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16908,6 +18515,11 @@ export type UpdatePolicyResponse = {
         kind: "Block";
     };
     filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
         vaultId?: {
             in: string[];
         } | undefined;
@@ -16954,7 +18566,13 @@ export type UpdatePolicyResponse = {
     } | {
         kind: "Block";
     };
-    filters?: {} | undefined;
+    filters?: {
+        /** Scopes the policy by who initiated the activity (a user or a service account). With `in`, the policy only applies to activities initiated by one of these users. With `notIn`, it applies to activities initiated by anyone else. Use exactly one of the two. End users cannot be listed: their requests are never subject to policies. Not supported on a policy with a velocity rule. */
+        initiatorId?: {
+            in?: string[] | undefined;
+            notIn?: string[] | undefined;
+        } | undefined;
+    } | undefined;
 };
 
 export type UpdatePolicyRequest = UpdatePolicyParams & { body: UpdatePolicyBody }

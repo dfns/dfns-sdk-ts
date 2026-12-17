@@ -14,6 +14,7 @@ export type ActivateFeeSponsorResponse = {
     network: string;
     /** Fee sponsor status. */
     status: "Active" | "Deactivated" | "Archived";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
     dateCreated: string;
     /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
     allowEndUser?: boolean | undefined;
@@ -41,6 +42,7 @@ export type CreateFeeSponsorResponse = {
     network: string;
     /** Fee sponsor status. */
     status: "Active" | "Deactivated" | "Archived";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
     dateCreated: string;
     /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
     allowEndUser?: boolean | undefined;
@@ -64,6 +66,7 @@ export type DeactivateFeeSponsorResponse = {
     network: string;
     /** Fee sponsor status. */
     status: "Active" | "Deactivated" | "Archived";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
     dateCreated: string;
     /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
     allowEndUser?: boolean | undefined;
@@ -87,6 +90,7 @@ export type DeleteFeeSponsorResponse = {
     network: string;
     /** Fee sponsor status. */
     status: "Active" | "Deactivated" | "Archived";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
     dateCreated: string;
     /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
     allowEndUser?: boolean | undefined;
@@ -110,6 +114,7 @@ export type GetFeeSponsorResponse = {
     network: string;
     /** Fee sponsor status. */
     status: "Active" | "Deactivated" | "Archived";
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
     dateCreated: string;
     /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
     allowEndUser?: boolean | undefined;
@@ -137,6 +142,7 @@ export type ListFeeSponsorsResponse = {
         network: string;
         /** Fee sponsor status. */
         status: "Active" | "Deactivated" | "Archived";
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the Fee Sponsor was created. */
         dateCreated: string;
         /** Defines whether EndUsers and their delegated wallets can use this Fee Sponsor. */
         allowEndUser?: boolean | undefined;
@@ -167,7 +173,9 @@ export type ListSponsoredFeesResponse = {
         requestId: string;
         /** Fee amount that was paid for the request */
         fee?: string | undefined;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the sponsorship was requested. */
         dateRequested: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). When the sponsorship was confirmed. */
         dateConfirmed: string;
     }[];
     nextPageToken?: string | undefined;

@@ -179,6 +179,21 @@ export class DelegatedWalletsClient {
     return response.json()
   }
 
+  async batchGetWalletAssets(request: T.BatchGetWalletAssetsRequest): Promise<T.BatchGetWalletAssetsResponse> {
+    const path = buildPathAndQuery('/wallets/assets/batch-get', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async bulkCreateWalletsInit(request: T.BulkCreateWalletsRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/wallets/bulk-create', {
       path: request ?? {},

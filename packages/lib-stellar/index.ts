@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { Transaction, FeeBumpTransaction, Networks } from '@stellar/stellar-sdk'
 
 export type DfnsWalletOptions = {
@@ -66,11 +67,12 @@ export class DfnsWallet {
   public async sign(transaction: Transaction | FeeBumpTransaction): Promise<Transaction | FeeBumpTransaction> {
     const isFeeBump = "innerTransaction" in transaction
 
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
       body: {
         kind: 'Transaction',
         transaction: `0x${transaction.toEnvelope().toXDR('hex')}`,
+        network: this.metadata.network,
       },
     })
 

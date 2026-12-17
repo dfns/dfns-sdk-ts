@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { secp256k1 } from '@noble/curves/secp256k1'
 import {
   Address,
@@ -112,9 +113,13 @@ export class DfnsWallet {
   }
 
   private async signHash(hash: Hash): Promise<Signature> {
-    const res = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.metadata.id,
-      body: { kind: 'Hash', hash },
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash,
+        network: this.metadata.network,
+      },
     })
 
     assertSigned(res)
@@ -130,9 +135,13 @@ export class DfnsWallet {
           ? bytesToHex(message.raw)
           : message.raw
 
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
-        body: { kind: 'Message', message: hex },
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
+        body: {
+          kind: 'Message',
+          message: hex,
+          network: this.metadata.network,
+        },
       })
 
       assertSigned(res)
@@ -160,9 +169,13 @@ export class DfnsWallet {
     const serializer = args?.serializer ?? serializeTransaction
 
     if (this.metadata.boundToEvmNetwork) {
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
-        body: { kind: 'Transaction', transaction: await serializer(transaction) },
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
+        body: {
+          kind: 'Transaction',
+          transaction: await serializer(transaction),
+          network: this.metadata.network,
+        },
       })
 
       assertSigned(res)

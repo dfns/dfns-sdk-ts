@@ -2,7 +2,8 @@ import { DfnsApiClient, DfnsError } from '@dfns/sdk'
 import { Signer, SignerResult } from '@polkadot/api/types'
 import { SignerPayloadRaw } from '@polkadot/types/types/extrinsic'
 import { HexString } from '@polkadot/util/types'
-import { GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 
 export type DfnsWalletOptions = {
   walletId: string
@@ -31,7 +32,7 @@ export class DfnsWallet implements Signer {
   private readonly walletId: string
   public static supportedNetworks: string[] = ['Polkadot', 'Westend', 'Kusama']
 
-  private constructor(public address: string, options: DfnsWalletOptions) {
+  private constructor(public address: string, options: DfnsWalletOptions, private readonly wallet: GetWalletResponse) {
     this.dfnsClient = options.dfnsClient
     this.walletId = options.walletId
   }
@@ -51,7 +52,7 @@ export class DfnsWallet implements Signer {
       })
     }
 
-    return new DfnsWallet(res.address!, options)
+    return new DfnsWallet(res.address!, options, res)
   }
 
   // Implementation of Signer
@@ -68,9 +69,13 @@ export class DfnsWallet implements Signer {
       })
     }
 
-    const response = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
-      body: { kind: 'Message', message: data },
+    const response = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
+      body: {
+        kind: 'Message',
+        message: data,
+        network: this.wallet.network,
+      },
     })
 
     assertSignResponseSuccessful(response)

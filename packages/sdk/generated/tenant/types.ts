@@ -95,7 +95,9 @@ export type CreateTenantUserGroupResponse = {
     description?: string | undefined;
     /** Number of members. */
     memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
     dateUpdated: string;
 };
 
@@ -155,7 +157,9 @@ export type GetTenantPermissionResponse = {
     isImmutable: boolean;
     /** Whether this permission has been archived (soft-deleted). */
     isArchived: boolean;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
     dateUpdated: string;
 };
 
@@ -207,7 +211,9 @@ export type GetTenantUserGroupResponse = {
     description?: string | undefined;
     /** Number of members. */
     memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
     dateUpdated: string;
 };
 
@@ -259,7 +265,9 @@ export type ListTenantPermissionsResponse = {
         isImmutable: boolean;
         /** Whether this permission has been archived (soft-deleted). */
         isArchived: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the permission was last updated. */
         dateUpdated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -295,6 +303,7 @@ export type ListTenantUserGroupMembersResponse = {
         isArchived: boolean;
         /** Whether the member is a service account. */
         isServiceAccount: boolean;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the user was added to the group. */
         dateAdded: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -325,7 +334,9 @@ export type ListTenantUserGroupsResponse = {
         description?: string | undefined;
         /** Number of members. */
         memberCount: number;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
         dateCreated: string;
+        /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
         dateUpdated: string;
     }[];
     /** token to use as `paginationToken` to request the next page. */
@@ -470,7 +481,9 @@ export type UpdateTenantUserGroupResponse = {
     description?: string | undefined;
     /** Number of members. */
     memberCount: number;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was created. */
     dateCreated: string;
+    /** [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) date (must be UTC). Date the group was last updated. */
     dateUpdated: string;
 };
 

@@ -532,6 +532,20 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
+  async createSecretsImportSession(): Promise<T.CreateSecretsImportSessionResponse> {
+    const path = buildPathAndQuery('/auth/secrets/import-sessions', {
+      path: {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
   async createServiceAccountInit(request: T.CreateServiceAccountRequest): Promise<UserActionChallengeResponse> {
     const path = buildPathAndQuery('/auth/service-accounts', {
       path: request ?? {},
@@ -1242,20 +1256,6 @@ export class DelegatedAuthClient {
     return response.json()
   }
 
-  async getApplication(request: T.GetApplicationRequest): Promise<T.GetApplicationResponse> {
-    const path = buildPathAndQuery('/auth/apps/:appId', {
-      path: request ?? {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
   async getAuditLog(request: T.GetAuditLogRequest): Promise<T.GetAuditLogResponse> {
     const path = buildPathAndQuery('/auth/action/logs/:id', {
       path: request ?? {},
@@ -1363,20 +1363,6 @@ export class DelegatedAuthClient {
       method: 'POST',
       body: request.body,
       headers: { 'x-dfns-useraction': userAction },
-      apiOptions: this.apiOptions,
-    })
-
-    return response.json()
-  }
-
-  async listApplications(): Promise<T.ListApplicationsResponse> {
-    const path = buildPathAndQuery('/auth/apps', {
-      path: {},
-      query: {},
-    })
-
-    const response = await simpleFetch(path, {
-      method: 'GET',
       apiOptions: this.apiOptions,
     })
 
@@ -1603,6 +1589,21 @@ export class DelegatedAuthClient {
 
   async registerEndUser(request: T.RegisterEndUserRequest): Promise<T.RegisterEndUserResponse> {
     const path = buildPathAndQuery('/auth/registration/enduser', {
+      path: request ?? {},
+      query: {},
+    })
+
+    const response = await simpleFetch(path, {
+      method: 'POST',
+      body: request.body,
+      apiOptions: this.apiOptions,
+    })
+
+    return response.json()
+  }
+
+  async releasePasswordProtectedKey(request: T.ReleasePasswordProtectedKeyRequest): Promise<T.ReleasePasswordProtectedKeyResponse> {
+    const path = buildPathAndQuery('/auth/credentials/ppk/release', {
       path: request ?? {},
       query: {},
     })

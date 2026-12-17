@@ -1,4 +1,4 @@
-import { GenerateSignatureBody } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureBody } from '@dfns/sdk/types/keys'
 import { NextRequest, NextResponse } from 'next/server'
 
 import { delegatedClient } from '../../../clients'
@@ -7,11 +7,14 @@ export const POST = async (request: NextRequest) => {
   const { authToken, walletId, message } = await request.json()
   const client = delegatedClient(authToken)
 
-  const body: GenerateSignatureBody = {
+  // A wallet signs with its signing key, on the wallet's network.
+  const wallet = await client.wallets.getWallet({ walletId })
+  const body = {
     kind: 'Message',
     message: Buffer.from(message, 'utf-8').toString('hex'),
-  }
-  const challenge = await client.wallets.generateSignatureInit({ walletId, body })
+    network: wallet.network,
+  } as GenerateSignatureBody
+  const challenge = await client.keys.generateSignatureInit({ keyId: wallet.signingKey.id, body })
 
   console.debug(challenge)
 

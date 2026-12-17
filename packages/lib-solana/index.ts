@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GetWalletResponse, GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import { PublicKey, Transaction, VersionedTransaction } from '@solana/web3.js'
 
 export type DfnsWalletOptions = {
@@ -72,11 +73,12 @@ export class DfnsWallet {
 
   public async signTransaction(transaction: Transaction): Promise<Transaction> {
     if (this.metadata.boundToSolanaNetwork) {
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
         body: {
           kind: 'Transaction',
           transaction: `0x${transaction.serialize({ verifySignatures: false }).toString('hex')}`,
+          network: this.metadata.network,
         },
       })
 
@@ -86,11 +88,12 @@ export class DfnsWallet {
       }
       return Transaction.from(hexToBuffer(res.signedData))
     } else {
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
         body: {
           kind: 'Message',
           message: `0x${transaction.serializeMessage().toString('hex')}`,
+          network: this.metadata.network,
         },
       })
 
@@ -102,11 +105,12 @@ export class DfnsWallet {
 
   public async signVersionedTransaction(transaction: VersionedTransaction): Promise<VersionedTransaction> {
     if (this.metadata.boundToSolanaNetwork) {
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
         body: {
           kind: 'Transaction',
           transaction: `0x${Buffer.from(transaction.serialize()).toString('hex')}`,
+          network: this.metadata.network,
         },
       })
 
@@ -116,11 +120,12 @@ export class DfnsWallet {
       }
       return VersionedTransaction.deserialize(hexToBuffer(res.signedData))
     } else {
-      const res = await this.dfnsClient.wallets.generateSignature({
-        walletId: this.metadata.id,
+      const res = await this.dfnsClient.keys.generateSignature({
+        keyId: this.metadata.signingKey.id,
         body: {
           kind: 'Message',
           message: `0x${Buffer.from(transaction.message.serialize()).toString('hex')}`,
+          network: this.metadata.network,
         },
       })
 

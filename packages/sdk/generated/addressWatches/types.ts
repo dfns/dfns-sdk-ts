@@ -237,6 +237,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -284,6 +285,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -323,6 +325,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -365,6 +368,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -404,6 +408,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -445,6 +450,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -484,6 +490,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -523,6 +530,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -563,6 +571,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -608,6 +617,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -651,6 +661,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -696,6 +707,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -744,6 +756,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -790,6 +803,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -830,6 +844,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -871,6 +886,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -912,6 +928,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -951,6 +968,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -991,6 +1009,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1034,6 +1053,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1073,6 +1093,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1112,6 +1133,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1151,6 +1173,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1191,6 +1214,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1230,6 +1254,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1269,6 +1294,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";
@@ -1308,6 +1334,7 @@ export type GetAddressWatchHistoryResponse = {
         network: string;
         blockNumber: number;
         txHash: string;
+        /** Position of the event within the transaction. An opaque string whose format depends on the network; not set when the event has no position of its own. On EVM networks: the block scoped log index of the Transfer log as a decimal string for ERC-20, ERC-721 and ERC-7984 transfers (always set), not set for a native transfer carried by the transaction's own value, and `internal:` followed by the call tree position (for example `internal:1.2`) for native value moved by an internal call. Use `txHash`, `index` and `direction` together to identify an event, and do not parse `index` as a number. */
         index?: string | undefined;
         timestamp: string;
         status: "Included" | "Confirmed";

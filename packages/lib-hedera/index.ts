@@ -1,5 +1,6 @@
 import { DfnsApiClient, DfnsError } from '@dfns/sdk'
-import { GenerateSignatureResponse } from '@dfns/sdk/types/wallets'
+import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
+import { GetWalletResponse } from '@dfns/sdk/types/wallets'
 import {
   AccountId,
   PublicKey,
@@ -55,7 +56,8 @@ export class DfnsWallet implements Signer {
     dfnsOptions: DfnsWalletOptions,
     private readonly provider: LocalProvider,
     private readonly publicKey: PublicKey,
-    private readonly accountId: AccountId
+    private readonly accountId: AccountId,
+    private readonly wallet: GetWalletResponse
   ) {
     this.dfnsClient = dfnsOptions.dfnsClient
     this.walletId = dfnsOptions.walletId
@@ -96,7 +98,7 @@ export class DfnsWallet implements Signer {
       ? Client.forTestnet()
       : Client.forMainnet()
 
-    return new DfnsWallet(options, new LocalProvider({ client }), publicKey, accountId)
+    return new DfnsWallet(options, new LocalProvider({ client }), publicKey, accountId, res)
   }
 
   public async signTransaction<T extends Transaction>(transaction: T): Promise<T> {
@@ -107,11 +109,12 @@ export class DfnsWallet implements Signer {
     const transactionBytes = transaction.toBytes()
     const messageHex = '0x' + Buffer.from(transactionBytes).toString('hex')
 
-    const response = await this.dfnsClient.wallets.generateSignature({
-      walletId: this.walletId,
+    const response = await this.dfnsClient.keys.generateSignature({
+      keyId: this.wallet.signingKey.id,
       body: {
         kind: 'Transaction',
         transaction: messageHex,
+        network: this.wallet.network,
       },
     })
 

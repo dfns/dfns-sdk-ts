@@ -8,6 +8,7 @@ Here's a list of examples illustrating how to use the Dfns Typescript sdk / libs
 - [nextjs-delegated](./sdk/nextjs-delegated): Delegated registration + login + signing with NextJS. This example illustrates a setup where your end-users living in your client app, create their [Delegated Signing](https://docs.dfns.co/dfns-docs/advanced-topics/delegated-signing) wallets (aka "end-user custody").
 - [auth-delegated](./sdk/auth-delegated): Delegated registration + login + signing with ReactJS + React Native + Express. Same setup as [nextjs-delegated](./sdk/nextjs-delegated) example, but using different frameworks (express backend + ReactJS or React Native frontends)
 - [auth-direct](./sdk/auth-direct/): React frontend application directly communicating with Dfns API with users having WebAuthn credentials
+- [export-key](./sdk/export-key): Example of how to export a key from a Nodejs server.
 - [export-wallet](./sdk/export-wallet): Example of how do export wallets from a Nodejs server.
 - [import-wallet](./sdk/import-wallet): Example of how to import wallets from a Nodejs server.
 - [import-export-wallet-react](./sdk/import-export-wallet-react): Example of how to import / export wallets from a frontend Rect app.
