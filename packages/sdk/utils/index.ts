@@ -2,6 +2,7 @@ export * from './base64'
 export * from './bigint'
 export * from './crypto'
 export * from './fetch'
+export * from './secrets'
 export * from './string'
 export * from './url'
 
