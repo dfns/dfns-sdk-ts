@@ -16,7 +16,8 @@ export const DEFAULT_WAIT_TIMEOUT = 60000
 const passkeyAllowCredentials = (allowCredentials: UserActionChallenge['allowCredentials']) => {
   if (!allowCredentials) return undefined
 
-  return allowCredentials.webauthn.map(({ type, id }) => ({ type, id }))
+  // An omitted webauthn list is empty. Do not throw, and do not send key ids.
+  return (allowCredentials.webauthn ?? []).map(({ type, id }) => ({ type, id }))
 }
 
 const isPasskeyError = (err: unknown): err is { error: string; message: string } => {
