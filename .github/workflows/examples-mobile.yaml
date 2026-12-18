@@ -82,6 +82,9 @@ jobs:
 
   ios:
     runs-on: macos-15
+    env:
+      # react-native-passkey 3.7 needs the iOS 26 SDK; the image's default Xcode is 16.4.
+      DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
