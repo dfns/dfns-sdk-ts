@@ -1,6 +1,15 @@
+export type WrappingVersion = 1 | 2
+
 export type IsolatedKeyRequest =
-  | { kind: 'create'; password?: string; salt?: Uint8Array<ArrayBuffer> }
-  | { kind: 'unlock'; credId: string; password: string; salt: Uint8Array<ArrayBuffer>; wrappedKey: string }
+  | { kind: 'create'; password?: string; salt?: Uint8Array<ArrayBuffer>; version?: WrappingVersion }
+  | {
+      kind: 'unlock'
+      credId: string
+      password: string
+      salt: Uint8Array<ArrayBuffer>
+      version?: WrappingVersion
+      wrappedKey: string
+    }
   | { kind: 'sign'; message: string }
   | { kind: 'close' }
   | { kind: 'status' }
