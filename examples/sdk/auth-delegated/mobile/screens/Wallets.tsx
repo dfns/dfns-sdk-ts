@@ -1,5 +1,5 @@
 import { PasskeysSigner } from '@dfns/sdk-react-native'
-import React, { useEffect } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { Button, GestureResponderEvent, SafeAreaView, ScrollView, Text, TextInput, View } from 'react-native'
 import Config from 'react-native-config'
 import Markdown from 'react-native-markdown-display'
@@ -16,7 +16,7 @@ export function Wallets(): React.JSX.Element {
 
   const { authToken } = useAppContext()
 
-  const listWallets = async () => {
+  const listWallets = useCallback(async () => {
     try {
       setLoading(true)
 
@@ -37,11 +37,11 @@ export function Wallets(): React.JSX.Element {
     } finally {
       setLoading(false)
     }
-  }
+  }, [authToken])
 
   useEffect(() => {
     listWallets()
-  }, [])
+  }, [listWallets])
 
   const signMessage = async (event: GestureResponderEvent) => {
     try {
@@ -68,8 +68,8 @@ export function Wallets(): React.JSX.Element {
       // Sign the challenge to authorize the create wallet action
       const passkeys = new PasskeysSigner({
         relyingParty: {
-          id: Config.PASSKEY_RELYING_PARTY_ID,
-          name: Config.PASSKEY_RELYING_PARTY_NAME,
+          id: Config.PASSKEY_RELYING_PARTY_ID!,
+          name: Config.PASSKEY_RELYING_PARTY_NAME!,
         },
       })
       const assertion = await passkeys.sign(challenge)

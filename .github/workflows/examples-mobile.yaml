@@ -1,0 +1,109 @@
+name: examples-mobile
+
+# Checks and native builds for the React Native example. The generic `examples`
+# workflow only runs `npm ci` for it, which cannot catch a broken native project
+# or a dependency that Metro cannot bundle.
+
+on:
+  push:
+    branches:
+      - m
+    paths:
+      - examples/sdk/auth-delegated/mobile/**
+      - .github/workflows/examples-mobile.yaml
+  pull_request:
+    branches:
+      - m
+    paths:
+      - examples/sdk/auth-delegated/mobile/**
+      - .github/workflows/examples-mobile.yaml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: examples-mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: examples/sdk/auth-delegated/mobile
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Bundle JS (Android)
+        run: npx react-native bundle --platform android --dev false --entry-file index.js --bundle-output "$RUNNER_TEMP/android.bundle" --assets-dest "$RUNNER_TEMP/android-assets"
+
+      - name: Bundle JS (iOS)
+        run: npx react-native bundle --platform ios --dev false --entry-file index.js --bundle-output "$RUNNER_TEMP/ios.bundle" --assets-dest "$RUNNER_TEMP/ios-assets"
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Build debug APK
+        working-directory: examples/sdk/auth-delegated/mobile/android
+        env:
+          ENVFILE: .env.example
+        run: ./gradlew assembleDebug -PreactNativeArchitectures=x86_64 --no-daemon
+
+  ios:
+    runs-on: macos-15
+    env:
+      # react-native-passkey 3.7 needs the iOS 26 SDK; the image's default Xcode is 16.4.
+      DEVELOPER_DIR: /Applications/Xcode_26.1.1.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.22.3
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Install pods
+        working-directory: examples/sdk/auth-delegated/mobile/ios
+        run: pod install
+
+      - name: Build for the simulator
+        working-directory: examples/sdk/auth-delegated/mobile/ios
+        env:
+          ENVFILE: .env.example
+        run: |
+          xcodebuild -workspace mobile.xcworkspace -scheme mobile -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build

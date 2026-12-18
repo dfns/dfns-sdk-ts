@@ -31,8 +31,8 @@ export function Register(): React.JSX.Element {
       // Create the new passkey using the challenge
       const passkeys = new PasskeysSigner({
         relyingParty: {
-          id: Config.PASSKEY_RELYING_PARTY_ID,
-          name: Config.PASSKEY_RELYING_PARTY_NAME,
+          id: Config.PASSKEY_RELYING_PARTY_ID!,
+          name: Config.PASSKEY_RELYING_PARTY_NAME!,
         },
       })
       const attestation = await passkeys.create(challenge)
