@@ -4,7 +4,15 @@ import { GenerateSignatureResponse } from '@dfns/sdk/types/keys'
 import { GetWalletResponse } from '@dfns/sdk/generated/wallets'
 import { KeyType, PublicKey } from '@near-js/crypto'
 import { SignedMessage, Signer } from '@near-js/signers'
-import { Transaction, SignedTransaction, DelegateAction, SignedDelegate, encodeTransaction } from '@near-js/transactions'
+import {
+  Transaction,
+  SignedTransaction,
+  DelegateAction,
+  SignedDelegate,
+  Signature,
+  encodeTransaction,
+  encodeDelegateAction,
+} from '@near-js/transactions'
 import { baseEncode } from '@near-js/utils'
 import { sha256 } from '@noble/hashes/sha2'
 
@@ -96,9 +104,28 @@ export class DfnsWallet implements Signer {
       signedTransaction,
     ]
   }
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  signDelegateAction(_delegateAction: DelegateAction): Promise<[Uint8Array, SignedDelegate]> {
-    throw new Error('Method not implemented.')
+  async signDelegateAction(delegateAction: DelegateAction): Promise<[Uint8Array, SignedDelegate]> {
+    const hash = sha256(encodeDelegateAction(delegateAction))
+    const res = await this.dfnsClient.keys.generateSignature({
+      keyId: this.metadata.signingKey.id,
+      body: {
+        kind: 'Hash',
+        hash: '0x' + Buffer.from(hash).toString('hex'),
+        network: this.metadata.network,
+      },
+    })
+
+    assertSigned(res)
+
+    const signedDelegate = new SignedDelegate({
+      delegateAction,
+      signature: new Signature({
+        keyType: KeyType.ED25519,
+        data: hexToBuffer(res.signature!.encoded!),
+      }),
+    })
+
+    return [hash, signedDelegate]
   }
 
   public static async init(options: DfnsWalletOptions) {
